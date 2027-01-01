@@ -96,7 +96,7 @@ header>div,.file{min-width:0;overflow:hidden}header .btn,#marca{flex:none}#marca
 dialog{max-height:94dvh;overflow-y:auto}#misura,#uaiuto,#uconta{color:var(--m);margin:8px 0;min-height:1.4em}#singoli{display:flex;flex-direction:column;gap:6px;max-height:26dvh;overflow-y:auto}#singoli:not(:empty){margin-top:12px}#singoli .btn{height:44px;flex:none;overflow:hidden;text-overflow:ellipsis;text-align:left}
 #ufoto{display:flex;flex-wrap:wrap;gap:8px;max-height:30dvh;overflow-y:auto;padding:3px}#ufoto .mini{height:60px;opacity:.45;border-radius:6px}#ufoto .mini[aria-pressed=true]{opacity:1;outline:2px solid var(--a)}.mini.azione{background:var(--c);color:var(--t);border-radius:8px;padding:0 14px;min-width:0;white-space:nowrap;font-size:13px}.mini{padding:0 6px}.mini:has(img){min-width:44px!important}#finestra input[type=range]{background:linear-gradient(#606060,#606060) center/100% 4px no-repeat}.mini:has(img){padding:0}
 #pronti{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;scrollbar-width:thin}#pronti .chip{flex:none;padding:0 12px;font-size:13px;border-radius:18px}#studio{max-height:96dvh;overflow-y:auto}
-#schede{grid-template-columns:repeat(6,minmax(0,1fr))!important}#schede button{letter-spacing:-.1px}
+#schede{grid-template-columns:repeat(7,minmax(0,1fr))!important}#schede button{letter-spacing:-.1px}
 #cornice{position:absolute;box-shadow:0 0 0 9999px rgba(10,11,12,.66);outline:1px solid rgba(255,255,255,.9);cursor:move;background:linear-gradient(#fff5,#fff5) 33.33% 0/1px 100% no-repeat,linear-gradient(#fff5,#fff5) 66.66% 0/1px 100% no-repeat,linear-gradient(#fff5,#fff5) 0 33.33%/100% 1px no-repeat,linear-gradient(#fff5,#fff5) 0 66.66%/100% 1px no-repeat}#cornice.linea{pointer-events:none}#cornice.linea i{display:none}
 #cornice i{position:absolute;width:44px;height:44px;margin:-22px}#cornice i::after{content:"";position:absolute;inset:0;margin:auto;background:#fff;border-radius:2px}#cornice i[data-h=n],#cornice i[data-h=s]{left:50%;cursor:ns-resize}#cornice i[data-h=w],#cornice i[data-h=e]{top:50%;cursor:ew-resize}#cornice i[data-h=n]::after,#cornice i[data-h=s]::after{width:26px;height:4px}#cornice i[data-h=w]::after,#cornice i[data-h=e]::after{width:4px;height:26px}#cornice i[data-h*=n]{top:0}#cornice i[data-h*=s]{top:100%}#cornice i[data-h=nw],#cornice i[data-h=sw],#cornice i[data-h=w]{left:0}#cornice i[data-h=ne],#cornice i[data-h=se],#cornice i[data-h=e]{left:100%}#cornice i[data-h=nw],#cornice i[data-h=se]{cursor:nwse-resize}#cornice i[data-h=ne],#cornice i[data-h=sw]{cursor:nesw-resize}#cornice i[data-h=nw]::after,#cornice i[data-h=ne]::after,#cornice i[data-h=sw]::after,#cornice i[data-h=se]::after{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px #0006}
 #pannello h3{font-size:13px;font-weight:600;color:var(--m);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gruppo{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin-top:6px}.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.presets>div{position:relative}.presets button:not(.togli){width:100%;padding:0;border:0;background:none;color:var(--t);font-size:12px;text-align:left}.presets img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#141414}.presets span{display:block;padding:5px 2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.presets [aria-pressed=true] img{outline:2px solid var(--a);outline-offset:1px}.presets [aria-pressed=true] span{color:var(--a)}.presets .togli{position:absolute;top:2px;right:2px;width:36px;height:36px;border:0;border-radius:8px;background:rgba(20,20,20,.85);color:#fff;font-size:18px}
@@ -305,7 +305,7 @@ dialog::backdrop{background:#070910af;backdrop-filter:blur(7px)}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){header #annulla,header #ripeti{min-width:44px;min-height:44px}#app:not(.largo) #striscia:not([hidden]){display:flex;padding:6px 8px;gap:7px;scrollbar-width:thin;scroll-padding-inline:8px}#striscia .mini{height:44px;min-width:64px}#striscia .azione{order:-1;padding-inline:10px}#app.largo #striscia{display:none}}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px) and (max-width:810px){header>div{gap:4px}header .btn{padding-inline:8px}#confronta span{display:none}#confronta svg{display:block}}
 @media(pointer:coarse){.due .btn{height:44px}}
-.filaA{margin:8px 0 14px}#rimuoviB{background:#2a2f3b;border:1px solid #434b5d;border-radius:12px;min-height:46px;color:var(--t,#eef0f6)}#reteR{max-width:min(440px,92vw);padding:22px}#reteR p{font-size:14px;line-height:1.55}#esitoR{color:#ffb0a8;min-height:1.2em}.filaA .comando[aria-pressed=true]{color:var(--a)}
+.voceD{display:inline-flex;gap:9px;align-items:flex-start;min-height:28px;cursor:pointer}.voceD input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#93abff}.noD{font-weight:500;color:#ffcf9a}.piedeV{position:sticky;bottom:-16px;display:flex;gap:10px;margin:12px -16px -16px;padding:10px 16px 12px;background:#1b1d23;border-top:1px solid #343946;z-index:2}.piedeV .btn{flex:1;min-height:46px}.piedeV .pieno{flex:2}@media(max-width:760px){#schede button{font-size:10px;letter-spacing:-.2px}}.filaA{margin:8px 0 14px}#rimuoviB{background:#2a2f3b;border:1px solid #434b5d;border-radius:12px;min-height:46px;color:var(--t,#eef0f6)}#reteR{max-width:min(440px,92vw);padding:22px}#reteR p{font-size:14px;line-height:1.55}#esitoR{color:#ffb0a8;min-height:1.2em}.filaA .comando[aria-pressed=true]{color:var(--a)}
 #ritD{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}#ritD[hidden]{display:none}#ritC{width:20px;height:20px;accent-color:var(--a)}
 #soloM{color:var(--m);font-size:13px;margin:10px 0 0}#soloM .testo{min-height:32px;color:var(--a)}#studio input[type=range]{min-width:0}
 @media(orientation:landscape) and (max-height:520px){#prova{max-height:22dvh!important}#frase{height:52px}#studio{padding:12px 16px}}
@@ -630,7 +630,7 @@ void main(){ v = vec2(p.x, mix(1.0-p.y, p.y, flip)); gl_Position = vec4(p*2.0-1.
 const FRAG = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 in vec2 v; out vec4 outColor;
-uniform sampler2D src, guide, lut, hsl, soft, brush;
+uniform sampler2D src, guide, lut, hsl, soft, brush, brush2;
 uniform vec4 region, srcRect;
 uniform vec2 texel, full, outFull, gC;
 uniform vec4 gA;
@@ -732,7 +732,7 @@ void main(){
   float b = base + baseline + e;
   float g = baseline + e + S*1.5*(1.0 - smoothstep(-6.0, -1.6, b)) + H*1.7*smoothstep(-2.6, 0.4, b) + cl*0.7*d;
   vec2 rr = qc*outFull/length(outFull)*2.0;
-  g -= vig*1.6*smoothstep(0.35, 1.05, length(rr));
+  g -= vig*(1.6 + 3.2*max(vig, 0.0))*smoothstep(0.35 - 0.25*max(vig, 0.0), 1.05, length(rr));
 
   vec3 bal = wb*balance(mt, 0.0);
   bal = mix(bal, vec3(1.0), skin*skinP*0.45);
@@ -778,6 +778,7 @@ void main(){
     float n = hash(px) + hash(px + 71.7) - 1.0;
     o += n*grain*0.09*(1.0 - 0.7*abs(2.0*o.g - 1.0));
   }
+  if (showMask == 9) shown = texture(brush2, uv).r;
   if (showMask >= 0) o = mix(o, vec3(0.13, 0.95, 0.76), shown*0.45);
   outColor = vec4(clamp(o, 0.0, 1.0), 1.0);
 }`;
@@ -1253,13 +1254,13 @@ class Motore {
     gl.useProgram(P);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     this.u = {}; const n = gl.getProgramParameter(P, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(P, i).name.replace('[0]', ''); this.u[a] = gl.getUniformLocation(P, a); }
-    this.t = {}; ['src', 'guide', 'lut', 'hsl', 'soft', 'brush'].forEach((k, i) => { this.t[k] = gl.createTexture(); gl.uniform1i(this.u[k], i); });
+    this.t = {}; ['src', 'guide', 'lut', 'hsl', 'soft', 'brush', 'brush2'].forEach((k, i) => { this.t[k] = gl.createTexture(); gl.uniform1i(this.u[k], i); });
     this.fbo = gl.createFramebuffer(); this.fboT = gl.createTexture(); this.chiaveLut = this.chiaveHsl = this.chiaveBrush = '';
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.PACK_ALIGNMENT, 1);
-    this.carica('brush', 1, 1, new Uint8Array(4), gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE);
+    this.carica('brush', 1, 1, new Uint8Array(4), gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE); this.carica('brush2', 1, 1, new Uint8Array(1), gl.R8, gl.RED, gl.UNSIGNED_BYTE);
   }
   carica(k, w, h, d, i, f, t, wrap, mip) {
-    const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + ['src', 'guide', 'lut', 'hsl', 'soft', 'brush'].indexOf(k)); gl.bindTexture(gl.TEXTURE_2D, this.t[k]);
+    const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + ['src', 'guide', 'lut', 'hsl', 'soft', 'brush', 'brush2'].indexOf(k)); gl.bindTexture(gl.TEXTURE_2D, this.t[k]);
     gl.texImage2D(gl.TEXTURE_2D, 0, i ?? gl.RGBA16F, w, h, 0, f ?? gl.RGBA, t ?? gl.HALF_FLOAT, d);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D);
@@ -1287,7 +1288,8 @@ class Motore {
     const gl = this.gl; this.carica('brush', w, h, o, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE);
   }
   // region: porzione dell'immagine (0-1); out: rettangolo in pixel del bersaglio
-  disegna(r, im, region, out, { flip = 0, show = -1 } = {}) {
+  disegna(r, im, region, out, { flip = 0, show = -1, via = null } = {}) {
+    if (via) { const c = copreM(via), g = this.gl; this.carica('brush2', c.w, c.h, c.o, g.R8, g.RED, g.UNSIGNED_BYTE); show = 9; }
     const G = geo(r.crop, im.fw, im.fh); const gl = this.gl, u = this.u, full = [im.fw, im.fh], f = (k, v) => gl.uniform1f(u[k], v), p = (x) => x / 100;
     let k = JSON.stringify([r.curve, r.light.contrast, r.light.whites, r.light.blacks]); if (k !== this.chiaveLut) { this.chiaveLut = k; this.carica('lut', 1024, 1, tabCurva(r)); }
     k = JSON.stringify(r.hsl); if (k !== this.chiaveHsl) { this.chiaveHsl = k; this.carica('hsl', 360, 1, tabHsl(r), null, null, null, true); }
@@ -1542,9 +1544,11 @@ function raccogli() {
 async function salvaLavoro() {
   const foto = raccogli(), stili = memo.get('stili') || [], preset = memo.get('preset') || []; if (!foto.length && !stili.length && !preset.length) return avviso('Non c’è ancora nessuna regolazione da salvare.');
   const d = new Date(), g = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-'), fuse = S.foto.filter((f) => f.file.fuso).length;
-  if (await salva('Photolab lavoro ' + g + '.json', new Blob([JSON.stringify({ tipo: 'photolab-lavoro', versione: 1, foto, stili, preset })], { type: 'application/json' }))) avviso('Salvate le regolazioni di ' + foto.length + ' foto, ' + stili.length + ' stili e ' + preset.length + ' preset.' + (fuse ? ' Le foto unite non sono comprese: esportale.' : ''), 9000);
+  const t = await imballaToppe(foto.flatMap((f) => f.ricetta.remove || []));
+  if (await salva('Photolab lavoro ' + g + '.json', new Blob([JSON.stringify({ tipo: 'photolab-lavoro', versione: 1, foto, stili, preset, toppe: t })], { type: 'application/json' }))) avviso('Salvate le regolazioni di ' + foto.length + ' foto, ' + stili.length + ' stili e ' + preset.length + ' preset.' + (fuse ? ' Le foto unite non sono comprese: esportale.' : ''), 9000);
 }
-function caricaLavoro(o) {
+async function caricaLavoro(o) {
+  await sballaToppe(o.toppe);
   let n = 0, viste = 0; const pieno = [];
   for (const x of (Array.isArray(o.foto) ? o.foto : []).slice(0, 20000)) {
     const q = sana(x?.ricetta); if (!q || typeof x.nome !== 'string' || !Number.isFinite(x.peso)) continue; n++; let trovata = false;
@@ -1560,8 +1564,9 @@ function caricaLavoro(o) {
 async function apriJson(f) {
   let o; try { o = JSON.parse(await f.text()); } catch { return avviso('Questo file non è di Photolab o è danneggiato.'); }
   if (o?.tipo === 'photolab-lavoro') return caricaLavoro(o);
-  const n = sana(o); if (!n || !(o.light || o.color)) return avviso('Questo file non è di Photolab o è danneggiato.'); if (!S.im) return avviso('Apri prima la foto a cui applicare la ricetta.');
-  r = n; foto().match = null; S.masch = 0; S.desid = null; registra(); pannello(); ridisegna(); $('finestra').close(); avviso('Ricetta applicata.');
+  await sballaToppe(o?.toppe); const n = sana(o); if (!n || !(o.light || o.color)) return avviso('Questo file non è di Photolab o è danneggiato.'); if (!S.im) return avviso('Apri prima la foto a cui applicare la ricetta.');
+  if (n.remove && !(o.di?.[0] === S.im.fw && o.di?.[1] === S.im.fh)) delete n.remove; if (!n.remove && r.remove) n.remove = r.remove;
+  r = n; if (r.remove) await caricaToppe(r.remove); foto().match = null; S.masch = 0; S.desid = null; registra(); pannello(); ridisegna(); $('finestra').close(); avviso('Ricetta applicata.');
 }
 // ---------- Uscita: ridimensionamento di qualità, JPEG con dati di scatto, TIFF, ZIP ----------
 // Gira in un processo separato e lavora a strisce, così regge anche file molto grandi.
@@ -1789,10 +1794,10 @@ function pianoToppe(b, w, h) {
   for (const t of out) { t.x = Math.max(0, Math.min(w - t.L, t.x)); t.y = Math.max(0, Math.min(h - t.L, t.y)); } return out.sort((a, b) => a.area - b.area);
 }
 let rimozione = null;
-async function rimuoviM(indice) {
-  const m = r.masks[indice], f = foto(), giro = S.giro; if (!S.im || !m || rimozione || S.occupato) return false; let file = await trovaRete(); if (!file) { if (!(await chiediRete())) return false; file = reteFile; }
-  const pers = m.auto?.name === 'Persone', soglia = pers ? 30 : 60, { w, h, o } = copreM(m), b = new Uint8Array(w * h); let n = 0; for (let i = 0; i < b.length; i++) if (o[i] > soglia) { b[i] = 1; n++; } if (n < 3) { avviso('La selezione è vuota: indica prima cosa togliere.'); return false; } if (n > w * h * 0.45) { avviso('La selezione è troppo grande: resta troppo poca foto da cui ricostruire.'); return false; }
-  allarga(b, w, h, pers ? 9 : 4); const piano = pianoToppe(b, w, h); if (piano.length > 14) { avviso('La selezione è troppo spezzettata: rimuovi pochi elementi alla volta.'); return false; }
+async function rimuoviM(quale) {
+  const m = typeof quale === 'number' ? r.masks[quale] : quale, f = foto(), giro = S.giro; if (!S.im || !m || rimozione || S.occupato) return false; let file = await trovaRete(); if (!file) { if (!(await chiediRete())) return false; file = reteFile; }
+  const pers = m.auto?.name === 'Persone' || !!m.pers, soglia = pers ? 30 : 60, { w, h, o } = copreM(m), b = new Uint8Array(w * h); let n = 0; for (let i = 0; i < b.length; i++) if (o[i] > soglia) { b[i] = 1; n++; } if (n < 3) { avviso('La selezione è vuota: indica prima cosa togliere.'); return false; } if (n > w * h * 0.45) { avviso('La selezione è troppo grande: resta troppo poca foto da cui ricostruire.'); return false; }
+  allarga(b, w, h, pers ? 9 : m === viaM ? 6 : 4); const piano = pianoToppe(b, w, h); if (piano.length > 14) { avviso('La selezione è troppo spezzettata: rimuovi pochi elementi alla volta.'); return false; }
   const im = S.im, vecchie = [...toppeDi(r)], nuove = [], finestra = $('analisiM'), testo = (s) => { $('testoM').textContent = s; }; rimozione = new Muratore(); const lavoro = rimozione; testo('Preparo la rete…'); finestra.showModal(); await new Promise((ok) => setTimeout(ok, 50));
   try {
     await lavoro.avvia(file); const s = im.w / w, k0 = 2 ** (S.a.baseline || 0), daFare = b.slice(), enc = (x) => { x = Math.min(1, Math.max(0, x)); return x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055; }, dec = (x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), N = 512;
@@ -1807,13 +1812,73 @@ async function rimuoviM(indice) {
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), toppa = { fw: im.fw, x: t.x / w * im.fw, y: t.y / w * im.fw, L: t.L / w * im.fw, n: N, rgb, a, q: [q0, q1, q2, q3], sd }; toppe.set(id, toppa); nuove.push(id); sincronizza(im, [...vecchie, ...nuove]); for (let j = t.zona[1]; j < t.zona[3]; j++) for (let i = t.zona[0]; i < t.zona[2]; i++) if (t.io[j * w + i]) daFare[j * w + i] = 0;
     }
     if (giro !== S.giro) throw 'fermato'; let conservate = true; for (const id of nuove) if (!(await banco.scrivi('toppa:' + id, toppe.get(id)))) conservate = false;
-    r.masks.splice(r.masks.indexOf(m), 1); r.remove = [...vecchie, ...nuove]; S.masch = Math.max(0, S.masch - 1); creazione = regolando = false; f.match = null; S.tassello = ''; registra(); pannello(); pulsanti(); await riesamina(); if (S.z === 1 && !S.zoom) faiMini(f), striscia();
+    if (m === viaM) { viaM = null; viaStoria = []; } else { r.masks.splice(r.masks.indexOf(m), 1); S.masch = Math.max(0, S.masch - 1); } r.remove = [...vecchie, ...nuove]; creazione = regolando = false; f.match = null; S.tassello = ''; registra(); pannello(); pulsanti(); await riesamina(); if (S.z === 1 && !S.zoom) faiMini(f), striscia();
     avviso(conservate ? 'Fatto. La zona è ricostruita dalla rete, non è ciò che c’era davvero. Con Annulla torni indietro.' : 'Fatto, ma il browser non mi permette di conservarla: esporta la foto prima di chiudere.', 7000); return true;
   } catch (e) { for (const id of nuove) toppe.delete(id); sincronizza(im, vecchie); S.tassello = ''; ridisegna(); if (e !== 'fermato') { console.error(e); avviso('Rimozione non riuscita: ' + (/memory|alloc|insufficiente/i.test(e.message || e) ? 'la memoria di questo dispositivo non basta.' : 'riprova con una selezione più piccola.')); } return false; } finally { rimozione = null; lavoro.chiudi(); if (finestra.open) finestra.close(); }
 }
 // Frasi come «rimuovi la persona» o «togli le scie rosse».
 const RE_TOGLI = /\b(?:rimuov\w*|togli\w*|elimin\w*|cancell\w*|leva\w*|fai sparire|remove|erase|delete)\b/, NON_TOGLI = /\b(?:foschia|nebbia|rumore|grana|vignett\w*|dominant\w*|aloni?|maschera|noise|haze|grain|fog|colore|saturazione|contrasto|ombr[ae]|tinta|giallo|filtro|ritaglio)\b/;
 function cosaTogliere(t) { if (t.length > 160 || !RE_TOGLI.test(t) || NON_TOGLI.test(t) || /\b(?:non|senza|evita)\b/.test(t)) return null; return /\b(?:selezione|maschera attiva)\b/.test(t) ? 'Selezione' : ZONE_PROMPT.find(([k, re]) => k !== 'Cielo' && k !== 'Sfondo' && re.test(t))?.[0] || (/\b(?:passant[ei]|turist[ai]|gente|folla|bambin\w*|signor\w*|tizi\w*|ragazz\w*)\b/.test(t) ? 'Persone' : '?'); }
+// ---------- Scheda «Rimuovi»: la selezione da togliere vive qui, non occupa una delle quattro maschere ----------
+let modoVia = false, viaM = null, viaGiro = -1, viaStoria = [], completa = true;
+const inVia = () => modoVia && S.scheda === 'maschere';
+function mAtt() { if (!inVia()) return r.masks[S.masch]; if (!viaM || viaGiro !== S.giro) { viaM = nuovaMaschera('brush'); viaGiro = S.giro; viaStoria = []; } return viaM; }
+const viaPiena = () => !!(mAtt().auto || mAtt().strokes.length);
+// Il tratto prende anche i bordi e i pezzi dello stesso oggetto appena fuori, e chiude i buchi: altrimenti restano segni scuri.
+function trattoVia(m) {
+  const t = m.strokes.pop(); if (!t) return; const [w, h] = dimensioniM(), segno = (k, d = 0) => { const x = matriciM(w, h), R = Math.max(1, t.r * 1024) * k + d; x.lineWidth = 2 * R; x.lineCap = x.lineJoin = 'round'; x.beginPath(); for (let j = 0; j < t.p.length; j += 2) x.lineTo(t.p[j] * w, t.p[j + 1] * h); if (t.p.length < 3) x.lineTo(t.p[0] * w + 0.01, t.p[1] * h); x.stroke(); const d2 = x.getImageData(0, 0, w, h).data, o = new Float32Array(w * h); for (let i = 0; i < o.length; i++) o[i] = d2[4 * i + 3] / 255; return o; };
+  const o = segno(1); if (completa && !S.gomma) try {
+    const k = S.i + JSON.stringify({ ...r, masks: 0, crop: 0 }); if (k !== chiavePenna || !vistaPenna || vistaPenna.width !== w) { vistaPenna = interaM(); chiavePenna = k; }
+    const largo = segno(1.5, 5), q = adattaTratto(vistaPenna, largo, segno(0.75)); if (q !== largo) attaccati(q, o, w, h); chiudiBuchi(o, w, h);
+  } catch (e) { console.error(e); }
+  unisciM(m, mappa(comprimiM(Uint8Array.from(o, (x) => Math.round(x * 255)), m.auto?.name || 'Zona', w, h))); if (completa && !S.gomma) viaAttesa = completaPersona(m);
+}
+// Se il tratto copre buona parte di una persona, la selezione prende la persona intera: con mezza sagoma resterebbe un fantasma.
+let viaPersone = null, viaAttesa = null;
+async function completaPersona(m) {
+  const giro = S.giro, [w, h] = dimensioniM(); try {
+    if (viaPersone?.giro !== giro || viaPersone.ric !== (r.remove || []).length) viaPersone = { giro, ric: (r.remove || []).length, fatte: new Set(), di: null, p: trovaPersone(interaM()).catch(() => null) };
+    const q = viaPersone, d = await q.p; if (!d || giro !== S.giro || m !== viaM || !inVia()) return; if (!q.zone) { q.zone = []; const v = new Uint8Array(w * h); for (let k = 0; k < v.length; k++) { if (v[k] || d[k] < 128) continue; const f = [k]; v[k] = 1; for (let n = 0; n < f.length; n++) { const i = f[n], x = i % w; for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < v.length && !v[j] && d[j] >= 128) { v[j] = 1; f.push(j); } } if (f.length > w * h * 0.0006 && f.length < w * h * 0.3) q.zone.push(f); } }
+    if (q.di !== m) { q.di = m; q.fatte.clear(); } const c = copreM(m).o, o = new Uint8Array(w * h); let n = 0; q.zone.forEach((f, k) => { if (q.fatte.has(k)) return; let s = 0; for (const i of f) if (c[i] > 60) s++; if (s < f.length * 0.35) return; q.fatte.add(k); if (s > f.length * 0.97) return; n++; for (const i of f) o[i] = 255; });
+    if (n) { const g = S.gomma; S.gomma = false; unisciM(m, mappa(comprimiM(o, 'Zona', w, h))); S.gomma = g; m.pers = 1; aggiornaM(); avviso('Ho completato la selezione con la persona intera. Se non la vuoi, tocca Annulla.', 5000); }
+  } catch (e) { console.error(e); }
+}
+// Aggiunge al tratto `o` solo le parti di `q` che gli sono unite.
+function attaccati(q, o, w, h) { const f = [], v = new Uint8Array(w * h); for (let i = 0; i < v.length; i++) if (o[i] > 0.5) { v[i] = 1; f.push(i); } for (let n = 0; n < f.length; n++) { const i = f[n], x = i % w; for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < v.length && !v[j] && q[j] > 0.6) { v[j] = 1; o[j] = 1; f.push(j); } } }
+// Chiude i buchi piccoli, non un grande cerchio disegnato attorno a qualcosa.
+function chiudiBuchi(o, w, h) { const v = new Uint8Array(w * h); let tot = 0; for (const x of o) if (x > 0.5) tot++; for (let k = 0; k < v.length; k++) { if (v[k] || o[k] > 0.5) continue; const f = [k]; v[k] = 1; let bordo = false; for (let n = 0; n < f.length; n++) { const i = f[n], x = i % w; if (!x || x === w - 1 || i < w || i >= w * (h - 1)) bordo = true; for (const j of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < v.length && !v[j] && o[j] <= 0.5) { v[j] = 1; f.push(j); } } if (!bordo && f.length < tot) for (const i of f) o[i] = 1; } }
+function pannelloVia() {
+  const m = mAtt(), pieno = viaPiena(), n = (r.remove || []).length, gesto = (t) => comando(t, () => { attrezzo = t; aggiornaM(); }, attrezzo === t), op = (v) => { S.gomma = v; if (attrezzo === 'Sposta') attrezzo = 'Pennello'; aggiornaM(); }; if (creazione) creazione = false; regolando = false; if (S.raggio < 1 && !pieno) S.raggio = 2;
+  const modo = filaM(comando('Aggiungi', () => op(false), !S.gomma), comando('Sottrai', () => op(true), S.gomma)), out = [titolo('Rimuovi'), el('p', { class: 'consiglio' }, pieno ? 'In verde ciò che sparirà. Aggiungi ombre e riflessi, poi tocca Rimuovi.' : 'Passa sopra ciò che vuoi togliere, ombra compresa.'), modo, el('div', { class: 'metodi' }, gesto('Pennello'), gesto('Lazo'), gesto('Tocco'))]; modo.classList.add('operazione');
+  if (attrezzo === 'Pennello') { const b = comando('Adattivo', () => { completa = !completa; aggiornaM(); }, completa, 'Completa i bordi: ' + (completa ? 'acceso' : 'spento')); b.id = 'completaV'; const f = filaM(b); f.classList.add('filaA'); out.push(riga('Raggio', () => S.raggio, (v) => (S.raggio = Math.round(v * 10) / 10), { min: 0.2, max: 15, step: 0.1, dec: 'n', zero: 2, fine() {} }), f); }
+  if (attrezzo === 'Tocco') out.push(riga('Tolleranza', () => sogliaZona, (v) => (sogliaZona = v), { min: 5, max: 140, zero: 32, dec: 'n', fine() {} }));
+  out.push(el('div', { class: 'micro' }, 'Trova da solo'), el('div', { class: 'metodi' }, ...['Persone', 'Scie'].map((t) => comando(t, () => diretta(t, false))))); if (S.zoom || S.z > 1) out.push(comando('Sposta', () => { attrezzo = 'Sposta'; aggiornaM(); }, attrezzo === 'Sposta'));
+  if (n) out.push(el('div', { class: 'micro' }, 'Già tolto in questa foto'), el('button', { class: 'btn', id: 'rimettiV', onclick: () => { r.remove = []; S.tassello = ''; registra(); pannello(); pulsanti(); ridisegna(); } }, 'Rimetti tutto com’era'));
+  const a = el('button', { class: 'btn', id: 'pulisciV', onclick: () => { viaStoria.push({ auto: m.auto, strokes: [], pers: m.pers }); m.auto = null; m.strokes = []; m.pers = 0; S.gomma = false; aggiornaM(); } }, 'Pulisci'), b = el('button', { class: 'btn pieno', id: 'viaB', onclick: async () => { const m = mAtt(); if (viaAttesa) { avviso('Completo la selezione…', 2000); await viaAttesa; viaAttesa = null; } if (m === viaM && inVia()) rimuoviM(m); } }, 'Rimuovi'); a.disabled = b.disabled = !pieno; out.push(el('div', { class: 'piedeV' }, a, b)); return out;
+}
+// ---------- Bordi delle maschere ----------
+function bordoM(m, come) {
+  const [w, h] = dimensioniM(), n = w * h, c = copreM({ ...m, invert: false }).o; let a = Float32Array.from(c, (x) => x / 255); const su = come === 'Allarga' !== !!m.invert;
+  if (come === 'Sfuma') a = riquadro2(riquadro2(a, w, h, 3, 3), w, h, 3, 3);
+  else if (come === 'Aderisci') { const z = rifinisci(a, canali(interaM()), 6, 8e-4); let max = 0; for (const x of z) if (x > max) max = x; if (max > 1.5) for (let i = 0; i < n; i++) z[i] /= 255; for (let i = 0; i < n; i++) a[i] = Math.min(1, Math.max(0, z[i])); }
+  else for (let g = 0; g < 2; g++) { const p = a.slice(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; let v = p[i]; for (const j of [x ? i - 1 : i, x < w - 1 ? i + 1 : i, y ? i - w : i, y < h - 1 ? i + w : i]) v = su ? Math.max(v, p[j]) : Math.min(v, p[j]); a[i] = v; } }
+  m.auto = comprimiM(Uint8Array.from(a, (x) => Math.round(x * 255)), m.auto?.name || 'Zona', w, h); m.strokes = []; S.mostra = true; modificata();
+}
+// ---------- Le zone ricostruite dentro il file di lavoro ----------
+const a64 = async (b) => { const u = new Uint8Array(await new Response(b).arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 16000) s += String.fromCharCode(...u.subarray(i, i + 16000)); return btoa(s); };
+const sgonfia64 = async (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < u.length; i++) u[i] = b.charCodeAt(i); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
+async function imballaToppe(lista) {
+  const out = {}; for (const k of new Set(lista)) { const t = toppe.get(k) || (await banco.leggi('toppa:' + k)); if (!t?.rgb) continue;
+    const [q0, q1, q2, q3] = t.q, x0 = Math.max(0, q0 - 2), y0 = Math.max(0, q1 - 2), w = Math.min(t.n, q2 + 2) - x0, h = Math.min(t.n, q3 + 2) - y0, d = new Uint8Array(w * h * 7); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y0 + y) * t.n + x0 + x, j = y * w + x; d[j] = t.a[i]; for (let c = 0; c < 3; c++) { const v = t.rgb[i * 3 + c]; d[w * h * (1 + c) + j] = v >> 8; d[w * h * (4 + c) + j] = v & 240; } }
+    out[k] = { fw: t.fw, x: t.x, y: t.y, L: t.L, n: t.n, q: t.q, sd: t.sd, z: [x0, y0, w, h], d: await a64(new Blob([d]).stream().pipeThrough(new CompressionStream('gzip'))) }; } return out;
+}
+async function sballaToppe(o) {
+  for (const [k, t] of Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 2000)) try {
+    if (!/^[a-z0-9]{6,24}$/.test(k) || toppe.has(k) || t.n !== 512 || ![t.fw, t.x, t.y, t.L, t.sd, ...t.q, ...t.z].every(Number.isFinite) || t.q.length !== 4 || t.L <= 0 || t.fw <= 0 || typeof t.d !== 'string' || t.d.length > 4e6) continue; const [x0, y0, w, h] = t.z, d = new Uint8Array(await sgonfia64(t.d)); if (x0 < 0 || y0 < 0 || x0 + w > 512 || y0 + h > 512 || d.length !== w * h * 7) continue;
+    const a = new Uint8Array(512 * 512), rgb = new Uint16Array(512 * 512 * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y0 + y) * 512 + x0 + x, j = y * w + x; a[i] = d[j]; for (let c = 0; c < 3; c++) rgb[i * 3 + c] = d[w * h * (1 + c) + j] << 8 | d[w * h * (4 + c) + j]; }
+    const q = { fw: t.fw, x: t.x, y: t.y, L: t.L, n: 512, rgb, a, q: t.q.map((v) => Math.min(512, Math.max(0, v | 0))), sd: Math.min(0.02, Math.max(0, t.sd)) }; toppe.set(k, q); perse.delete(k); await banco.scrivi('toppa:' + k, q);
+  } catch (e) { console.warn(e); }
+}
 // ---------- Unisci scatti ----------
 const TELEFONO = matchMedia('(pointer:coarse)').matches;
 const MODI = { panorama: ['Panoramica', 'Scatti affiancati, sovrapposti per almeno un terzo. Stessa esposizione, se possibile.'], dettaglio: ['Più dettaglio', 'Più scatti della stessa scena, dalla stessa posizione. Toglie rumore e, se l’esposizione è diversa, recupera luci e ombre. Da quattro scatti in su il file cresce di 1,5 volte per lato.'], fuoco: ['Messa a fuoco', 'Stessa inquadratura, messa a fuoco spostata tra uno scatto e l’altro. Tiene la parte nitida di ciascuno.'] };
@@ -1922,8 +1987,8 @@ function dipingi() {
   }
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   c.style.width = W / dpr + 'px'; c.style.height = H / dpr + 'px'; S.region = region;
-  const gl = M.gl, show = S.scheda === 'maschere' && S.mostra && r.masks[S.masch] ? S.masch : -1;
-  M.disegna(rv, im, region, [0, 0, W, H], { show }); disegnaCornice(c);
+  const gl = M.gl, via = inVia() && mAtt(), show = !inVia() && S.scheda === 'maschere' && S.mostra && r.masks[S.masch] ? S.masch : -1;
+  M.disegna(rv, im, region, [0, 0, W, H], { show, via }); disegnaCornice(c);
   if (S.confronto) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, Math.round(W * S.taglio), H); M.disegna({ ...NEUTRA, crop: r.crop }, im, region, [0, 0, W, H]); gl.disable(gl.SCISSOR_TEST); }
   $('linea').hidden = !S.confronto; if (S.confronto) { const q = c.getBoundingClientRect(); $('linea').style.left = q.left - box.left + q.width * S.taglio + 'px'; }
   clearTimeout(dipingi.t); dipingi.t = setTimeout(istogramma, 140);
@@ -1943,9 +2008,9 @@ function registra() {
   if (!memo.set(chiave(f.file), r) && !S.avvisato) { S.avvisato = true; avviso('Impossibile conservare le modifiche sul dispositivo. Salva la ricetta da Esporta.', 9000); }
   pulsanti();
 }
-function vai(d) {creazione=false; const f = foto(); if (!f || !f.storia[f.pos + d]) return; f.pos += d; r = JSON.parse(f.storia[f.pos]); S.desid = null; S.masch = Math.min(S.masch, Math.max(0, r.masks.length - 1)); memo.set(chiave(f.file), r); f.match = f.pre = null; pannello(); pulsanti(); ridisegna(); }
+function vai(d) {creazione=false; const f = foto(); if (inVia() && d < 0 && viaStoria.length) { mAtt(); Object.assign(viaM, viaStoria.pop()); pannello(); pulsanti(); return ridisegna(); } if (!f || !f.storia[f.pos + d]) return; f.pos += d; r = JSON.parse(f.storia[f.pos]); S.desid = null; S.masch = Math.min(S.masch, Math.max(0, r.masks.length - 1)); memo.set(chiave(f.file), r); f.match = f.pre = null; pannello(); pulsanti(); ridisegna(); }
 function pulsanti() {
-  const f = foto(), ok = !!S.im && !inRitaglio(); if (S.im && f) { const g = misuraOra(); $('dati').textContent = f.dati = [...S.im.info, g.w + ' × ' + g.h].join(' · '); } $('annulla').disabled = !f || f.pos <= 0; $('ripeti').disabled = !f || f.pos >= f.storia.length - 1;
+  const f = foto(), ok = !!S.im && !inRitaglio(); if (S.im && f) { const g = misuraOra(); $('dati').textContent = f.dati = [...S.im.info, g.w + ' × ' + g.h].join(' · '); } $('annulla').disabled = !f || (f.pos <= 0 && !(inVia() && viaStoria.length)); $('ripeti').disabled = !f || f.pos >= f.storia.length - 1;
   for (const k of ['confronta', 'cento', 'adatta', 'esporta']) $(k).disabled = k === 'esporta' ? !S.im : !ok; $('confronta').setAttribute('aria-pressed', S.confronto); $('cento').setAttribute('aria-pressed', S.zoom); $('adatta').setAttribute('aria-pressed', ok && !S.zoom && S.z === 1); $('nome').textContent = f ? f.file.name : '';
 }
 function striscia() {
@@ -2025,6 +2090,7 @@ const PANNELLI = {
   dettaglio: () => [titolo('Dettaglio', el('button', { class: 'testo', onclick: () => cento() }, S.zoom ? 'Torna intera' : 'Guarda al 100%')), campo('detail', 'sharpen', 'Nitidezza', u), campo('detail', 'noise', 'Riduci rumore', u), campo('detail', 'clarity', 'Chiarezza'), campo('detail', 'dehaze', 'Foschia'),
     titolo('Effetti'), campo('effects', 'vignette', 'Vignettatura'), campo('effects', 'grain', 'Grana', u), campo('effects', 'mist', 'Diffusione morbida', u), campo('effects', 'halation', 'Alone delle luci', u)],
   maschere: () => {
+    if (modoVia) return pannelloVia();
     const m = r.masks[S.masch], N = { linear: 'Lineare', radial: 'Radiale', brush: 'Pennello', range: 'Luminanza' }, cm = (k, n, o) => riga(n, () => m[k], (v) => { m[k] = v; if (!['feather', 'lo', 'hi'].includes(k)) { S.mostra = false; const q = $('mostra'); if (q) q.checked = false; $('vistaM')?.setAttribute('aria-pressed','false'); } }, o);
     const out=strumentiM(m,N)
     if(!m||creazione)return out
@@ -2039,13 +2105,13 @@ const PANNELLI = {
     if (q) { out.push(...[['intensita', 'Intensità'], ['colore', 'Colore'], ['contrasto', 'Contrasto'], ['luce', 'Luce'], ['temperatura', 'Temperatura'], ['pelle', 'Proteggi pelle'], ['alte', 'Proteggi luci']].map(([k, n]) => riga(n, () => q.k[k], (v) => { q.k[k] = v; r = conStile(q.base, q.v, q.k, monoDi(q.firma), q.curva); }, { ...u })), el('p', {}, 'Lo stile diventa regolazioni normali: le ritrovi e le correggi in Luce e Colore.')); if (S.foto.length > 1) out.push(el('button', { class: 'btn', onclick: () => serie(q) }, 'Adatta lo stile a tutte le foto')); }
     out.push(...pannelloPreset(), salvaNome('Salva come preset', (n) => { const p = copia(r); p.masks = []; p.crop = null; delete p.remove; if (!memo.set('preset', [...pre.filter((z) => z[0] !== n), [n, p]])) avviso('Impostazioni non salvate. La memoria locale non è disponibile.'); pannello(); }));
     if (S.foto.length > 1) out.push(titolo('Serie'), el('button', { class: 'btn', onclick: apriUnione }, 'Unisci scatti'),  el('button', { class: 'btn', onclick: () => { for (const z of S.foto) if (z !== f) { const n = copia(r); n.masks = []; n.crop = null; delete n.remove; const old = z.storia.length ? JSON.parse(z.storia[z.pos]) : sana(memo.get(chiave(z.file))); if (old) { n.masks = old.masks; n.crop = old.crop; if (old.remove) n.remove = old.remove; } if (!z.storia.length) { z.storia = [JSON.stringify(old || nuovaRicetta())]; z.pos = 0; } z.storia.length = z.pos + 1; z.storia.push(JSON.stringify(n)); z.pos++; memo.set(chiave(z.file), n); } avviso('Regolazioni copiate su ' + (S.foto.length - 1) + ' foto, maschere e ritaglio esclusi.'); } }, 'Copia le regolazioni su tutte'));
-    out.push(titolo('Il tuo lavoro'), el('p', {}, 'Un solo file con le regolazioni di tutte le foto, gli stili e i preset. Serve come copia di sicurezza e per passare da iPhone a Mac: le foto non sono comprese.'), el('div', { class: 'coppia' }, el('button', { class: 'btn', onclick: salvaLavoro }, 'Salva lavoro'), el('button', { class: 'btn', onclick: () => $('ricfile').click() }, 'Apri lavoro')), titolo('Questa foto'), el('p', {}, f.file.name, el('br'), f.dati || ''), el('button', { class: 'btn', onclick: () => { r = nuovaRicetta(); r.remove = []; f.match = null; S.masch = 0; registra(); pannello(); ridisegna(); } }, 'Riporta all’originale')); return out;
+    out.push(titolo('Il tuo lavoro'), el('p', {}, 'Un solo file con le regolazioni di tutte le foto, gli stili e i preset. Serve come copia di sicurezza e per passare da iPhone a Mac: le foto non sono comprese, le zone ricostruite con «Rimuovi» sì.'), el('div', { class: 'coppia' }, el('button', { class: 'btn', onclick: salvaLavoro }, 'Salva lavoro'), el('button', { class: 'btn', onclick: () => $('ricfile').click() }, 'Apri lavoro')), titolo('Questa foto'), el('p', {}, f.file.name, el('br'), f.dati || ''), el('button', { class: 'btn', onclick: () => { r = nuovaRicetta(); r.remove = []; f.match = null; S.masch = 0; registra(); pannello(); ridisegna(); } }, 'Riporta all’originale')); return out;
   },
 };
 function pannello() {
   $('app').dataset.lente=S.scheda
   $('cerchio').hidden=true
- const p = $('pannello'), y = p.dataset.s === S.scheda ? p.scrollTop : 0; p.dataset.s = S.scheda; for (const b of document.querySelectorAll('#schede button')) b.setAttribute('aria-pressed', b.dataset.k === S.scheda); if (!S.im) { p.replaceChildren(el('p', {}, 'Apri una foto per iniziare.')); return; } p.replaceChildren(...PANNELLI[S.scheda]()); p.scrollTop = y; }
+ const p = $('pannello'), y = p.dataset.s === (inVia() ? 'rimuovi' : S.scheda) ? p.scrollTop : 0; p.dataset.s = inVia() ? 'rimuovi' : S.scheda; for (const b of document.querySelectorAll('#schede button')) b.setAttribute('aria-pressed', b.dataset.k === (inVia() ? 'rimuovi' : S.scheda)); $('app').dataset.via = inVia(); if (!S.im) { p.replaceChildren(el('p', {}, 'Apri una foto per iniziare.')); return; } p.replaceChildren(...PANNELLI[S.scheda]()); p.scrollTop = y; }
 
 // ---------- Style Match ----------
 async function riferimento(file) {
@@ -2074,7 +2140,7 @@ function gesti() {
       $('tratto').hidden=true;if (g?.m) { if (g.t === 'brush') g.m.strokes.pop(); else if(g.geo)g.m.geo = g.geo; S.mostra = g.mostra; const q = $('mostra'); if (q) q.checked = S.mostra; }
       const [a, b] = [...dita.values()], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; g = { t: 'pizzico', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: S.z, p: pos({ clientX: m[0], clientY: m[1] }), m }; try { area.setPointerCapture(e.pointerId); } catch {} ridisegna(); e.preventDefault(); return;
     }
-    if (g || dita.size > 2) return; const m = !regolando && !creazione && S.scheda === 'maschere' && r.masks[S.masch], p = m && m.type !== 'range' && !S.confronto ? posF(e) : pos(e);
+    if (g || dita.size > 2) return; const m = !regolando && !creazione && S.scheda === 'maschere' && mAtt(), p = m && m.type !== 'range' && !S.confronto ? posF(e) : pos(e);
     if(m?.type==='brush'&&!S.confronto&&e.target!==c)return;
     if (S.confronto) g = { t: 'taglio' };
     else if(m?.type==='brush'&&['Lazo','Tocco'].includes(attrezzo)){
@@ -2100,10 +2166,10 @@ function gesti() {
   // Porta il punto p della foto (0-1) sotto la posizione m dello schermo.
   const porta = (p, m) => { const b = area.getBoundingClientRect(), d = densita(), im = S.zoom ? geo(r.crop, S.intera.w, S.intera.h) : misuraOra(), k = Math.min((b.width - bordo()) / im.w, (b.height - bordo()) / im.h) * S.z, w = S.zoom ? im.w / d : im.w * k, h = S.zoom ? im.h / d : im.h * k; S.centro = [p[0] - (m[0] - b.left - b.width / 2) / w, p[1] - (m[1] - b.top - b.height / 2) / h].map((x) => Math.min(1, Math.max(0, x))); ridisegna(); };
   const fine = (e) => { dita.delete(e.pointerId); if (g?.t === 'pizzico') { if (!dita.size) g = null; return; }
-    if (e.type === 'pointerup' && e.pointerType === 'touch' && !inRitaglio() && !(S.scheda === 'maschere' && r.masks[S.masch]) && !S.confronto && S.im) { if (e.timeStamp - tocco < 320) { tocco = 0; S.zoom || S.z > 1 ? adatta() : cento(...pos(e)); } else tocco = e.timeStamp; }
-    if (!g || g.id !== e.pointerId) return; const t=g.t,ultimo=g;g=null;if(t==='Lazo'||t==='Tocco'){$('tratto').hidden=true;if(e.type==='pointerup'&&r.masks[S.masch]===ultimo.m)terminaM(ultimo);return} if (t === 'brush' && e.type === 'pointerup' && r.masks[S.masch] === ultimo.m) { try { if (adattaM(ultimo.m)) return; } catch (x) { console.error(x); } } if (['linear', 'radial', 'brush'].includes(t)) registra(); if (t === 'brush' && !$('rimuoviB')) pannello(); };
+    if (e.type === 'pointerup' && e.pointerType === 'touch' && !inRitaglio() && !(S.scheda === 'maschere' && mAtt()) && !S.confronto && S.im) { if (e.timeStamp - tocco < 320) { tocco = 0; S.zoom || S.z > 1 ? adatta() : cento(...pos(e)); } else tocco = e.timeStamp; }
+    if (!g || g.id !== e.pointerId) return; const t=g.t,ultimo=g;g=null;if(t==='Lazo'||t==='Tocco'){$('tratto').hidden=true;if(e.type==='pointerup'&&mAtt()===ultimo.m)terminaM(ultimo);return} if (t === 'brush' && e.type === 'pointerup' && mAtt() === ultimo.m) { if (ultimo.m === viaM) return trattoVia(ultimo.m); try { if (adattaM(ultimo.m)) return; } catch (x) { console.error(x); } } if (['linear', 'radial', 'brush'].includes(t)) registra(); if (t === 'brush' && !$('rimuoviB')) pannello(); };
   area.addEventListener('pointermove', muovi); area.addEventListener('pointerup', fine); area.addEventListener('pointercancel', fine);
-  c.addEventListener('dblclick', (e) => { if (matchMedia('(hover:hover)').matches && !(S.scheda === 'maschere' && r.masks[S.masch]) && !S.confronto) cento(...pos(e)); });
+  c.addEventListener('dblclick', (e) => { if (matchMedia('(hover:hover)').matches && !(S.scheda === 'maschere' && mAtt()) && !S.confronto) cento(...pos(e)); });
 }
 
 // ---------- Salvataggio ----------
@@ -2115,7 +2181,7 @@ async function salva(nome, blob) {
 let pronto = null;
 async function esempio() { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent($('esempio').textContent.trim()); await i.decode(); const c = document.createElement('canvas'); c.width = 2400; c.height = 1600; c.getContext('2d').drawImage(i, 0, 0, 2400, 1600); const b = await new Promise((z) => c.toBlob(z, 'image/png')); return aggiungi([new File([b], 'Esempio.png', { type: 'image/png', lastModified: 1 })]); }
 
-const ICONE = { luce: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5', colore: 'M12 2Q5 10 5 15a7 7 0 0 0 14 0Q19 10 12 2ZM9 15q0 3 3 3', dettaglio: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6M10 7v6', ritaglio: 'M7 2v15h15M2 7h15v15', maschere: 'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M5.5 18.5L18.5 5.5M9 20L20 9M14 20L20 14', stili: 'M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4' };
+const ICONE = { rimuovi: 'M4 15L13 6L19 12L12 19H8ZM9 10L15 16M4 21H20', luce: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5', colore: 'M12 2Q5 10 5 15a7 7 0 0 0 14 0Q19 10 12 2ZM9 15q0 3 3 3', dettaglio: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6M10 7v6', ritaglio: 'M7 2v15h15M2 7h15v15', maschere: 'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M5.5 18.5L18.5 5.5M9 20L20 9M14 20L20 14', stili: 'M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4' };
 // Pannello dell'iPhone: 0 chiuso (104 px), 1 normale (300 px), 2 espanso (65%).
 function foglio(n) { foglio.h = n; const f = $('fianco'); f.style.setProperty('--h', n === 0 ? '104px' : n === 1 ? baseH()+'px' : '65dvh'); f.classList.toggle('chiuso', n === 0); $('maniglia').setAttribute('aria-expanded', n > 0); }
 function trascinaFoglio() {
@@ -2128,7 +2194,7 @@ function trascinaFoglio() {
 function parti() {
   try { M = new Motore($('tela')); } catch (e) { $('vuoto').hidden = true; stato('Photolab non può partire: ' + e.message); return; }
   M.onRestore = () => { S.tassello = ''; if (S.a) M.analisi(S.a); ridisegna(); };
-  for (const [k, n] of [['luce', 'Luce'], ['colore', 'Colore'], ['dettaglio', 'Dettaglio'], ['ritaglio', 'Ritaglio'], ['maschere', 'Maschere'], ['stili', 'Stili']]) { const b = el('button', { onclick: () => { const era = S.scheda === 'ritaglio'; if (era !== (k === 'ritaglio')) { S.zoom = S.confronto = false; S.z = 1; S.tassello = ''; S.linea = false; } S.scheda = k;creazione=false;regolando=false;if(k==='maschere'){S.confronto=false;S.mostra=true} if (!foglio.h||foglio.h===1) foglio(1); pannello(); pulsanti(); if (era && k !== 'ritaglio' && S.im) { if (foglio.h === 1) foglio(1); dipingi(); faiMini(foto()); striscia(); } else ridisegna(); } }); b.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONE[k]}"/></svg>`; b.append(n); b.dataset.k = k; $('schede').append(b); }
+  for (const [k, n] of [['luce', 'Luce'], ['colore', 'Colore'], ['dettaglio', 'Dettaglio'], ['ritaglio', 'Ritaglio'], ['maschere', 'Maschere'], ['rimuovi', 'Rimuovi'], ['stili', 'Stili']]) { const b = el('button', { onclick: () => { const era = S.scheda === 'ritaglio', nome = k; modoVia = k === 'rimuovi'; { const k = nome === 'rimuovi' ? 'maschere' : nome; if (era !== (k === 'ritaglio')) { S.zoom = S.confronto = false; S.z = 1; S.tassello = ''; S.linea = false; } S.scheda = k;creazione=false;regolando=false;if(k==='maschere'){S.confronto=false;S.mostra=true} if (!foglio.h||foglio.h===1) foglio(1); pannello(); pulsanti(); if (era && k !== 'ritaglio' && S.im) { if (foglio.h === 1) foglio(1); dipingi(); faiMini(foto()); striscia(); } else ridisegna(); } } }); b.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONE[k]}"/></svg>`; b.append(n); b.dataset.k = k; $('schede').append(b); }
   for (const k of ['apri', 'apri2']) $(k).addEventListener('click', () => $('file').click()); $('file').addEventListener('change', (e) => { aggiungi(e.target.files); e.target.value = ''; }); $('rif').addEventListener('change', (e) => { if (e.target.files[0]) riferimento(e.target.files[0]); e.target.value = ''; }); $('demo').addEventListener('click', esempio);
   $('annulla').addEventListener('click', () => vai(-1)); $('ripeti').addEventListener('click', () => vai(1)); $('confronta').addEventListener('click', () => { S.confronto = !S.confronto; S.taglio = 1; pulsanti(); ridisegna(); }); $('cento').addEventListener('click', () => { if (!S.zoom) cento(); }); $('adatta').addEventListener('click', adatta);
   $('nascondi').addEventListener('click', () => { const v = $('app').classList.toggle('largo'); $('nascondi').setAttribute('aria-pressed', v); });
@@ -2136,7 +2202,7 @@ function parti() {
   $('finestra').oncancel=e=>{if($('crea').disabled)e.preventDefault()};const scartaEsportazione=()=>{pronto=null;$('salva').hidden=true;$('esito').textContent='';$('singoli').replaceChildren()}
  for(const id of ['formato','qualita','lato','dpi','nitst','adatta2','quali'])$(id).addEventListener('input',scartaEsportazione)
  for (const k of ['formato', 'lato', 'dpi', 'adatta2', 'quali']) $(k).addEventListener('change', aggiornaMisura); $('lato').append(el('optgroup', { label: 'Stampa, in cm' }, ...STAMPE.map(([n, l, c]) => el('option', { value: 's' + l + 'x' + (c || +n.split(' ')[0]) }, /cm|SELPHY/.test(n) ? n : n + ' cm')))); $('nitst').addEventListener('input', (e) => { $('nv').textContent = e.target.value; }); $('qualita').addEventListener('input', (e) => { $('qv').textContent = e.target.value; });
-  $('ricsalva').addEventListener('click', () => salva(foto().file.name + '.photolab.json', new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' }))); $('ricapri').addEventListener('click', () => $('ricfile').click());
+  $('ricsalva').addEventListener('click', async () => { const t = await imballaToppe(r.remove || []), q = { ...r }; delete q.remove; salva(foto().file.name + '.photolab.json', new Blob([JSON.stringify(Object.keys(t).length ? { ...q, remove: r.remove, toppe: t, di: [S.im.fw, S.im.fh] } : q)], { type: 'application/json' })); }); $('ricapri').addEventListener('click', () => $('ricfile').click());
   $('prefile').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) importaPreset(f); }); $('ricfile').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) apriJson(f); });
   addEventListener('dragover', (e) => e.preventDefault()); addEventListener('drop', (e) => { e.preventDefault(); if (!$('analisiM').open && !dlg.open && !$('unione').open && !$('finestra').open && e.dataTransfer?.files.length) aggiungi(e.dataTransfer.files); });
   addEventListener('keydown', (e) => { if ($('analisiM').open || dlg.open || $('unione').open || $('finestra').open || /text/.test(e.target.type)) return; if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); vai(e.shiftKey ? 1 : -1); } else if (e.key === '\\') $('confronta').click(); });
@@ -2177,7 +2243,7 @@ const CONCETTI = [
   [/\b((?:recuper\w*|abbass\w*|riduc\w*|conten\w*|attenu\w*|protegg\w*|recover|reduce|lower|preserve|protect)\b.{0,16}\b(?:alte luci|luci|highlights?)|alte luci (?:morbide|controllate|delicate)|soft highlights|luci morbide)\b/, { highlights: -30, protHigh: 50 }], [/\b(alte luci brillanti|luci brillanti|bright highlights)\b/, { highlights: 14, whites: 10 }],
   [/\b(desatur\w*|smorzat\w*|spent[oiae]|muted|colori (?:tenui|delicati)|low saturation|washed)\b/, { saturation: -20 }], [/\b(satur[oaie]|sovrasaturo|vivid\w*|vivac\w*|vibrant\w*|brillant[ei]|colori (?:accesi|intensi|ricchi)|rich colou?rs|colou?rful)\b/, { vibrance: 24, saturation: 6 }],
   [/\b(nitid\w*|dettagliat\w*|sharp\w*|crisp|dettagli|detailed|details)\b/, { sharpen: 28, clarity: 6 }], [/\b(texture|materic\w*|struttura|gritty)\b/, { clarity: 18, sharpen: 12 }], [/\b(morbid[oiae]|soft\w*|delicat[oiae]|gentle)\b/, { clarity: -10, contrast: -6 }], [/\b(bagliore|glow\w*|black mist|pro.?mist|bloom|diffus\w*)\b/, { mist: 28 }], [/\b(halation|alone rosso|aloni rossi)\b/, { halation: 30 }],
-  [/\b(grana|grain\w*|granulos\w*)\b/, { grain: 26 }], [/\b(vignett\w*)\b/, { vignette: 20 }], [/\b((?:togli\w*|rimuov\w*|elimin\w*|riduc\w*|remove|reduce|cut)\b.{0,12}\b(?:foschia|nebbia|haze|fog)|dehaze|aria limpida|limpid\w*|clear air)\b/, { dehaze: 26 }], [/\b(foschia|nebbia|nebbios\w*|haz[ey]|fog\w*|mist[y]?)\b/, { dehaze: -18, mist: 12 }], [/\b((?:riduc\w*|togli\w*|elimin\w*|rimuov\w*|reduce|remove|denoise)\b.{0,14}\b(?:rumore|noise)|noise reduction|denoise)\b/, { noise: 32 }],
+  [/\b(grana|grain\w*|granulos\w*)\b/, { grain: 26 }], [/\b(vignett\w*)\b/, { vignette: 32 }], [/\b((?:togli\w*|rimuov\w*|elimin\w*|riduc\w*|remove|reduce|cut)\b.{0,12}\b(?:foschia|nebbia|haze|fog)|dehaze|aria limpida|limpid\w*|clear air)\b/, { dehaze: 26 }], [/\b(foschia|nebbia|nebbios\w*|haz[ey]|fog\w*|mist[y]?)\b/, { dehaze: -18, mist: 12 }], [/\b((?:riduc\w*|togli\w*|elimin\w*|rimuov\w*|reduce|remove|denoise)\b.{0,14}\b(?:rumore|noise)|noise reduction|denoise)\b/, { noise: 32 }],
   [/\b(?:ombre|shadows?)\b.{0,14}\b(?:blu|blue|azzurr\w*)|(?:blu|blue|bluish) (?:nelle ombre|shadows?)/, {}, { s: [255, 20] }], [/\b(?:ombre|shadows?)\b.{0,14}\b(?:teal|turchesi?|verde acqua|cyan)|teal shadows?/, {}, { s: [205, 22] }], [/\b(?:ombre|shadows?)\b.{0,14}\b(?:verdi|verde|green)|green(?:ish)? shadows?/, {}, { s: [150, 16] }], [/\b(?:ombre|shadows?)\b.{0,14}\b(?:viola|purple)/, {}, { s: [300, 16] }], [/\b(?:luci|highlights?)\b.{0,14}\b(?:calde|dorate|warm|golden|orange|arancio\w*)|(?:warm|golden) highlights?/, {}, { h: [68, 20] }],
 ];
 // Visioni: intenzioni complete, con un carattere proprio. Se il testo ne contiene una, dà la base; il resto la modifica.
@@ -2221,10 +2287,10 @@ function leggiPrompt(testo) {
     const NO = /\b(no|non|ne|senza|niente|nessun\w*|evit\w*|mai|without|avoid\w*|don'?t|not|never|zero)\b/, eredita = (negPrima === 'evita' && c.split(' ').length < 6 && !/^(?:usa|rendi|schiar|scur|alza|abbassa|scald|raffredd|aumenta|use|make|add)/.test(c)) || (negPrima === 'non' && /^(?:o |ne |or )?\w+(?:are|ere|ire)\b/.test(c));
     if (NO.test(c) || eredita) {
       negPrima = /\b(evit\w*|avoid\w*)\b/.test(c) ? 'evita' : /\b(non|don'?t|not|never|mai)\b/.test(c) ? 'non' : negPrima; const via = [['vignette', /vignett/], ['grain', /\b(grana|grain)\b/], ['mist', /\b(bagliore|glow|bloom|diffusione)\b/], ['halation', /halation/]].find(([, re]) => re.test(c)); if (via) { fissi[via[0]] = 0; daVincoli.push(c); continue; } if (/troppo|eccessiv|esagerat|too |overly/.test(c) && !/hdr|satur/.test(c)) { daVincoli.push(c); continue; }
-      if (/pelle|skin|volt|vis[oi]|face|incarnat/.test(c)) { fissi.skin = 75; } else if (/satur/.test(c)) { fissi.capSat = 1; } else if (/bruciat|blown|clip|alte luci|highlight/.test(c)) { somma.highlights = (somma.highlights || 0) - 18; fissi.protHigh = 60; } else if (/hdr|artificial|finto|innatural|fake|unnatural|over.?process|esager/.test(c)) fissi.capHdr = 1; else if (/alter|modific|cambi|aggiung|rimuov|spost|ritagli|chang|add|remov|crop|alone|aloni|halo|plastic/.test(c)) note.add('Photolab non altera persone, oggetti o inquadratura.'); else ignoti.push(c); continue;
+      if (/pelle|skin|volt|vis[oi]|face|incarnat/.test(c)) { fissi.skin = 75; } else if (/satur/.test(c)) { fissi.capSat = 1; } else if (/bruciat|blown|clip|alte luci|highlight/.test(c)) fissi.protHigh = 60; else if (/hdr|artificial|finto|innatural|fake|unnatural|over.?process|esager/.test(c)) fissi.capHdr = 1; else if (/alter|modific|cambi|aggiung|rimuov|spost|ritagli|chang|add|remov|crop|alone|aloni|halo|plastic/.test(c)) note.add('Photolab non altera persone, oggetti o inquadratura.'); else ignoti.push(c); continue;
     }
     if (/^(?:e |poi |deve |devi |bisogna |si deve |please )?(?:mantien\w*|mantenend\w*|mantener\w*|conserv\w*|preserv\w*|rispett\w*|protegg\w*|protect\w*|lasci\w*|tieni|keep\w*|maintain\w*|retain\w*|respect\w*)\b/.test(c)) {
-      if (/pelle|skin|incarnat|volt|vis[oi]\b|face/.test(c)) fissi.skin = 75; else if (/alte luci|highlight|\bluci\b/.test(c)) { fissi.protHigh = 60; somma.highlights = (somma.highlights || 0) - 10; } else if (/ombre|shadow|\bneri\b|blacks/.test(c)) ombreVive = true; else if (/grana|grain|rumore|noise/.test(c)) somma.noise = 0; daVincoli.push(c); continue;
+      if (/pelle|skin|incarnat|volt|vis[oi]\b|face/.test(c)) fissi.skin = 75; else if (/alte luci|highlight|\bluci\b/.test(c)) fissi.protHigh = 60; else if (/ombre|shadow|\bneri\b|blacks/.test(c)) ombreVive = true; else if (/grana|grain|rumore|noise/.test(c)) somma.noise = 0; daVincoli.push(c); continue;
     }
     const rit = c.match(/\b(?:ritagli\w*|crop\w*|taglio)\b/); if (rit) { conferma.push(c); continue; }
     const posto = POSTI.find(([, re]) => re.test(c))?.[0], selettiva = /\b(?:luce selettiva|fascio di luce|raggi\w* di luce|lama di luce|pozz\w* di luce|riflettore|faro|spot ?light|pool of light|selective light\w*|beam of light|shaft of light)\b/.test(c);
@@ -2267,6 +2333,94 @@ async function applicaPrompt(q, v, selezione) {
 
 // Punti di partenza da toccare e modificare: solo luce, colore e atmosfera, cioè quello che lo sviluppo può fare.
 const PRONTI = [['Alba in montagna', 'Luce d’alba calda sulle cime, ombre fredde, foschia leggera, grading teal e oro, alte luci morbide, dettagli nitidi'], ['Bosco nella nebbia', 'Nebbia leggera, verdi profondi, luce soffusa, contrasto basso, toni freddi, grana leggera'], ['Lago turchese', 'Acqua turchese, verdi intensi, effetto polarizzatore, alte luci bilanciate, micro-contrasto, cielo più blu'], ['Mare in tempesta', 'Atmosfera di tempesta, blu profondi, contrasto profondo, colori spenti, ombre dense, dettagli nitidi'], ['Tramonto dorato', 'Luce dorata, arancioni caldi, alte luci morbide, ombre aperte, colori vivaci ma naturali'], ['Autunno', 'Colori autunnali, luce calda, contrasto leggero, foschia leggera, dettagli nitidi'], ['Ora blu', 'Ora blu, ombre blu, alte luci calde, contrasto cinematografico, riduci rumore'], ['Pastello', 'Toni pastello, luce soffusa, atmosfera serena, contrasto basso, alte luci pulite'], ['Neve e ghiaccio', 'Neve pulita, toni freddi, blu profondi, alta chiarezza, esposizione bilanciata'], ['Notte al neon', 'Neon, teal e magenta, neri profondi, alone rosso leggero, riduci rumore']];
+// ---------- Divieti e ambito: si leggono prima di tutto il resto e si impongono sul piano finito ----------
+// «Non toccare le alte luci», «niente grana o contrasto globale», «lascia il cielo com'è», «solo la persona».
+const VOCI_DIV = [[['highlights', 'whites'], /\balte luci\b|\bluci\b|\bhighlights?\b/, 'alte luci'], [['shadows'], /\bombre\b|\bshadows?\b/, 'ombre'], [['whites'], /\bbianchi\b|\bwhites\b/, 'bianchi'], [['blacks'], /\bneri\b|\bblacks\b/, 'neri'],
+  [['exposure'], /\besposizione\b|\bluminosita\b|\bexposure\b|\bbrightness\b/, 'esposizione'], [['contrast'], /\bcontrast[oi]?\b/, 'contrasto'], [['saturation', 'vibrance'], /\bsaturazione\b|\bvividezza\b|\bsaturation\b|\bvibrance\b/, 'saturazione'], [['temperature', 'tint'], /\btemperatura\b|\bbilanciamento(?: del bianco)?\b|\bcalore\b|\btinta\b|\bwhite balance\b|\btemperature\b/, 'temperatura'],
+  [['temperature', 'tint', 'vibrance', 'saturation', 'colori'], /\bcolor[ei]\b|\bcromi[ae]\b|\bcolou?rs?\b/, 'colori'], [['grain'], /\bgrana\b|\bgrain\b/, 'grana'], [['vignette'], /\bvignett\w*/, 'vignettatura'], [['clarity'], /\bchiarezza\b|\btexture\b|\bmicro.?contrasto\b|\bclarity\b/, 'chiarezza'], [['sharpen'], /\bnitidezza\b|\bsharp\w*/, 'nitidezza'],
+  [['dehaze'], /\bfoschia\b|\bnebbia\b|\bhaze\b|\bfog\b/, 'foschia'], [['noise'], /\brumore\b|\bnoise\b/, 'riduzione rumore'], [['mist'], /\bbagliore\b|\bdiffusione\b|\bglow\b|\bbloom\b|\bmist\b/, 'diffusione'], [['halation'], /\balone\b|\bhalation\b/, 'alone delle luci']];
+const LOCALI = ['exposure', 'temperature', 'saturation', 'highlights', 'shadows', 'clarity'];
+// Verbi con un verso: vietano solo quella direzione.
+const VERSI = [[/^scur|^darken/, 'exposure', -1], [/^schiar|^illumin|^brighten/, 'exposure', 1], [/^scald|^riscald|^warm/, 'temperature', 1], [/^raffredd|^cool/, 'temperature', -1], [/^desatur/, 'saturation', -1], [/^satur/, 'saturation', 1], [/^contrast/, 'contrast', 1], [/^(?:aument|alz|increas|rais)/, '', 1], [/^(?:abbass|riduc|diminu|reduc|lower)/, '', -1]];
+// Richieste di misura o sul contenuto («non troppo saturo», «senza perdere dettagli»): non sono divieti, le tratta l'interprete.
+const MISURA = /\b(?:tropp\w*|eccess\w*|esager\w*|perd\w*|bruci\w*|clip\w*|blown|schiacc\w*|artific\w*|fint\w*|plastic\w*|innatur\w*|hdr|aloni|halos?|aggiung\w*|rimuov\w*|insert\w*|inserisc\w*|gener\w*|ricostru\w*|spost\w*|ritagli\w*|crop\w*|too|overly|pelle|skin|incarnat\w*)\b/;
+function leggiVincoli(testo) {
+  const out = { divieti: [], protette: [], solo: null, altro: false, testo: '' }; if (!testo.trim()) return out;
+  let t = pulisci(testo).replace(/bianco e nero/g, 'bianco_e_nero').replace(/black and white/g, 'bianco_e_nero');
+  const FERMO = "(?:invariat\\w*|intatt\\w*|inalterat\\w*|immutat\\w*|cosi com[e']\\S*(?: e)?|com'e(?:ra)?|come (?:sono|prima|sta(?:nno)?|era(?:no)?|e)\\b|unchanged|untouched|as is|intact|alone)";
+  t = t.replace(new RegExp("\\b(?:lascia(?:ndo|re|te)?|mantien\\w*|mantenend\\w*|mantenere|tieni|tenendo|conserva\\w*|keep\\w*|leav\\w*)\\b([^.;!?\\n]*?)\\b" + FERMO, 'g'), (x, a) => ' ; non toccare ' + a + ' ; ').replace(new RegExp("(^|[.;,\\n])([^.;,\\n]{3,40}?)\\b(?:resta\\w*|riman\\w*|stays?|remains?)\\s+" + FERMO, 'g'), (x, p, a) => p + ' ; non toccare ' + a + ' ; ');
+  t = t.replace(/\b(?:solo|soltanto|solamente|esclusivamente|unicamente|only)\b(?=\s+(?:(?:su|sul|sulla|sullo|sui|sulle|nel|nella|il|lo|la|le|i|gli|on|in|the|per|alla|al)\s+){0,2}([a-z]+))/g, (x, p) => { const z = ZONE_PROMPT.find(([, re]) => re.test(p))?.[0]; if (!z) return x; out.solo = out.solo && out.solo !== z ? '?' : z; return ' '; });
+  // «cielo più scuro senza toccare la persona»: il divieto è una frase a sé.
+  t = t.replace(/(\S)\s+(?=(?:senza|without|niente|nessuna?)\s|(?:non|don't|do not)\s+(?:toc|mod|alt|cam|var|rit|int|touch|chang)\w*)/g, '$1 ; ');
+  const pezzi = t.split(/([.;:!?\n]+(?!\d)|,(?!\d)|\b(?:ma|pero|but|mentre|while|invece)\b|\b(?:e|ed|and|o|od|or|ne|nor)\b)/), tieni = []; let ctx = null;
+  for (let i = 0; i < pezzi.length; i += 2) {
+    const sep = i ? pezzi[i - 1] : '', c = pezzi[i].trim(); if (/[.;:!?\n]|^(?:ma|pero|but|mentre|while|invece)$/.test(sep)) ctx = null; if (!c) { tieni.push([sep, '']); continue; }
+    let m = c.match(/\b(?:non|senza|evita(?:re|ndo)?(?: di)?|mai|don't|do not|not|without|avoid|never)\b(?:\s+(?:mi|ci|lo|la|le|li|di|voglio|devi|deve|bisogna|piu|anche))*\s+(tocc\w*|modific\w*|alter\w*|cambi\w*|varia\w*|ritocc\w*|interven\w*|touch\w*|chang\w*|aument\w*|alz\w*|abbass\w*|riduc\w*|ridur\w*|diminu\w*|usa\w*|mett\w*|applic\w*|scur\w*|schiar\w*|illumin\w*|scald\w*|riscald\w*|raffredd\w*|satur(?:are|ate|a|ating)\b|desatur\w*|contrast(?:are|ate|a)\b|increas\w*|rais\w*|reduc\w*|lower\w*|darken\w*|brighten\w*|warm\w*|cool\w*)/), nuovo = null;
+    if (!MISURA.test(c)) { if (m) { const v = VERSI.find(([re]) => re.test(m[1].replace(/^ridur/, 'riduc'))); nuovo = { verso: v ? v[2] : 0, di: v?.[1] || '' }; } else if (/^(?:e |con |with )?(?:niente|nessun\w*|no|ne|senza|zero|evita(?:re|ndo)?|without|avoid)\b/.test(c) || /^non (?:in |troppa |a )?\S+$/.test(c)) nuovo = { verso: 0, di: '', nome: true }; }
+    else if (/\b(?:non|senza|niente|evita\w*|no|without|avoid)\b/.test(c)) ctx = null;
+    const corpo = c.replace(/^.*?\b(?:niente|nessun\w*|senza|evita\w*|non|no|zero|without|avoid|don't|not|never|mai)\b/, ''), chiavi = VOCI_DIV.filter(([k, re]) => re.test(corpo)).filter(([k], n, a) => !(k[0] === 'highlights' && /bianchi/.test(corpo) && !/luci/.test(corpo))), zona = ZONE_PROMPT.find(([, re]) => re.test(corpo))?.[0] || null;
+    // «…o contrasto globale, né vignettatura»: in un elenco il divieto continua finché ci sono solo nomi.
+    const soloNomi = ctx && !/\b(?:piu|meno|molto|poco|legger\w*|more|less)\b|\d/.test(c) && !/[a-z]{4,}/.test([...VOCI_DIV.map((x) => x[1]), ...ZONE_PROMPT.map((x) => x[1]), /\bglobal\w*|\bgeneral\w*|\boverall|\banche\b|\bdella?\b|\bdelle\b|\bdegli\b|\bnemmeno\b|\bneppure\b|\bneanche\b|\btocc\w*/].reduce((s, re) => s.replace(new RegExp(re.source, 'g'), ' '), c));
+    const d = nuovo || (soloNomi ? ctx : null); if (!d || d.nome && !chiavi.length && !/bianco_e_nero/.test(corpo)) { if (d?.nome || nuovo) ctx = null; if (!nuovo && !soloNomi) ctx = null; tieni.push([sep, pezzi[i]]); continue; }
+    if (/bianco_e_nero/.test(corpo)) { out.altro = true; ctx = d; continue; }
+    const globale = /\bglobal\w*|\bgeneral[ei]\b|\boverall\b|\btutta la foto\b/.test(c), verso = d.verso;
+    if (!chiavi.length && !zona) { if (/\b(?:altro|resto|anything else|rest)\b/.test(corpo)) { out.altro = true; ctx = d; continue; } if (verso && d.di && !/[a-z]{4,}/.test(corpo.replace(/\b(?:scur|schiar|illumin|scald|riscald|raffredd|satur|desatur|contrast|darken|brighten|warm|cool)\w*|\b(?:foto|immagine|photo|image|tutta|piu|troppo|ulteriormente)\b/g, ''))) { out.divieti.push({ k: [d.di], nome: { exposure: verso > 0 ? 'non schiarire' : 'non scurire', temperature: verso > 0 ? 'non scaldare' : 'non raffreddare', saturation: verso > 0 ? 'non saturare' : 'non desaturare', contrast: 'non contrastare' }[d.di], verso }); ctx = d; continue; } tieni.push([sep, pezzi[i]]); ctx = null; continue; }
+    ctx = d; if (chiavi.length) for (const [k, , nome] of chiavi) out.divieti.push({ k, nome: nome + (globale ? ' sull’intera foto' : ''), globale, verso: d.di && !['exposure'].includes(d.di) ? 0 : verso, zona });
+    else if (verso && d.di) out.divieti.push({ k: [d.di], zona, verso, nome: zona.toLowerCase() + ': ' + ({ exposure: verso > 0 ? 'non schiarire' : 'non scurire', temperature: verso > 0 ? 'non scaldare' : 'non raffreddare', saturation: verso > 0 ? 'non saturare' : 'non desaturare', contrast: 'non contrastare' })[d.di] });
+    else if (!out.protette.includes(zona)) out.protette.push(zona);
+  }
+  out.testo = tieni.map(([s, c]) => s + c).join(' ').replace(/bianco_e_nero/g, 'bianco e nero').replace(/\s+/g, ' ').replace(/^(?:[\s,;.]|\b(?:e|ed|ma|pero|o|ne|and|but)\b)+/, '').replace(/(?:[\s,;]|\b(?:e|ed|ma|pero|o|ne|and|but|con)\b)+$/, '').replace(/([,;.]\s*)+(?=[,;.])/g, '').trim();
+  if (out.solo === '?' || out.solo && ZONE_PROMPT.some(([z, re]) => z !== out.solo && re.test(out.testo))) out.solo = null;
+  if (!out.divieti.length && !out.protette.length && !out.solo && !out.altro) out.testo = testo; return out;
+}
+// Copertura 0-255 di qualunque maschera, nelle dimensioni usate dalle maschere.
+function copreT(m) {
+  if (m.type === 'brush') return copreM(m); const [w, h] = dimensioniM(), o = new Uint8Array(w * h), g = m.geo, f = m.feather / 100, lis = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, k = Math.max(w, h), ax = w / k, ay = h / k, dx = (g[2] - g[0]) * ax, dy = (g[3] - g[1]) * ay, D = Math.max(dx * dx + dy * dy, 1e-6);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x + 0.5) / w, v = (y + 0.5) / h; let p = m.type === 'linear' ? 1 - lis(0, 1, ((u - g[0]) * ax * dx + (v - g[1]) * ay * dy) / D) : m.type === 'radial' ? 1 - lis(1 - f, 1 + f * 0.25 + 1e-3, Math.hypot((u - g[0]) / Math.max(g[2], 1e-3), (v - g[1]) / Math.max(g[3], 1e-3))) : 1; if (m.invert) p = 1 - p; o[y * w + x] = Math.round(p * 255); }
+  return { w, h, o };
+}
+const LIBERE = { Cielo: ['Persone', 'Scie'], Persone: ['Cielo', 'Sfondo'], Scie: ['Cielo'], Sfondo: ['Persone'] };
+// Quali zone vanno davvero riconosciute: solo se il piano le toccherebbe.
+function zoneDaProteggere(q, v, r, vecchie, righe, attiva) {
+  if (attiva >= 0) return []; const cambia = ['light', 'color', 'detail', 'effects', 'grade', 'hsl'].some((g) => JSON.stringify(v[g]) !== JSON.stringify(r[g])), nuove = v.masks.map((_, i) => i).filter((i) => i >= vecchie.length).map((i) => righe[i]);
+  if (q.solo) return cambia || nuove.some((n) => n !== q.solo) ? [q.solo] : [];
+  const verso = (z) => q.divieti.some((d) => d.zona === z && d.k.some((k) => { const g = DOVE[k], x = g ? v[g][k] - r[g][k] : 0; return d.verso ? x * d.verso > 0 : x !== 0; }));
+  return [...new Set([...q.protette.filter((z) => cambia || nuove.some((n) => !LIBERE[z]?.includes(n))), ...q.divieti.filter((d) => d.zona && verso(d.zona)).map((d) => d.zona)])];
+}
+// Impone i divieti sul piano `v`, partendo da `r`. `zone` contiene le maschere delle zone protette o esclusive.
+function imponiVincoli(q, v, r, vecchie, righe, zone, attiva) {
+  const fatto = [], no = [], note = [], uguale = (a, b) => JSON.stringify(a) === JSON.stringify(b), dup = (x) => JSON.parse(JSON.stringify(x)), base = (i, k) => vecchie[i]?.[k] ?? 0, bn = v.color.saturation === -100;
+  const togli = (i) => { v.masks.splice(i, 1); for (let j = i; j < 8; j++) righe[j] = righe[j + 1]; };
+  for (const d of q.divieti) {
+    for (const k of d.k) {
+      if (k === 'colori') { if (bn) { no.push('«non toccare i colori», perché hai chiesto il bianco e nero'); break; } v.hsl = dup(r.hsl); v.grade = { ...r.grade }; continue; }
+      if (bn && k === 'saturation') continue; const g = DOVE[k], fuori = (x, b) => (d.verso ? (x - b) * d.verso > 0 : x !== b);
+      // Un divieto su una sola zona non blocca il resto della foto.
+      if (!d.zona && fuori(v[g][k], r[g][k])) v[g][k] = r[g][k];
+      if (!d.zona && k === 'saturation' && !d.verso) v.hsl.forEach((b, i) => { b.s = r.hsl[i].s; });
+      if (!d.zona && k === 'highlights') v.protect.highlights = r.protect.highlights;
+      if (d.globale) continue; const l = k === 'contrast' ? 'clarity' : k; if (!LOCALI.includes(l)) continue;
+      v.masks.forEach((m, i) => { if (attiva >= 0 ? i !== attiva : d.zona && righe[i] !== d.zona) return; if (fuori(m[l], base(i, l))) m[l] = base(i, l); });
+    } fatto.push(d.nome);
+  }
+  const tenere = !!q.solo, serve = zoneDaProteggere(q, v, r, vecchie, righe, attiva);
+  if (serve.length) {
+    const C = serve.map((z) => copreT(zone[z])), { w, h } = C[0], P = new Uint8Array(w * h); for (const c of C) for (let i = 0; i < P.length; i++) P[i] = Math.max(P[i], c.o[i]);
+    const nomi = serve.join(' e ').toLowerCase(), una = serve.length === 1 ? zone[serve[0]] : null, campo = () => { const m = una ? dup(una) : nuovaMaschera('brush'); if (!una) m.auto = comprimiM(P, 'Zona', w, h); m.invert = tenere ? m.invert : !m.invert; return m; }, nome = tenere ? serve[0] : serve.length === 1 && serve[0] === 'Persone' ? 'Sfondo' : serve.length === 1 && serve[0] === 'Sfondo' ? 'Persone' : 'Tutto tranne ' + nomi;
+    // Ciò che valeva per tutta la foto passa su una maschera. Le voci senza regolazione locale si tolgono e si dicono.
+    const d = {}, via = []; for (const g of ['light', 'color', 'detail', 'effects']) for (const k in v[g]) { const x = v[g][k] - r[g][k]; if (!x) continue; v[g][k] = r[g][k]; if (LOCALI.includes(k)) d[k] = (d[k] || 0) + x; else if (k === 'vibrance') { d.saturation = (d.saturation || 0) + x * 0.6; } else if (k === 'contrast') { d.clarity = (d.clarity || 0) + x * 0.6; note.push('Il contrasto sulla zona è reso con Chiarezza.'); } else via.push(NOMI_REG[k].toLowerCase()); }
+    if (!uguale(v.hsl, r.hsl)) { v.hsl = dup(r.hsl); via.push('singoli colori'); } if (!uguale(v.grade, r.grade)) { v.grade = { ...r.grade }; via.push('tonalità per zona'); } v.protect = { ...r.protect };
+    // Maschere nuove che toccherebbero la zona protetta: si ritagliano, tranne quelle che per natura non la coprono.
+    for (let i = v.masks.length - 1; i >= vecchie.length; i--) { const n = righe[i]; if (tenere ? n === serve[0] : serve.every((z) => LIBERE[z]?.includes(n))) continue; if (!tenere && serve.includes(n)) { no.push(n + ': chiedi sia di modificarlo sia di lasciarlo com’è'); togli(i); continue; } const m = v.masks[i], c = copreT(m).o, o = new Uint8Array(w * h); for (let j = 0; j < o.length; j++) o[j] = Math.round(c[j] * (tenere ? P[j] : 255 - P[j]) / 255); const b = nuovaMaschera('brush'); b.auto = comprimiM(o, 'Zona', w, h); for (const k of LOCALI) b[k] = m[k]; if (m.vis) b.vis = 1; v.masks[i] = b; }
+    if (Object.keys(d).length) { let i = v.masks.findIndex((m, n) => n >= vecchie.length && righe[n] === nome); if (i < 0) { if (v.masks.length > 3) throw 'Le quattro maschere sono occupate: per lasciare ' + nomi + ' com’è me ne serve una. Eliminane una e riprova.'; i = v.masks.push(campo()) - 1; righe[i] = nome; } for (const k in d) { const L = k === 'exposure' ? 3 : 100, x = v.masks[i][k] + d[k]; v.masks[i][k] = Math.max(-L, Math.min(L, k === 'exposure' ? Math.round(x * 100) / 100 : Math.round(x))); } }
+    // Ciò che si sposta sulla maschera deve rispettare anche i divieti per voce.
+    for (const x of q.divieti) if (!x.zona && !x.globale) for (const k of x.k) { const l = k === 'contrast' ? 'clarity' : k; if (LOCALI.includes(l)) v.masks.forEach((m, i) => { if (i >= vecchie.length && (x.verso ? m[l] * x.verso > 0 : m[l])) m[l] = 0; }); }
+    if (via.length) no.push([...new Set(via)].join(', ') + ' (vale solo per tutta la foto, toccherebbe ' + (tenere ? 'anche il resto' : nomi) + ')');
+  }
+  if (attiva < 0) { if (q.solo) fatto.push('tutto tranne ' + q.solo.toLowerCase()); for (const z of q.protette) fatto.push(z.toLowerCase()); } else if (q.protette.length) fatto.push('ciò che è fuori dalla maschera attiva');
+  for (let i = v.masks.length - 1; i >= vecchie.length; i--) if (LOCALI.every((k) => !v.masks[i][k])) togli(i);
+  return { fatto: [...new Set(fatto)], no: [...new Set(no)], note: [...new Set(note)] };
+}
 // ---------- Visioni: testi d'autore letti come intenzione, poi sviluppati per zone sulla foto aperta ----------
 // Ogni segnale vale 1-3 punti. Vince la visione con più punti; sotto la soglia il testo passa alla lettura per singole regolazioni.
 const SEGNALI = {
@@ -2422,17 +2576,17 @@ for(const t of Object.keys(reseBN))$('bnBox').append(el('button',{class:'chip',o
 $('bnBtn').onclick=()=>{if(resa){scegliResa('');fr.value=fr.value.replace(new RegExp(monoRE.source,'gi'),'').trim();if(!fr.value)return invalida()}else scegliResa(stileD(pulisci(fr.value)),true);calcola()}
 function iniziaD(){
  $('forzaD').value=100;$('forzaD').style.setProperty('--percent','55.55%');$('qD').textContent='100%';$('altreD').open=false
- const suM=S.scheda==='maschere'&&!creazione&&!!r.masks[S.masch];$('ambito').value=suM?'m':'foto';$('ambito').options[1].disabled=!r.masks[S.masch];$('ambito').options[1].textContent=r.masks[S.masch]?'Solo maschera '+(S.masch+1)+(r.masks[S.masch].auto?.name?' · '+(r.masks[S.masch].auto.name==='Persone'&&r.masks[S.masch].invert?'Sfondo':r.masks[S.masch].auto.name):''):'Nessuna maschera'
+ const suM=S.scheda==='maschere'&&!modoVia&&!creazione&&!!r.masks[S.masch];$('ambito').value=suM?'m':'foto';$('ambito').options[1].disabled=!r.masks[S.masch];$('ambito').options[1].textContent=r.masks[S.masch]?'Solo maschera '+(S.masch+1)+(r.masks[S.masch].auto?.name?' · '+(r.masks[S.masch].auto.name==='Persone'&&r.masks[S.masch].invert?'Sfondo':r.masks[S.masch].auto.name):''):'Nessuna maschera'
  scegliResa(r.color.saturation===-100?'Classico':'',true);ultimoPiano=null;ambitoD=-1
 }
 function aggiornaTestoD(){
- const t=pulisci(fr.value)
+ const t=pulisci(leggiVincoli(fr.value).testo)
  if(monoRE.test(t)&&(!zonaD(t)||!zonaD(t.split(/[,;.!?]/)[0].replace(/\b(ritratto|portrait)\b/g,'')))&&(!resa||autoBN))scegliResa(stileD(t),'testo')
  else if(autoBN==='testo'&&!monoRE.test(t))scegliResa('')
  else if(autoBN&&resa&&fr.value.trim())scegliResa(stileD(t),true)
 }
 function mostraD(){
- if(!ultimoPiano||ultimoPiano.id!==turno)return
+ if(!ultimoPiano||ultimoPiano.id!==turno||rinviaD)return
  const {v,righe,extra,bn}=ultimoPiano,vecchie=ultimoPiano.tenute||r.masks,k=+$('forzaD').value/100
  const mix=(a,b,key)=>{const lim=key==='exposure'?5:100,scale=key==='exposure'?100:1;return Math.max(SOLO_POSITIVI.includes(key)?0:-lim,Math.min(lim,Math.round((a+(b-a)*k)*scale)/scale))}
  const z=copia(v)
@@ -2446,24 +2600,34 @@ function mostraD(){
  for(const key of ['exposure','temperature','saturation','highlights','shadows','clarity'])b[key]=num(mix(a[key],b[key],key),key==='exposure'?-3:-100,key==='exposure'?3:100,0)
  }
  if(bn){z.color.saturation=-100;z.grade.sa=z.grade.ma=z.grade.ha=0;z.protect.skin=0;for(const m of z.masks)if(m.saturation>0)m.saturation=0}
- const note=[]
+ const note=[],chi=[]
  for(const g of ['light','color','detail','effects','protect'])for(const key in z[g])if(z[g][key]!==r[g][key])note.push((g==='protect'?(key==='skin'?'Protezione pelle':'Protezione alte luci'):NOMI_REG[key])+' '+fmt(z[g][key],key==='exposure'?2:0))
  const result=[]
  if(bn)result.push('Bianco e nero · '+bn)
- if(note.length)result.push('Foto · '+note.join('  ·  '))
- if(!bn&&JSON.stringify(z.grade)!==JSON.stringify(r.grade))result.push('Tonalità per zona')
- if(JSON.stringify(z.hsl)!==JSON.stringify(r.hsl))result.push('Regolazioni per colore')
+ if(note.length)chi[result.length]='foto',result.push('Foto · '+note.join('  ·  '))
+ if(!bn&&JSON.stringify(z.grade)!==JSON.stringify(r.grade))chi[result.length]='foto',result.push('Tonalità per zona')
+ if(JSON.stringify(z.hsl)!==JSON.stringify(r.hsl))chi[result.length]='foto',result.push('Regolazioni per colore')
  for(let i=0;i<z.masks.length;i++){
  const m=z.masks[i],a=vecchie[i]||nuovaMaschera('brush'),vals=[]
  for(const key of ['exposure','temperature','saturation','highlights','shadows','clarity'])if(m[key]!==a[key])vals.push(NOMI_REG[key]+' '+fmt(m[key],key==='exposure'?2:0))
- if(vals.length)result.push((righe[i]||'Maschera '+(i+1))+' · '+vals.join('  ·  '))
+ if(vals.length)chi[result.length]=i,result.push((righe[i]||'Maschera '+(i+1))+' · '+vals.join('  ·  '))
  }
+ const spente=ultimoPiano.spente??=new Set();let vuote=[]
+ if(spente.has('foto')){const sat=z.color.saturation;for(const g of ['light','color','detail','effects','protect','grade','hsl'])z[g]=copia(r[g]);if(bn)z.color.saturation=sat}
+ for(const i of spente)if(i!=='foto'){if(vecchie[i])z.masks[i]=copia(vecchie[i]);else{for(const k of LOCALI)z.masks[i][k]=0;vuote.push(i)}}
  locale=false;dopoAi=renderAi(z);$('primaAi').hidden=false;$('primaAi').textContent='Prima'
- cx.putImageData(dopoAi,0,0);fasceD();msg.textContent=[...result,...extra].join('\n')||'Nessuna variazione.';msg.scrollTop=0;candidato=z;ok.disabled=(!k&&!bn)||!result.length;$('intD').hidden=false
+ cx.putImageData(dopoAi,0,0);fasceD();scriviPiano(result,chi,extra,spente);z.masks=z.masks.filter((m,i)=>!vuote.includes(i));ambitoD=Math.min(ambitoD,z.masks.length-1);candidato=z;ok.disabled=(!k&&!bn)||!result.some((x,i)=>chi[i]===undefined||!spente.has(chi[i]));ok.textContent=extra.some(x=>/^Non applicato/.test(x))?'Applica il resto':'Applica';$('intD').hidden=false
+}
+function scriviPiano(result,chi,extra,spente){
+ if(!result.length&&!extra.length){msg.textContent='Nessuna variazione.';return}
+ const piu=new Set(chi.filter(x=>x!==undefined)).size>1,su=msg.scrollTop,nodi=[]
+ result.forEach((t,i)=>{if(nodi.length)nodi.push('\n');if(!piu||chi[i]===undefined)return nodi.push(t);const k=chi[i],c=el('input',{type:'checkbox'}),l=el('label',{class:'voceD'},c,t);c.checked=!spente.has(k);c.onchange=()=>{c.checked?spente.delete(k):spente.add(k);mostraD()};nodi.push(l)})
+ for(const t of extra){if(nodi.length)nodi.push('\n');nodi.push(/^Non applicato/.test(t)?el('b',{class:'noD'},t):t)}
+ msg.replaceChildren(...nodi);msg.scrollTop=su
 }
 $('forzaD').oninput=()=>{$('forzaD').style.setProperty('--percent',+$('forzaD').value/1.8+'%');$('qD').textContent=$('forzaD').value+'%';cancelAnimationFrame(frameD);frameD=requestAnimationFrame(mostraD)}
 const avvisoM=()=>{$('soloM').hidden=$('ambito').value!=='m'}
-$('rifinM').onclick=()=>{S.scheda='maschere';creazione=regolando=false;S.mostra=true;dlg.close();pannello();pulsanti()}
+$('rifinM').onclick=()=>{modoVia=false;S.scheda='maschere';creazione=regolando=false;S.mostra=true;dlg.close();pannello();pulsanti()}
 $('ambito').onchange=()=>{avvisoM();invalida();if(fr.value.trim()||resa)calcola()}
 const paramD=['exposure','temperature','saturation','highlights','shadows','clarity']
 function operazioneD(s,z){
@@ -2515,16 +2679,39 @@ async function pianoVisione(id,q){
  $('ritD').hidden=!q.panoramica;$('ritC').checked=q.panoramica
  for(const m of v.masks.slice(tenute.length))m.vis=1;ambitoD=-1;ultimoPiano={id,v,righe:o.righe,extra,bn,tenute,visione:true};mostraD();return true
 }
+// Prima si leggono i divieti, poi si prepara il piano sul resto della frase, infine i divieti si impongono sul piano.
+let fraseD='',vincoliD=null,rinviaD=false
 async function pianoD(id){
+ const q=vincoliD=leggiVincoli(fr.value);fraseD=q.testo
+ if(!fraseD.replace(/\b(?:solo|soltanto|solamente|only|just|e|ma)\b|[^a-z0-9]/g,'')&&!resa){msg.textContent='Hai detto solo cosa non toccare. Aggiungi che cosa vuoi cambiare, per esempio «foto più calda».';return}
+ // Con dei divieti l'anteprima si mostra solo quando sono già applicati.
+ rinviaD=!!(q.divieti.length||q.protette.length||q.solo);const aspetta=rinviaD
+ try{await pianoD0(id)}finally{if(id===turno)rinviaD=false}
+ if(!aspetta||id!==turno||!ultimoPiano||ultimoPiano.id!==id)return
+ const p=ultimoPiano,attiva=$('ambito').value==='m'&&!p.visione?S.masch:-1,zone={},visione=!!p.visione
+ if(visione){q.solo=null}
+ const base=visione?{...nuovaRicetta(),crop:r.crop}:r,vecchie=p.tenute||r.masks
+ for(const z of zoneDaProteggere(q,p.v,base,vecchie,p.righe,attiva)){
+  const i=p.v.masks.findIndex((m,n)=>n>=vecchie.length&&p.righe[n]===z);if(i>=0){zone[z]=copia(p.v.masks[i]);continue}
+  ultimoPiano=null;ok.disabled=true;msg.textContent='Cerco '+z.toLowerCase()+', per '+(q.solo?'modificare solo quella zona…':'lasciarlo com’è…')
+  try{zone[z]=await selezione(z)}catch(e){throw 'Non riconosco '+z.toLowerCase()+' in questa foto, quindi non posso garantire '+(q.solo?'di modificare solo quella zona':'che resti com’è')+'. Selezionala in Maschere e riprova con «Solo maschera».'}
+  if(id!==turno)return
+ }
+ ultimoPiano=p;const e=imponiVincoli(q,p.v,base,vecchie,p.righe,zone,attiva)
+ if(e.no.length)p.extra.unshift('Non applicato: '+e.no.join('; ')+'.');p.extra.push(...e.note);if(e.fatto.length)p.extra.push('Non toccato: '+e.fatto.join(', ')+'.')
+ ambitoD=Math.min(ambitoD,p.v.masks.length-1);if(!p.visione&&attiva<0&&p.v.masks.length>vecchie.length)ambitoD=p.v.masks.length-1
+ mostraD()
+}
+async function pianoD0(id){
  if($('ambito').value==='m'&&r.masks[S.masch]){
-  const q=r.masks[S.masch],attuale=q.auto?.name==='Persone'&&q.invert?'Sfondo':q.auto?.name,n=ZONE_PROMPT.filter(([,p])=>p.test(pulisci(fr.value))).map(z=>z[0])
-  if(n.length&&!(n.length===1&&n[0]===attuale&&!coloriNelTesto(fr.value).length)){$('ambito').value='foto';avvisoM()}
+  const q=r.masks[S.masch],attuale=q.auto?.name==='Persone'&&q.invert?'Sfondo':q.auto?.name,n=ZONE_PROMPT.filter(([,p])=>p.test(pulisci(fraseD))).map(z=>z[0])
+  if(n.length&&!(n.length===1&&n[0]===attuale&&!coloriNelTesto(fraseD).length)){$('ambito').value='foto';avvisoM()}
  }
  $('ritD').hidden=true
- if($('ambito').value!=='m'&&!(resa&&!autoBN)){const q=leggiVisione(fr.value);if(q)return pianoVisione(id,q)}
- if($('ambito').value!=='m'){const q=leggiPrompt(fr.value);if(q.scena||q.visione||q.conferma.length||Object.keys(q.zone).some(z=>POSTO[z]))return pianoScena(id,q,resa)}
+ if($('ambito').value!=='m'&&!(resa&&!autoBN)){const q=leggiVisione(fraseD);if(q)return pianoVisione(id,q)}
+ if($('ambito').value!=='m'){const q=leggiPrompt(fraseD);if(q.scena||q.visione||q.conferma.length||Object.keys(q.zone).some(z=>POSTO[z]))return pianoScena(id,q,resa)}
  const v=copia(r),righe={},extra=[],zone=new Map(),skip=[],glob=[],tenere=new Set(),attiva=$('ambito').value==='m'
- let text=pulisci(fr.value).replace(/(\d),(\d)/g,'$1.$2').replace(/bianco e nero|black and white/g,'monocromatico').replace(/teal (?:e|and) orange/g,'teal orange')
+ let text=pulisci(fraseD).replace(/(\d),(\d)/g,'$1.$2').replace(/bianco e nero|black and white/g,'monocromatico').replace(/teal (?:e|and) orange/g,'teal orange')
  const bn=resa&&!attiva?resa:''
  if(attiva&&!r.masks[S.masch])throw 'Seleziona prima una maschera.'
  let prec=attiva?'Selezione':null
@@ -2576,7 +2763,7 @@ async function pianoD(id){
  if(/bianchi.*(?:brillant|luminos|pur)|bright whites/.test(s))q.somma.whites+=14
  if(/alte luci|highlights/.test(s))q.somma.highlights-=16
  if(/grana|grain/.test(s))q.somma.grain=/fin[ae]|legger|fine|subtle/.test(s)?14:/gross|fort|heavy/.test(s)?45:25
- if(/vignett/.test(s))q.somma.vignette=/legger|subtle/.test(s)?10:22
+ if(/vignett/.test(s))q.somma.vignette=/legger|subtle/.test(s)?18:/fort|marcat|strong/.test(s)?52:32
  if(/molto intenso|molto contrast|ancora piu intenso|very high contrast/.test(s))q.somma.contrast+=14
  if(/piu intenso|piu contrast|more contrast/.test(s)&&bn!=='Intenso')q.somma.contrast+=18
  if(/meno contrast|poco contrast|low contrast/.test(s))q.somma.contrast=-18
@@ -2650,16 +2837,16 @@ async function pianoD(id){
 // Mostra in verde cosa sparirà; «Rimuovi» fa partire la rete.
 async function calcolaTogli(z){
  invalida();const id=turno
- if(z==='?'){msg.textContent='Non so riconoscere da solo questo elemento. Vai in Maschere, passaci sopra con il pennello adattivo e tocca «Rimuovi dalla foto».';return}
+ if(z==='?'){msg.textContent='Non so riconoscere da solo questo elemento. Apri la scheda Rimuovi, passaci sopra con il pennello e tocca «Rimuovi».';return}
  try{
- const v=copia(r);let i
- if(z==='Selezione'){if(!r.masks[S.masch])throw 'Non c’è una selezione attiva. Creala nella scheda Maschere.';i=S.masch}
- else{if(v.masks.length>=4)throw 'Le quattro maschere sono occupate. Eliminane una e riprova.';const m=await selezione(z);if(id!==turno)return;i=v.masks.push(m)-1}
- const {w:lw,h:lh,o:d}=copreM(v.masks[i]),out=renderAi(r),G=misuraOra();for(let k=0;k<pv.width*pv.height;k++){const [gx,gy]=G.map((k%pv.width+.5)/pv.width,((k/pv.width|0)+.5)/pv.height),p=.6*d[Math.min(lh-1,Math.max(0,gy*lh|0))*lw+Math.min(lw-1,Math.max(0,gx*lw|0))]/255;for(let j=0;j<3;j++)out.data[4*k+j]=out.data[4*k+j]*(1-p)+[50,224,184][j]*p}
- dopoAi=out;$('primaAi').hidden=false;cx.putImageData(out,0,0);candidato=v;togliD=i;ok.textContent='Rimuovi';ok.disabled=false;msg.textContent='In verde ciò che sparirà'+(z==='Persone'?': tutte le persone trovate':'')+'. Lo sfondo dietro viene ricostruito, non è quello vero. Se la selezione non va bene, premi Annulla e usa il pennello nelle Maschere.'
+ let m
+ if(z==='Selezione'){if(!r.masks[S.masch])throw 'Non c’è una selezione attiva. Apri la scheda Rimuovi e indicala sulla foto.';m=copia(r.masks[S.masch])}
+ else{m=await selezione(z);if(id!==turno)return}
+ const {w:lw,h:lh,o:d}=copreM(m),out=renderAi(r),G=misuraOra();for(let k=0;k<pv.width*pv.height;k++){const [gx,gy]=G.map((k%pv.width+.5)/pv.width,((k/pv.width|0)+.5)/pv.height),p=.6*d[Math.min(lh-1,Math.max(0,gy*lh|0))*lw+Math.min(lw-1,Math.max(0,gx*lw|0))]/255;for(let j=0;j<3;j++)out.data[4*k+j]=out.data[4*k+j]*(1-p)+[50,224,184][j]*p}
+ dopoAi=out;$('primaAi').hidden=false;cx.putImageData(out,0,0);candidato=r;togliD=m;ok.textContent='Rimuovi';ok.disabled=false;msg.textContent='In verde ciò che sparirà'+(z==='Persone'?': tutte le persone trovate':'')+'. Lo sfondo dietro viene ricostruito, non è quello vero. Se la selezione non va bene, annulla e selezionalo a mano nella scheda Rimuovi.'
  }catch(e){if(id===turno)msg.textContent=typeof e==='string'?e:'Analisi non riuscita.'}
 }
-let togliD=-1
+let togliD=null
 async function calcola(){
  {const z=cosaTogliere(pulisci(fr.value).trim());if(z){scegliResa('');return calcolaTogli(z)}}
  aggiornaTestoD()
@@ -2672,7 +2859,7 @@ async function calcola(){
 function renderAi(v,w=pv.width,h=pv.height){return new ImageData(new Uint8ClampedArray(M.leggiPixel(v,S.im,[0,0,1,1],w,h,false)),w,h)}
 let dopoAi
 $('primaAi').onclick=()=>{const b=$('primaAi'),prima=b.textContent==='Prima';cx.putImageData(prima?origine:dopoAi,0,0);if(!prima)fasceD();b.textContent=prima?'Dopo':'Prima';ok.disabled=prima}
-function invalida(){togliD=-1;ok.textContent='Applica';$('ritD').hidden=true;ultimoPiano=null;ambitoD=-1;$('intD').hidden=true;$('primaAi').hidden=true;$('primaAi').textContent='Prima';turno++;ok.disabled=true;candidato=null;cx.putImageData(origine,0,0);msg.textContent='Scegli una resa o scrivi cosa cambiare. Poi premi Anteprima.'}
+function invalida(){rinviaD=false;togliD=null;ok.textContent='Applica';$('ritD').hidden=true;ultimoPiano=null;ambitoD=-1;$('intD').hidden=true;$('primaAi').hidden=true;$('primaAi').textContent='Prima';turno++;ok.disabled=true;candidato=null;cx.putImageData(origine,0,0);msg.textContent='Scegli una resa o scrivi cosa cambiare. Poi premi Anteprima.'}
 function apriAi(t=''){
  if(!S.im||S.occupato)return avviso('Apri prima una foto.')
  if(S.scheda==='ritaglio'){S.scheda='luce';pannello()}adatta();dipingi();const g=misuraOra(),z=640/Math.max(g.w,g.h)
@@ -2771,15 +2958,19 @@ $('vedi').onclick=calcola;$('soglia').onchange=calcola
 pv.onclick=e=>{const b=pv.getBoundingClientRect();const q=misuraOra().map((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height),t=geo(vistaCrop,S.im.fw,S.im.fh).inv(...q);punto=[Math.min(vista.width-1,Math.max(0,Math.floor(t[0]*vista.width))),Math.min(vista.height-1,Math.max(0,Math.floor(t[1]*vista.height)))];if(!/tocco|zona/i.test(fr.value))return;calcola()}
 $('lascia').onclick=()=>dlg.close();dlg.onclose=()=>{turno++;ridisegna()}
 ok.onclick=()=>{if(!candidato)return
- if(togliD>=0){const i=togliD,era=copia(r);r=candidato;S.masch=i;dlg.close();rimuoviM(i).then(fatto=>{if(!fatto&&r.masks.length>era.masks.length){r=era;S.masch=0;S.tassello='';pannello();ridisegna()}});return}
+ if(togliD){const m=togliD;dlg.close();modoVia=true;S.scheda='maschere';creazione=regolando=false;viaM=m;viaGiro=S.giro;viaStoria=[];if(m.auto?.name==='Persone')m.pers=1;S.mostra=true;pannello();pulsanti();ridisegna();rimuoviM(m);return}
  if(ultimoPiano?.visione){if(!$('ritD').hidden&&$('ritC').checked)candidato.crop=taglio239(candidato.crop||cropPieno(S.im.fw,S.im.fh))
  S.masch=Math.max(0,Math.min(S.masch,candidato.masks.length-1));S.scheda='luce';creazione=regolando=false;S.mostra=false;r=candidato;foto().match=null;registra();pannello();pulsanti();dlg.close();ridisegna();adatta();return}
- if(ambitoD>=0||candidato.masks.length>r.masks.length){S.masch=ambitoD>=0?ambitoD:candidato.masks.length-1;S.scheda='maschere';S.gomma=false;creazione=false;attrezzo='Pennello'}
+ if(ambitoD>=0||candidato.masks.length>r.masks.length){S.masch=ambitoD>=0?ambitoD:candidato.masks.length-1;S.scheda='maschere';modoVia=false;S.gomma=false;creazione=false;attrezzo='Pennello'}
  regolando=!locale;S.mostra=locale;r=candidato;foto().match=null;registra();pannello();$('pannello').scrollTop=0;pulsanti();dlg.close();ridisegna()
 }
 
 let adattivo=true,vistaPenna=null,chiavePenna='',attrezzo='Pennello',sogliaZona=32,creazione=false,regolando=false
 const tracciati={
+ Aderisci:'M3 17C7 17 7 7 12 7C17 7 17 17 21 17M3 21H21M12 3V4',
+ Sfuma:'M4 20V4M8 20V4M12.500 18V6M16.500 16V8M20 14V10',
+ Allarga:'M12 8V2M9 5L12 2L15 5M12 16V22M9 19L12 22L15 19M8 12H2M5 9L2 12L5 15M16 12H22M19 9L22 12L19 15',
+ Restringi:'M12 2V8M9 5L12 8L15 5M12 22V16M9 19L12 16L15 19M2 12H8M5 9L8 12L5 15M22 12H16M19 9L16 12L19 15',
  Rimuovi:'M4 15L13 6L19 12L12 19H8ZM9 10L15 16M4 21H20',
  Scie:'M2 8Q9 3 22 6M2 13Q10 8 22 11M2 19Q9 13 18 16',
  Adattivo:'M4 20L13 11M11 9L15 13M17 3V7M15 5H19M20 10V13M18.500 11.500H21.500M9 3V6M7.500 4.500H10.500',
@@ -2844,6 +3035,7 @@ function strumentiM(m,N){
  out.push(el('p',{class:'consiglio'},({Pennello:adattivo?'Passa sopra ciò che vuoi, anche sbordando: resta solo quello che somiglia al centro del tratto.':'Dipingi sulla foto. Usa un raggio piccolo per i bordi.',Tocco:'Tocca più zone per unire o togliere colori simili.',Lazo:'Traccia un contorno. Rilascia per chiuderlo.',Sposta:'Trascina per spostare la foto ingrandita.'})[attrezzo]))
  }
  if(m.type==='brush'&&(m.auto||m.strokes.length)){const b=comando('Elimina',()=>rimuoviM(S.masch),undefined,'Rimuovi dalla foto');b.id='rimuoviB';b.innerHTML=iconaM('Rimuovi')+'Rimuovi dalla foto';const f=filaM(b);f.classList.add('filaA');out.push(f)}
+ if(m.type==='brush'&&(m.auto||m.strokes.length)){const f=el('div',{class:'metodi bordiM'},...['Aderisci','Sfuma','Allarga','Restringi'].map(t=>comando(t,()=>bordoM(m,t))));out.push(el('div',{class:'micro'},'Rifinisci il bordo'),f)}
  const mostra=comando('Mostra',()=>{S.mostra=!S.mostra;aggiornaM()},S.mostra,'Maschera');mostra.id='vistaM'
  const ff=filaM(mostra,comando('Inverti',()=>{m.invert=!m.invert;S.mostra=true;modificata()},m.invert),comando('Elimina',()=>{r.masks.splice(S.masch,1);S.masch=Math.max(0,S.masch-1);S.gomma=false;modificata();$('pannello').scrollTop=0}))
  ff.classList.add('azioniM');out.push(ff)
@@ -2859,6 +3051,7 @@ function dimensioniM(){
 }
 function matriciM(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d',{willReadFrequently:true})}
 function unisciM(m,sorgente){
+ if(m===viaM)viaStoria.push({auto:m.auto,strokes:[],pers:m.pers})
  const [w,h]=dimensioniM(),x=matriciM(w,h),lato=1024
  if(m.auto)x.drawImage(mappa(m.auto),0,0,w,h)
  for (const t of m.strokes) {
@@ -2870,7 +3063,7 @@ function unisciM(m,sorgente){
  x.drawImage(sorgente,0,0,w,h)
  const rgba=x.getImageData(0,0,w,h).data,d=new Uint8Array(w*h)
  for(let i=0;i<d.length;i++)d[i]=rgba[4*i+3]
- m.auto=comprimiM(d,m.auto?.name||'Zona',w,h);m.strokes=[];S.mostra=true;modificata()
+ m.auto=comprimiM(d,m.auto?.name||'Zona',w,h);m.strokes=[];S.mostra=true;if(m===viaM)return aggiornaM();modificata()
 }
 function comprimiM(d,name,w,h){
   d=d.map(v=>v<6?0:v>249?255:Math.round(Math.round(v/8.226)*8.226))
@@ -2886,7 +3079,7 @@ function interaM(cr=null){
 }
 let analisiM=0
 async function diretta(t,nuova){
- const id=++analisiM,f=foto(),m=r.masks[S.masch],wait=$('analisiM')
+ const id=++analisiM,f=foto(),m=mAtt(),wait=$('analisiM')
  $('testoM').textContent=t==='Scie'?'Cerco le scie luminose…':t==='Cielo'?'Seleziono il cielo…':'Cerco le persone…';wait.showModal()
  try{
  await new Promise(done=>setTimeout(done,40))
@@ -2899,7 +3092,7 @@ async function diretta(t,nuova){
  if(nuova&&t==='Sfondo')for(let i=0;i<d.length;i++)d[i]=255-d[i]
  const a=codificaMaschera(d,t==='Sfondo'?'Persone':t)
  if(nuova){const q=nuovaMaschera('brush');q.auto=a;q.invert=t==='Sfondo';nuovaM(q);S.raggio=2;aggiornaM()}
- else unisciM(m,mappa(a))
+ else{unisciM(m,mappa(a));if(m===viaM&&t==='Persone'&&!S.gomma)m.pers=1}
  }catch(e){if(id===analisiM)avviso(typeof e==='string'?e:'Selezione non riuscita. Prova il pennello.')}
  finally{if(id===analisiM)wait.close()}
 }
@@ -2938,7 +3131,7 @@ function terminaM(g){
 }
 function aggiornaCursore(e){
  const el=$('cerchio'),c=$('tela').getBoundingClientRect()
- if(e.pointerType==='touch'||!S.im||S.scheda!=='maschere'||creazione||regolando||r.masks[S.masch]?.type!=='brush'||attrezzo!=='Pennello'||S.confronto||e.target!==$('tela')){el.hidden=true;return}
+ if(e.pointerType==='touch'||!S.im||S.scheda!=='maschere'||creazione||regolando||mAtt()?.type!=='brush'||attrezzo!=='Pennello'||S.confronto||e.target!==$('tela')){el.hidden=true;return}
  const d=S.raggio*.02*Math.max(S.im.fw,S.im.fh)*c.width/(misuraOra().w*S.region[2])
  el.hidden=false;el.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;width:'+d+'px;height:'+d+'px';el.textContent=S.gomma?'−':'+'
 }

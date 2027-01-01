@@ -1,5 +1,5 @@
-// Photolab 1.3 beta: conserva l'app sul dispositivo. Non tocca le foto e non invia nulla.
-const APP = 'photolab-app-860e1c3a7c', RETE = 'photolab-rete-1fa28f4995', PESO = 52849200;
+// Photolab 1.4 beta: conserva l'app sul dispositivo. Non tocca le foto e non invia nulla.
+const APP = 'photolab-app-080c9480db', RETE = 'photolab-rete-1fa28f4995', PESO = 52849200;
 const FILE = ['./', 'manifest.webmanifest', 'icona-180.png', 'icona-192.png', 'icona-512.png'], NOME = 'Photolab_Rimuovi.bin';
 self.addEventListener('install', (e) => e.waitUntil(caches.open(APP).then((c) => c.addAll(FILE.map((u) => new Request(u, { cache: 'reload' }))))));
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('photolab-') && k !== APP && k !== RETE) await caches.delete(k); await self.clients.claim(); })()));
