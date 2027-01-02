@@ -305,7 +305,7 @@ dialog::backdrop{background:#070910af;backdrop-filter:blur(7px)}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){header #annulla,header #ripeti{min-width:44px;min-height:44px}#app:not(.largo) #striscia:not([hidden]){display:flex;padding:6px 8px;gap:7px;scrollbar-width:thin;scroll-padding-inline:8px}#striscia .mini{height:44px;min-width:64px}#striscia .azione{order:-1;padding-inline:10px}#app.largo #striscia{display:none}}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px) and (max-width:810px){header>div{gap:4px}header .btn{padding-inline:8px}#confronta span{display:none}#confronta svg{display:block}}
 @media(pointer:coarse){.due .btn{height:44px}}
-.voceD{display:inline-flex;gap:9px;align-items:flex-start;min-height:28px;cursor:pointer}.voceD input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#93abff}.noD{font-weight:500;color:#ffcf9a}.piedeV{position:sticky;bottom:-16px;display:flex;gap:10px;margin:12px -16px -16px;padding:10px 16px 12px;background:#1b1d23;border-top:1px solid #343946;z-index:2}.piedeV .btn{flex:1;min-height:46px}.piedeV .pieno{flex:2}@media(max-width:760px){#schede button{font-size:10px;letter-spacing:-.2px}}.filaA{margin:8px 0 14px}#rimuoviB{background:#2a2f3b;border:1px solid #434b5d;border-radius:12px;min-height:46px;color:var(--t,#eef0f6)}#reteR{max-width:min(440px,92vw);padding:22px}#reteR p{font-size:14px;line-height:1.55}#esitoR{color:#ffb0a8;min-height:1.2em}.filaA .comando[aria-pressed=true]{color:var(--a)}
+#rigaK .val{white-space:nowrap;min-width:56px}#dscatto,#dgps{width:22px;height:22px;min-height:0;accent-color:#93abff;justify-self:start;flex:none}.voceD{display:inline-flex;gap:9px;align-items:flex-start;min-height:28px;cursor:pointer}.voceD input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#93abff}.noD{font-weight:500;color:#ffcf9a}.piedeV{position:sticky;bottom:-16px;display:flex;gap:10px;margin:12px -16px -16px;padding:10px 16px 12px;background:#1b1d23;border-top:1px solid #343946;z-index:2}.piedeV .btn{flex:1;min-height:46px}.piedeV .pieno{flex:2}@media(max-width:760px){#schede button{font-size:10px;letter-spacing:-.2px}}.filaA{margin:8px 0 14px}#rimuoviB{background:#2a2f3b;border:1px solid #434b5d;border-radius:12px;min-height:46px;color:var(--t,#eef0f6)}#reteR{max-width:min(440px,92vw);padding:22px}#reteR p{font-size:14px;line-height:1.55}#esitoR{color:#ffb0a8;min-height:1.2em}.filaA .comando[aria-pressed=true]{color:var(--a)}
 #ritD{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}#ritD[hidden]{display:none}#ritC{width:20px;height:20px;accent-color:var(--a)}
 #soloM{color:var(--m);font-size:13px;margin:10px 0 0}#soloM .testo{min-height:32px;color:var(--a)}#studio input[type=range]{min-width:0}
 @media(orientation:landscape) and (max-height:520px){#prova{max-height:22dvh!important}#frase{height:52px}#studio{padding:12px 16px}}
@@ -585,6 +585,7 @@ SOFTWARE.
 <div class="f" id="rnit" hidden><label for="nitst">Nitidezza stampa</label><input type="range" id="nitst" min="0" max="100" value="40"><span id="nv">40</span></div>
 <div class="f" id="rquali"><label for="quali">Foto</label><select id="quali"><option value="una">Questa</option><option value="tutte">Tutte</option></select></div>
 <div class="f" id="rq"><label for="qualita">Qualità</label><input type="range" id="qualita" min="60" max="100" value="93"><span id="qv">93</span></div>
+<div class="f"><label for="dscatto">Dati di scatto</label><input type="checkbox" id="dscatto" checked><span></span></div><div class="f"><label for="dgps">Posizione GPS</label><input type="checkbox" id="dgps"><span></span></div>
 <canvas id="foglio2" hidden aria-label="Anteprima di stampa"></canvas><p id="misura"></p><progress id="avanza" hidden></progress><p id="esito" role="status"></p>
 <div class="az"><button class="btn" id="chiudi">Chiudi</button><button class="btn pieno" id="crea">Crea il file</button><button class="btn pieno" id="salva" hidden>Salva</button></div><div id="singoli"></div>
 <div class="az"><button class="btn" id="ricsalva">Salva ricetta</button><button class="btn" id="ricapri">Carica ricetta</button></div>
@@ -630,7 +631,10 @@ void main(){ v = vec2(p.x, mix(1.0-p.y, p.y, flip)); gl_Position = vec4(p*2.0-1.
 const FRAG = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 in vec2 v; out vec4 outColor;
-uniform sampler2D src, guide, lut, hsl, soft, brush, brush2;
+uniform sampler2D src, guide, lut, hsl, soft, brush, brush2, lente;
+uniform mat3 srcM, wbM;
+uniform vec3 srcY;
+uniform vec3 ott;
 uniform vec4 region, srcRect;
 uniform vec2 texel, full, outFull, gC;
 uniform vec4 gA;
@@ -652,6 +656,15 @@ vec3 shoulder(vec3 x){
   vec3 y = a + (1.0-a)*(1.0 - exp(-(x-a)/(1.0-a)));
   return mix(x, y, step(a, x));
 }
+// Un colore fuori gamma si avvicina al grigio della stessa luminosità, invece di essere tagliato su un canale.
+vec3 rientra(vec3 c){
+  float y = max(lum(c), 0.0), m = min(c.r, min(c.g, c.b)); if (m >= 0.0) return c;
+  vec3 o = max(vec3(y) + (c - y)*(y/max(y - m, 1e-6)), 0.0);
+  // Rossi dei LED e dei fanali: il blu in eccesso nasce dalla matrice, non dalla luce.
+  float w = smoothstep(0.25, 0.75, (o.r - o.b)/max(o.r, 1e-5))*smoothstep(0.0, 0.25, -m/max(y, 1e-5))*step(o.g, o.b); o.g = mix(o.g, o.b*0.75, w*0.8); o.b = mix(o.b, o.b*0.45, w); return o;
+}
+// Spalla che conserva in buona parte la tinta: una luce rossa intensa resta rossa.
+vec3 resaLuci(vec3 x){ vec3 a = shoulder(x); if (isRaw < 0.5) return a; float m = max(x.r, max(x.g, x.b)); vec3 b = x*(shoulder(vec3(m)).r/max(m, 1e-5)); return mix(a, b, 0.65); }
 vec3 toLab(vec3 c){
   vec3 l = vec3(dot(c, vec3(0.4122214708,0.5363325363,0.0514459929)), dot(c, vec3(0.2119034982,0.6806995451,0.1073969566)), dot(c, vec3(0.0883024619,0.2817188376,0.6299787005)));
   l = pow(max(l, 0.0), vec3(1.0/3.0));
@@ -677,13 +690,14 @@ vec3 cubica(vec2 s){
   return o/(w12.x*w0.y + w0.x*w12.y + w12.x*w12.y + w3.x*w12.y + w12.x*w3.y);
 }
 
-vec3 detail(vec3 c, vec2 s){
-  float L0 = log2(lum(c) + 1e-4);
+vec3 presa(vec2 s, vec2 dr, vec2 db){ vec3 c = texture(src, s).rgb; if (ott.z > 0.5) { c.r = texture(src, s + dr).r; c.b = texture(src, s + db).b; } return c; }
+vec3 detail(vec3 c, vec2 s, vec2 dr, vec2 db){
+  float L0 = log2(dot(c, srcY) + 1e-4);
   vec3 acc = vec3(0.0); float wa = 0.0, blur = 0.0, wb2 = 0.0;
   float k = 1.0 / (0.02 + noise*0.5);
   for (int y=-2; y<=2; y++) for (int x=-2; x<=2; x++) {
-    vec3 q = texture(src, s + vec2(x, y)*texel).rgb;
-    float r2 = float(x*x + y*y), L = log2(lum(q) + 1e-4), d = (L - L0)*k;
+    vec3 q = presa(s + vec2(x, y)*texel, dr, db);
+    float r2 = float(x*x + y*y), L = log2(dot(q, srcY) + 1e-4), d = (L - L0)*k;
     float w = exp(-r2/5.0 - d*d);
     acc += q*w; wa += w;
     float g = exp(-r2/1.6); blur += L*g; wb2 += g;
@@ -709,13 +723,21 @@ float maskAt(int i, vec2 uv, float Ld){
 }
 
 void main(){
-  vec2 qo = region.xy + v*region.zw, qc = qo - 0.5, uv = gC + gA.xy*qc.x + gA.zw*qc.y, s = (uv - srcRect.xy)/srcRect.zw;
-  vec3 c = max(bic > 0.5 ? cubica(s) : texture(src, s).rgb, 0.0);
-  if (any(lessThan(uv, vec2(-0.002))) || any(greaterThan(uv, vec2(1.002)))) { outColor = vec4(0.071, 0.075, 0.082, 1.0); return; }
-  if (sharp > 0.0 || noise > 0.0) c = detail(c, s);
-  float L = log2(lum(c) + 1e-4);
-  vec2 ab = texture(guide, uv).rg;
+  vec2 qo = region.xy + v*region.zw, qc = qo - 0.5, uv = gC + gA.xy*qc.x + gA.zw*qc.y, uo = uv, dr = vec2(0.0), db = vec2(0.0);
+  float luceL = 0.0;
+  if (ott.x > 0.5) {
+    vec2 p = uv - 0.5; float ro = length(p*full/length(full))*2.0*ott.y; vec4 t = texture(lente, vec2((min(ro/1.3, 1.0)*256.0 + 0.5)/257.0, 0.5));
+    uo = 0.5 + p*ott.y*(1.0 + t.x/16.0); dr = p*ott.y*(t.y - t.x)/16.0/srcRect.zw; db = p*ott.y*(t.z - t.x)/16.0/srcRect.zw; luceL = t.w;
+  }
+  vec2 s = (uo - srcRect.xy)/srcRect.zw;
+  vec3 c; if (bic > 0.5) { c = cubica(s); if (ott.z > 0.5) { c.r = cubica(s + dr).r; c.b = cubica(s + db).b; } c = max(c, 0.0); } else c = max(presa(s, dr, db), 0.0);
+  if (any(lessThan(min(uv, uo), vec2(-0.002))) || any(greaterThan(max(uv, uo), vec2(1.002)))) { outColor = vec4(0.071, 0.075, 0.082, 1.0); return; }
+  if (sharp > 0.0 || noise > 0.0) c = detail(c, s, dr, db);
+  float L = log2(dot(c, srcY) + 1e-4);
+  vec2 ab = texture(guide, uo).rg;
   float base = clamp(ab.x*L + ab.y, -13.3, 4.0), d = L - base;
+  base += luceL; c *= exp2(luceL);
+  if (isRaw > 0.5) c = rientra(srcM*c);
   float Ld = clamp(enc(vec3(exp2(base + baseline))).x, 0.0, 1.0);
 
   vec3 orig = toLab(min(shoulder(c*exp2(baseline)), 1.0));
@@ -738,7 +760,7 @@ void main(){
   bal = mix(bal, vec3(1.0), skin*skinP*0.45);
   c *= bal*exp2(g);
   if (mist > 0.0 || hala > 0.0) {
-    vec3 sf = max(texture(soft, uv).rgb, 0.0)*bal*exp2(baseline + e);
+    vec3 sf = max(wbM*texture(soft, uo).rgb, 0.0)*bal*exp2(luceL)*exp2(baseline + e);
     c = mix(c, sf, mist*0.28) + sf*mist*0.10;
     c += vec3(1.0, 0.28, 0.08)*max(lum(sf) - 0.35, 0.0)*hala*0.5;
   }
@@ -746,7 +768,7 @@ void main(){
     float air = dehaze*0.07;
     c = max(c - air, 0.0)/max(1.0 - air, 0.2);
   }
-  vec3 o = enc(shoulder(c));
+  vec3 o = enc(resaLuci(c));
   if (isRaw > 0.5) o -= 0.075*sin(6.2831853*o);
   o = vec3(texture(lut, vec2((o.r*1023.0+0.5)/1024.0, 0.5)).r, texture(lut, vec2((o.g*1023.0+0.5)/1024.0, 0.5)).g, texture(lut, vec2((o.b*1023.0+0.5)/1024.0, 0.5)).b);
 
@@ -1049,6 +1071,83 @@ function sanaCrop(c) {
   if (!c || typeof c !== 'object' || ![c.cx, c.cy, c.w, c.h].every(Number.isFinite)) return null;
   return { cx: num(c.cx, 0, 1, 0.5), cy: num(c.cy, 0, 1, 0.5), w: num(c.w, 0.01, 1.5, 1), h: num(c.h, 0.01, 1.5, 1), turn: ((Math.round(num(c.turn, -1000, 1000, 0)) % 4) + 4) % 4, angle: num(c.angle, -45, 45, 0), flip: !!c.flip };
 }
+// ---------- Colore del RAW: dalla fotocamera a uno spazio ampio lineare ----------
+// I dati restano in uno spazio con gamma larga: i colori molto saturi non si tagliano prima del tempo.
+const S2L = [[0.529317, 0.330092, 0.140588], [0.098368, 0.873465, 0.028169], [0.016879, 0.117663, 0.865457]];
+const inv3 = (m) => { const [a, b, c] = m[0], [d, e, f] = m[1], [g, h, i] = m[2], D = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g); return [[e * i - f * h, c * h - b * i, b * f - c * e], [f * g - d * i, a * i - c * g, c * d - a * f], [d * h - e * g, b * g - a * h, a * e - b * d]].map((r) => r.map((x) => x / D)); };
+const per3 = (a, b) => a.map((r) => [0, 1, 2].map((j) => r[0] * b[0][j] + r[1] * b[1][j] + r[2] * b[2][j])), su3 = (m, v) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]), L2S = inv3(S2L), UNO3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], K_RAW = 0.7;
+const Y709 = [0.2126, 0.7152, 0.0722], YL = [0, 1, 2].map((j) => Y709[0] * L2S[0][j] + Y709[1] * L2S[1][j] + Y709[2] * L2S[2][j]);
+function coloreRaw(m) {
+  const q = m?.color_data, R = q?.rgb_cam?.slice(0, 3).map((r) => r.slice(0, 3)), C = q?.cam_xyz?.slice(0, 3).map((r) => r.slice(0, 3)), mul = q?.cam_mul?.slice(0, 3), pre = q?.pre_mul?.slice(0, 3);
+  const buona = (M) => M?.length === 3 && M.every((r) => r.length === 3 && r.every(Number.isFinite) && r.some(Boolean)); if (!buona(R) || !pre?.every((x) => x > 0)) return null;
+  return { R, C: buona(C) && mul?.every((x) => x > 0) ? C : null, mul, pre };
+}
+// Alte luci: dove un canale è bruciato si stima dagli altri due, con il colore misurato attorno alla zona bruciata.
+// Poi i valori passano nello spazio di lavoro. `d` contiene i colori della fotocamera già bilanciati, lineari.
+function preparaRaw(d, w, h, col) {
+  const wb = col.mul?.every((x) => x > 0) ? col.mul : col.pre, mx = Math.max(...wb), cap = wb.map((x) => x / mx * 65535), so = cap.map((x) => x * 0.97), c3 = Math.cbrt, P = 8, gw = Math.ceil(w / P), gh = Math.ceil(h / P), g = new Uint8Array(gw * gh); let bruciati = 0;
+  for (let y = 0; y < h; y += 2) for (let x = 0, i = y * w * 3, r = (y / P | 0) * gw; x < w; x += 2, i += 6) if (d[i] >= so[0] || d[i + 1] >= so[1] || d[i + 2] >= so[2]) { g[r + (x / P | 0)] = 1; bruciati++; }
+  const k = [0, 0, 0], n = [0, 0, 0];
+  if (bruciati) for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    let v = 0; for (let b = -1; b < 2 && !v; b++) for (let a = -1; a < 2; a++) { const X = gx + a, Y = gy + b; if (X >= 0 && Y >= 0 && X < gw && Y < gh && g[Y * gw + X]) { v = 1; break; } } if (!v) continue;
+    for (let y = gy * P; y < Math.min(h, gy * P + P); y += 2) for (let x = gx * P; x < Math.min(w, gx * P + P); x += 2) { const i = (y * w + x) * 3, a = c3(d[i]), b = c3(d[i + 1]), c = c3(d[i + 2]); if (d[i] < so[0] && d[i] > cap[0] * 0.2) { k[0] += d[i] - ((b + c) / 2) ** 3; n[0]++; } if (d[i + 1] < so[1] && d[i + 1] > cap[1] * 0.2) { k[1] += d[i + 1] - ((a + c) / 2) ** 3; n[1]++; } if (d[i + 2] < so[2] && d[i + 2] > cap[2] * 0.2) { k[2] += d[i + 2] - ((a + b) / 2) ** 3; n[2]++; } }
+  }
+  for (let j = 0; j < 3; j++) k[j] = n[j] > 40 ? k[j] / n[j] : 0;
+  const M = per3(S2L, col.R).map((r) => r.map((x) => x * K_RAW)), [[a0, a1, a2], [b0, b1, b2], [e0, e1, e2]] = M, lim = (x) => (x < 0 ? 0 : x > 65535 ? 65535 : x + 0.5);
+  for (let i = 0, N = w * h * 3; i < N; i += 3) {
+    let R = d[i], G = d[i + 1], B = d[i + 2];
+    if (bruciati && (R >= so[0] || G >= so[1] || B >= so[2])) { const r = R, v = G, b = B, x = c3(r), y = c3(v), z = c3(b); if (r >= so[0]) R = Math.max(r, ((y + z) / 2) ** 3 + k[0]); if (v >= so[1]) G = Math.max(v, ((x + z) / 2) ** 3 + k[1]); if (b >= so[2]) B = Math.max(b, ((x + y) / 2) ** 3 + k[2]); const t = (Math.min(r / cap[0], v / cap[1], b / cap[2]) - 0.85) / 0.12; if (t > 0) { const g = Math.max(R, G, B), q = Math.min(1, t); R += (g - R) * q; G += (g - G) * q; B += (g - B) * q; } }
+    d[i] = lim(a0 * R + a1 * G + a2 * B); d[i + 1] = lim(b0 * R + b1 * G + b2 * B); d[i + 2] = lim(e0 * R + e1 * G + e2 * B);
+  }
+  return bruciati * 4 / (w * h);
+}
+// ---------- Bilanciamento del bianco in gradi Kelvin, sui colori della fotocamera ----------
+const uvDi = (T) => [(0.860117757 + 1.54118254e-4 * T + 1.28641212e-7 * T * T) / (1 + 8.42420235e-4 * T + 7.08145163e-7 * T * T), (0.317398726 + 4.22806245e-5 * T + 4.20481691e-8 * T * T) / (1 - 2.89741816e-5 * T + 1.61456053e-7 * T * T)];
+const perpUv = (T) => { const a = uvDi(T * 0.995), b = uvDi(T * 1.005), x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y); return [y / l, -x / l]; };
+// Tinta positiva = immagine più magenta.
+const luceK = (T, t) => { const [u0, v0] = uvDi(T), [nx, ny] = perpUv(T), s = ny > 0 ? 1 : -1, u = u0 + nx * s * t / 3000, v = v0 + ny * s * t / 3000, x = 3 * u / (2 * u - 8 * v + 4), y = 2 * v / (2 * u - 8 * v + 4); return [x / y, 1, (1 - x - y) / y]; };
+function biancoScatto(col) {
+  if (!col?.C) return null; if (col.scatto) return col.scatto; const n = col.mul.map((x) => 1 / x), X = su3(inv3(col.C), n), D = X[0] + 15 * X[1] + 3 * X[2], u = 4 * X[0] / D, v = 6 * X[1] / D; let T = 0, q = 9;
+  for (let m = 60; m <= 600; m += 0.5) { const [a, b] = uvDi(1e6 / m), e = Math.hypot(a - u, b - v); if (e < q) { q = e; T = 1e6 / m; } } const [a, b] = uvDi(T), [nx, ny] = perpUv(T), s = ny > 0 ? 1 : -1, t = ((u - a) * nx + (v - b) * ny) * s * 3000; return (col.scatto = { k: Math.round(T / 10) * 10, t: Math.round(t), T, tt: t });
+}
+// Matrici per lo shader: dai dati della foto a sRGB lineare, e quanto cambia il bianco.
+function matriciColore(im, q) {
+  if (!im.raw || !im.col) return { M: UNO3, B: UNO3, Y: Y709 }; const { k, t } = q || {}; if (!k || !im.col.C) return { M: L2S, B: UNO3, Y: YL }; const key = k + '|' + t; if (im.col.ultima?.key === key) return im.col.ultima;
+  const s = biancoScatto(im.col), da = su3(im.col.C, luceK(s.T, s.tt)), a = su3(im.col.C, luceK(k, t)), g = da.map((x, i) => x / a[i]), R = im.col.R, D = [[g[0], 0, 0], [0, g[1], 0], [0, 0, g[2]]]; let B = per3(per3(R, D), inv3(R)); const gr = su3(B, [1, 1, 1]), y = Y709[0] * gr[0] + Y709[1] * gr[1] + Y709[2] * gr[2]; B = B.map((r) => r.map((x) => x / y)); return (im.col.ultima = { key, B, M: per3(B, L2S), Y: YL });
+}
+// ---------- Obiettivo: correzioni scritte nel file dalla fotocamera, più cursori manuali ----------
+const GEO0 = () => ({ k: 0, t: 0, lens: 1, dist: 0, vign: 0, rc: 0, by: 0 });
+function sanaRaw(q, vecchia) { const n = GEO0(); if (!q || typeof q !== 'object') { if (vecchia) n.lens = 0; return n; } n.k = q.k ? num(q.k, 2000, 15000, 0) : 0; n.t = n.k ? num(q.t, -150, 150, 0) : 0; n.lens = q.lens ? 1 : 0; for (const k of ['dist', 'vign', 'rc', 'by']) n[k] = num(q[k], -100, 100, 0); return n; }
+// Sony: 11 o 16 punti dal centro all'angolo.
+function lenteSony(t) {
+  const v = (id) => { const a = t[id]; return a && a[0] > 1 && a[0] < a.length ? a.slice(1, a[0] + 1) : null; }, d = v(0x7037), c = v(0x7035), g = v(0x7032), n = d?.length || g?.length || 0; if (n < 2 || ![d, c, g].some((a) => a?.some(Boolean))) return null;
+  const nodi = Array.from({ length: n }, (_, i) => (i + 0.5) / (n - 1)), f = nodi.map((_, i) => (d?.[i] || 0) / 16384 + 1), ca = c?.length === 2 * n;
+  return { nodi, g: f, r: f.map((x, i) => x * (ca ? c[i] / 2097152 + 1 : 1)), b: f.map((x, i) => x * (ca ? c[i + n] / 2097152 + 1 : 1)), ev: nodi.map((_, i) => 2 ** ((g?.[i] || 0) / 8192 - 1) - 0.5) };
+}
+const TAB_L = 257, MAX_L = 1.3;
+function ottica(im, q) {
+  const p = q?.lens ? im.lente : null; if (!p && !(q?.dist || q?.vign || q?.rc || q?.by)) return null; const key = JSON.stringify([q.lens, q.dist, q.vign, q.rc, q.by]); if (im.ottica?.key === key) return im.ottica;
+  const sp = (a, x) => { const n = p.nodi; if (x <= n[0]) return a[0] + (x < n[0] ? 0 : 0); let i = 0; while (i < n.length - 2 && x > n[i + 1]) i++; return a[i] + (a[i + 1] - a[i]) * Math.min(1, (x - n[i]) / (n[i + 1] - n[i])); }, tab = new Float32Array(TAB_L * 4);
+  for (let i = 0; i < TAB_L; i++) { const x = i / (TAB_L - 1) * MAX_L, d = 1 - q.dist / 100 * 0.14 * x * x; tab[i * 4] = (p ? sp(p.g, x) : 1) * d - 1; tab[i * 4 + 1] = (p ? sp(p.r, x) : 1) * d * (1 + q.rc / 100 * 0.003) - 1; tab[i * 4 + 2] = (p ? sp(p.b, x) : 1) * d * (1 + q.by / 100 * 0.003) - 1; tab[i * 4 + 3] = (p ? sp(p.ev, x) : 0) + q.vign / 100 * 1.6 * x * x; }
+  const leggi = (x, c) => { const t = Math.min(TAB_L - 1.001, Math.max(0, x / MAX_L * (TAB_L - 1))), i = Math.floor(t); return tab[i * 4 + c] + (tab[i * 4 + 4 + c] - tab[i * 4 + c]) * (t - i); }, L = Math.hypot(im.fw, im.fh), ax = im.fw / L, ay = im.fh / L;
+  // Ingrandimento minimo che non lascia bordi vuoti.
+  const ok = (s) => { for (let i = 0; i <= 24; i++) for (const [u, v] of [[i / 24, 1], [1, i / 24]]) { const f = s * (1 + leggi(Math.hypot(u * ax, v * ay) * s, 0)); if (u * f > 1 || v * f > 1) return false; } return true; }; let lo = 0.6, hi = 1.3; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; ok(m) ? (lo = m) : (hi = m); } const s = lo;
+  const map = (u, v) => { const x = u - 0.5, y = v - 0.5, f = s * (1 + leggi(Math.hypot(x * ax, y * ay) * 2 * s, 0)); return [0.5 + x * f, 0.5 + y * f]; }, inv = (u, v) => { const x = u - 0.5, y = v - 0.5, R = Math.hypot(x * ax, y * ay) * 2; if (R < 1e-6) return [u, v]; let r = R / s; for (let i = 0; i < 8; i++) r = R / (s * (1 + leggi(r * s, 0))); return [0.5 + x * r / R, 0.5 + y * r / R]; };
+  const half4 = new Uint16Array(TAB_L * 4); for (let i = 0; i < TAB_L; i++) { for (let c = 0; c < 3; c++) half4[i * 4 + c] = half(tab[i * 4 + c] * 16); half4[i * 4 + 3] = half(tab[i * 4 + 3]); }
+  return (im.ottica = { key, s, map, inv, half4, ca: p && [...p.r, ...p.b].some((x, i) => Math.abs(x - p.g[i % p.g.length]) > 1e-6) || q.rc || q.by ? 1 : 0 });
+}
+// ---------- Dati di scatto: lettura da RAW e JPEG ----------
+const TAG_ESIF = new Set([0x829a, 0x829d, 0x8822, 0x8827, 0x8830, 0x8832, 0x9003, 0x9004, 0x9010, 0x9011, 0x9012, 0x9201, 0x9202, 0x9203, 0x9204, 0x9205, 0x9207, 0x9208, 0x9209, 0x920a, 0x9290, 0x9291, 0x9292, 0xa217, 0xa401, 0xa402, 0xa403, 0xa404, 0xa405, 0xa406, 0xa408, 0xa409, 0xa40a, 0xa432, 0xa433, 0xa434]), TAG_BASE = new Set([0x010f, 0x0110, 0x0132, 0x013b, 0x8298]);
+function leggiEsif(buf) {
+  try {
+    let o = 0; const B = buf; if (B[0] === 255 && B[1] === 216) { let p = 2; o = -1; while (p < B.length - 12 && B[p] === 255 && B[p + 1] !== 218) { const n = (B[p + 2] << 8) | B[p + 3]; if (B[p + 1] === 225 && B[p + 4] === 69 && B[p + 5] === 120 && B[p + 6] === 105 && B[p + 7] === 102) { o = p + 10; break; } p += 2 + n; } if (o < 0) return null; }
+    const v = new DataView(B.buffer, B.byteOffset + o), le = v.getUint16(0) === 0x4949; if (!le && v.getUint16(0) !== 0x4d4d) return null; const u2 = (p) => v.getUint16(p, le), u4 = (p) => v.getUint32(p, le), DIM = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8], UN = [0, 1, 1, 2, 4, 4, 1, 1, 2, 4, 4, 4, 8];
+    const ifd = (p) => { const m = new Map(); if (!p || p + 2 > v.byteLength) return m; const n = u2(p); if (n > 400) return m; for (let i = 0; i < n; i++) { const e = p + 2 + i * 12; if (e + 12 > v.byteLength) break; const id = u2(e), t = u2(e + 2), c = u4(e + 4), nb = (DIM[t] || 0) * c; if (!nb || nb > 65000) continue; const q = nb <= 4 ? e + 8 : u4(e + 8); if (q + nb <= v.byteLength) m.set(id, { t, c, q, nb }); } return m; };
+    const byte = ({ t, q, nb }) => { const a = [...new Uint8Array(v.buffer, v.byteOffset + q, nb)], k = UN[t]; if (!le && k > 1) for (let i = 0; i < a.length; i += k) a.splice(i, k, ...a.slice(i, i + k).reverse()); return a; }, corti = (e) => Array.from({ length: e.c }, (_, i) => (e.t === 8 ? v.getInt16(e.q + i * 2, le) : u2(e.q + i * 2))), prendi = (m, S) => [...m].filter(([id]) => S.has(id)).map(([id, e]) => [id, e.t, byte(e)]);
+    const a = ifd(u4(4)), pt = (id) => (a.has(id) ? u4(a.get(id).q) : 0), e = ifd(pt(0x8769)), g = ifd(pt(0x8825)), lente = {}; if (a.has(0x014a)) { const s = a.get(0x014a); for (let i = 0; i < Math.min(s.c, 4); i++) { const z = ifd(u4(s.q + i * 4)); for (const id of [0x7032, 0x7035, 0x7037]) if (z.has(id)) lente[id] = corti(z.get(id)); } }
+    const gps = [...g].filter(([id]) => id < 32).map(([id, x]) => [id, x.t, byte(x)]); return { base: prendi(a, TAG_BASE), sub: prendi(e, TAG_ESIF), gps, lente };
+  } catch { return null; }
+}
 // ---------- Ricetta: v1 (light, color) con campi aggiuntivi facoltativi ----------
 const BANDE = [['Rossi', 27], ['Arancioni', 55], ['Gialli', 100], ['Verdi', 142], ['Acqua', 195], ['Blu', 255], ['Viola', 300], ['Magenta', 345]];
 const nuovaRicetta = () => ({
@@ -1063,6 +1162,7 @@ const nuovaRicetta = () => ({
   protect: { skin: 0, highlights: 0 },
   masks: [],
   crop: null,
+  raw: GEO0(),
 });
 const nuovaMaschera = (type) => ({
   type, geo: type === 'linear' ? [0.5, 0, 0.5, 0.55] : [0.5, 0.5, 0.25, 0.3], feather: 50, invert: false, lo: 0, hi: 100, strokes: [],
@@ -1092,7 +1192,7 @@ function sana(r) {
     if (Array.isArray(m.strokes)) q.strokes = m.strokes.filter((s) => Array.isArray(s?.p)).map((s) => ({ r: num(s.r, 0.001, 1, 0.05), e: !!s.e, p: s.p.map((x) => num(x, -1, 2, 0)) }));
     return q;
   }).filter(Boolean);
-  n.crop = sanaCrop(r.crop); if (Array.isArray(r.remove)) n.remove = r.remove.filter((k) => typeof k === 'string' && /^[a-z0-9]{6,24}$/.test(k)).slice(0, 200);
+  n.raw = sanaRaw(r.raw, !r.raw && !!(r.masks?.length || r.remove?.length || r.crop)); n.crop = sanaCrop(r.crop); if (Array.isArray(r.remove)) n.remove = r.remove.filter((k) => typeof k === 'string' && /^[a-z0-9]{6,24}$/.test(k)).slice(0, 200);
   return n;
 }
 
@@ -1124,9 +1224,9 @@ async function leggi(file, intero) {
   if (RAW.test(file.name)) {
     const l = new LettoreRaw();
     try {
-      const buf = new Uint8Array(await file.arrayBuffer());
-      await l.call('open', [buf, { useCameraWb: true, noAutoBright: true, outputBps: 16, gamm: [1, 1], outputColor: 1, halfSize: !intero, highlight: 2, userQual: 3 }], [buf.buffer]);
-      const m = await l.call('metadata', [false]);
+      const buf = new Uint8Array(await file.arrayBuffer()), ex = leggiEsif(buf) || {};
+      await l.call('open', [buf, { useCameraWb: true, noAutoBright: true, outputBps: 16, gamm: [1, 1, 0, 0, 0, 0], outputColor: 0, halfSize: !intero, highlight: 1, userQual: 3 }], [buf.buffer]);
+      const m = await l.call('metadata', [true]), col = coloreRaw(m);
       let thumb = null;
       if (!intero) try { const t = await l.call('thumbnailData'); if (t?.format === 'jpeg' || t?.data?.[0] === 0xff) thumb = new Blob([t.data], { type: 'image/jpeg' }); } catch {}
       const im = await l.call('imageData');
@@ -1135,8 +1235,9 @@ async function leggi(file, intero) {
       if (d.length < im.width * im.height * 3) throw new Error('Formato RAW non supportato');
       let nero = 0, visti = 0; for (let i = 0; i < d.length - 2; i += 3003) { visti++; if (!d[i] && !d[i + 1] && !d[i + 2]) nero++; }
       if (nero > visti * 0.9) throw new Error('RAW danneggiato o copiato solo in parte');
+      if (!col) throw new Error('Questa fotocamera non è riconosciuta dal lettore RAW'); const bruciati = preparaRaw(d, im.width, im.height, col);
       const info = [[m.camera_make, m.camera_model].filter(Boolean).join(' '), m.focal_len ? Math.round(m.focal_len) + ' mm' : '', m.aperture ? 'f/' + (+m.aperture).toFixed(1).replace('.0', '').replace('.', ',') : '', m.shutter ? (m.shutter < 0.4 ? '1/' + Math.round(1 / m.shutter) : (+m.shutter).toFixed(1).replace('.', ',')) + ' s' : '', m.iso_speed ? 'ISO ' + Math.round(m.iso_speed) : ''].filter(Boolean);
-      return { w: im.width, h: im.height, fw: intero ? im.width : im.width * 2, fh: intero ? im.height : im.height * 2, data: d, raw: true, info, thumb, exif: { make: m.camera_make, model: m.camera_model, iso: Math.round(m.iso_speed) || 0, shutter: m.shutter || 0, aperture: m.aperture || 0, focal: m.focal_len || 0, lens: m.lens?.Lens || '', data: m.timestamp > 0 ? new Date(m.timestamp * 1000).toISOString().slice(0, 19).replace(/-/g, ':').replace('T', ' ') : '' }, parziale: nero > visti * 0.03 };
+      return { w: im.width, h: im.height, fw: intero ? im.width : im.width * 2, fh: intero ? im.height : im.height * 2, data: d, raw: true, col, bruciati, lente: lenteSony(ex.lente || {}), info, thumb, exif: { base: ex.base, sub: ex.sub, gps: ex.gps, make: m.camera_make, model: m.camera_model, iso: Math.round(m.iso_speed) || 0, shutter: m.shutter || 0, aperture: m.aperture || 0, focal: m.focal_len || 0, lens: m.lens?.Lens || '', data: m.timestamp > 0 ? new Date(m.timestamp * 1000).toISOString().slice(0, 19).replace(/-/g, ':').replace('T', ' ') : '' }, parziale: nero > visti * 0.03 };
     } finally { l.close(); }
   }
   let b;
@@ -1150,7 +1251,7 @@ async function leggi(file, intero) {
     const p = x.getImageData(0, 0, w, n).data;
     for (let i = 0, o = y * w * 3; i < p.length; i += 4) { data[o++] = linear8[p[i]] * 65535 + 0.5; data[o++] = linear8[p[i + 1]] * 65535 + 0.5; data[o++] = linear8[p[i + 2]] * 65535 + 0.5; }
   }
-  const out = { w, h, fw: b.width, fh: b.height, data, raw: false, info: [], thumb: null };
+  let ex = null; try { ex = leggiEsif(new Uint8Array(await file.slice(0, 262144).arrayBuffer())); } catch {} const out = { w, h, fw: b.width, fh: b.height, data, raw: false, info: [], thumb: null, exif: ex ? { base: ex.base, sub: ex.sub, gps: ex.gps } : undefined };
   b.close(); return out;
 }
 
@@ -1170,7 +1271,7 @@ function riduci(im, lato) {
     const x0 = Math.floor(x * im.w / w), x1 = Math.max(x0 + 1, Math.floor((x + 1) * im.w / w)), y0 = Math.floor(y * im.h / h), y1 = Math.max(y0 + 1, Math.floor((y + 1) * im.h / h)), sx = Math.max(1, (x1 - x0) >> 2), sy = Math.max(1, (y1 - y0) >> 2);
     let r = 0, g = 0, b = 0, n = 0;
     for (let j = y0; j < y1; j += sy) for (let i = x0; i < x1; i += sx) { const q = (j * im.w + i) * 3; r += im.data[q]; g += im.data[q + 1]; b += im.data[q + 2]; n++; }
-    const i = y * w + x; o[0][i] = r / n / 65535; o[1][i] = g / n / 65535; o[2][i] = b / n / 65535;
+    const i = y * w + x; r /= n * 65535; g /= n * 65535; b /= n * 65535; if (im.col) { const q = su3(L2S, [r, g, b]); r = Math.max(0, q[0]); g = Math.max(0, q[1]); b = Math.max(0, q[2]); } o[0][i] = r; o[1][i] = g; o[2][i] = b;
   }
   return { w, h, c: o };
 }
@@ -1197,7 +1298,7 @@ async function analizza(im) {
     const resa = (x) => { const y = x < 0.5 ? x : 0.5 + 0.5 * (1 - Math.exp(-(x - 0.5) / 0.5)), g = y <= 0.0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - 0.055; return g - 0.075 * Math.sin(2 * Math.PI * g); };
     const inv = (y) => { const g = y <= 0.0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - 0.055; let lo = 0, up = 4; for (let i = 0; i < 40; i++) { const m = (lo + up) / 2; resa(m) < g ? (lo = m) : (up = m); } return lo; };
     const e = q.map((x, i) => Math.log2((inv(t[i]) + 1e-4) / (x + 1e-4))).sort((x, y) => x - y);
-    baseline = num(e[1], -1, 4, 1);
+    baseline = num(e[1], -1, 7, 2);
   }
   return { w: p.w, h: p.h, guida, soft, baseline };
 }
@@ -1254,13 +1355,13 @@ class Motore {
     gl.useProgram(P);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     this.u = {}; const n = gl.getProgramParameter(P, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(P, i).name.replace('[0]', ''); this.u[a] = gl.getUniformLocation(P, a); }
-    this.t = {}; ['src', 'guide', 'lut', 'hsl', 'soft', 'brush', 'brush2'].forEach((k, i) => { this.t[k] = gl.createTexture(); gl.uniform1i(this.u[k], i); });
+    this.t = {}; ['src', 'guide', 'lut', 'hsl', 'soft', 'brush', 'brush2', 'lente'].forEach((k, i) => { this.t[k] = gl.createTexture(); gl.uniform1i(this.u[k], i); });
     this.fbo = gl.createFramebuffer(); this.fboT = gl.createTexture(); this.chiaveLut = this.chiaveHsl = this.chiaveBrush = '';
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.PACK_ALIGNMENT, 1);
-    this.carica('brush', 1, 1, new Uint8Array(4), gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE); this.carica('brush2', 1, 1, new Uint8Array(1), gl.R8, gl.RED, gl.UNSIGNED_BYTE);
+    this.chiaveLente = ''; this.carica('lente', 1, 1, new Uint16Array(4)); this.carica('brush', 1, 1, new Uint8Array(4), gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE); this.carica('brush2', 1, 1, new Uint8Array(1), gl.R8, gl.RED, gl.UNSIGNED_BYTE);
   }
   carica(k, w, h, d, i, f, t, wrap, mip) {
-    const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + ['src', 'guide', 'lut', 'hsl', 'soft', 'brush', 'brush2'].indexOf(k)); gl.bindTexture(gl.TEXTURE_2D, this.t[k]);
+    const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + ['src', 'guide', 'lut', 'hsl', 'soft', 'brush', 'brush2', 'lente'].indexOf(k)); gl.bindTexture(gl.TEXTURE_2D, this.t[k]);
     gl.texImage2D(gl.TEXTURE_2D, 0, i ?? gl.RGBA16F, w, h, 0, f ?? gl.RGBA, t ?? gl.HALF_FLOAT, d);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D);
@@ -1293,8 +1394,9 @@ class Motore {
     const G = geo(r.crop, im.fw, im.fh); const gl = this.gl, u = this.u, full = [im.fw, im.fh], f = (k, v) => gl.uniform1f(u[k], v), p = (x) => x / 100;
     let k = JSON.stringify([r.curve, r.light.contrast, r.light.whites, r.light.blacks]); if (k !== this.chiaveLut) { this.chiaveLut = k; this.carica('lut', 1024, 1, tabCurva(r)); }
     k = JSON.stringify(r.hsl); if (k !== this.chiaveHsl) { this.chiaveHsl = k; this.carica('hsl', 360, 1, tabHsl(r), null, null, null, true); }
-    this.pennello(r, full);
-    f('flip', flip); gl.uniform4fv(u.region, region); gl.uniform4fv(u.srcRect, this.rect); gl.uniform2fv(u.texel, this.texel); gl.uniform2fv(u.full, full); gl.uniform2f(u.outFull, G.w, G.h); gl.uniform2fv(u.gC, G.c); gl.uniform4fv(u.gA, G.a); f('bic', !G.dritta && im.w === im.fw ? 1 : 0);
+    this.pennello(r, full); const O = ottica(im, r.raw), C = matriciColore(im, r.raw), m9 = (m) => [m[0][0], m[1][0], m[2][0], m[0][1], m[1][1], m[2][1], m[0][2], m[1][2], m[2][2]]; if (O && this.chiaveLente !== O.key + full) { this.chiaveLente = O.key + full; this.carica('lente', TAB_L, 1, O.half4); }
+    gl.uniform3f(u.ott, O ? 1 : 0, O?.s || 1, O?.ca || 0); gl.uniformMatrix3fv(u.srcM, false, m9(C.M)); gl.uniformMatrix3fv(u.wbM, false, m9(C.B)); gl.uniform3fv(u.srcY, C.Y);
+    f('flip', flip); gl.uniform4fv(u.region, region); gl.uniform4fv(u.srcRect, this.rect); gl.uniform2fv(u.texel, this.texel); gl.uniform2fv(u.full, full); gl.uniform2f(u.outFull, G.w, G.h); gl.uniform2fv(u.gC, G.c); gl.uniform4fv(u.gA, G.a); f('bic', (!G.dritta || O) && im.w === im.fw ? 1 : 0);
     f('baseline', this.a.baseline); f('isRaw', im.raw ? 1 : 0); f('ev', r.light.exposure); f('hi', p(r.light.highlights)); f('sh', p(r.light.shadows)); f('vib', p(r.color.vibrance)); f('sat', p(r.color.saturation));
     f('clar', p(r.detail.clarity)); f('dehaze', p(r.detail.dehaze)); f('sharp', p(r.detail.sharpen)); f('noise', p(r.detail.noise)); f('vig', p(r.effects.vignette)); f('grain', p(r.effects.grain)); f('mist', p(r.effects.mist)); f('hala', p(r.effects.halation)); f('skinP', p(r.protect.skin)); f('highP', p(r.protect.highlights));
     const t = p(r.color.temperature), g = p(r.color.tint), m = [0.55 * t + 0.15 * g, -0.3 * g, -0.7 * t + 0.15 * g].map((x) => 2 ** x), y = 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; gl.uniform3fv(u.wb, m.map((x) => x / y));
@@ -1308,7 +1410,7 @@ class Motore {
     gl.viewport(...out); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   leggiPixel(r, im, region, w, h, float) {
-    const gl = this.gl, F = float && this.floatOk; gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, this.fboT);
+    const gl = this.gl, F = float && this.floatOk; gl.activeTexture(gl.TEXTURE8); gl.bindTexture(gl.TEXTURE_2D, this.fboT);
     gl.texImage2D(gl.TEXTURE_2D, 0, F ? gl.RGBA16F : gl.RGBA8, w, h, 0, gl.RGBA, F ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.fboT, 0);
     gl.disable(gl.SCISSOR_TEST);
@@ -1321,12 +1423,12 @@ class Motore {
 
 // ---------- Esportazione ----------
 // Riquadro della foto (in pixel) che serve per disegnare una porzione del risultato, anche se inclinata.
-function serve(G, im, x, y, w, h, B) { const p = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => G.map(a / G.w, b / G.h)), X = p.map((q) => q[0] * im.w), Y = p.map((q) => q[1] * im.h), lim = (v, m) => Math.min(m, Math.max(0, v)), x0 = lim(Math.floor(Math.min(...X)) - B, im.w - 1), y0 = lim(Math.floor(Math.min(...Y)) - B, im.h - 1); return [x0, y0, Math.max(1, lim(Math.ceil(Math.max(...X)) + B, im.w) - x0), Math.max(1, lim(Math.ceil(Math.max(...Y)) + B, im.h) - y0)]; }
+function serve(G, im, x, y, w, h, B, O) { const q = O ? 6 : 1, p = []; for (let i = 0; i <= q; i++) for (let j = 0; j <= q; j++) { const a = G.map((x + w * i / q) / G.w, (y + h * j / q) / G.h); p.push(O ? O.map(a[0], a[1]) : a); } if (O) B += 8; const X = p.map((q) => q[0] * im.w), Y = p.map((q) => q[1] * im.h), lim = (v, m) => Math.min(m, Math.max(0, v)), x0 = lim(Math.floor(Math.min(...X)) - B, im.w - 1), y0 = lim(Math.floor(Math.min(...Y)) - B, im.h - 1); return [x0, y0, Math.max(1, lim(Math.ceil(Math.max(...X)) + B, im.w) - x0), Math.max(1, lim(Math.ceil(Math.max(...Y)) + B, im.h) - y0)]; }
 async function sviluppaIntero(M, im, r, tiff, avanza) {
-  const G = geo(r.crop, im.w, im.h), T = 1536, B = 4, px = tiff ? new Uint16Array(G.w * G.h * 3) : new Uint8Array(G.w * G.h * 4), tot = Math.ceil(G.w / T) * Math.ceil(G.h / T); let n = 0;
+  const G = geo(r.crop, im.w, im.h), T = 1536, B = 4, px = tiff ? new Uint16Array(G.w * G.h * 3) : new Uint8Array(G.w * G.h * 4), tot = Math.ceil(G.w / T) * Math.ceil(G.h / T), O = ottica(im, r.raw); let n = 0;
   for (let y = 0; y < G.h; y += T) for (let x = 0; x < G.w; x += T) {
     const w = Math.min(T, G.w - x), h = Math.min(T, G.h - y);
-    M.tassello(im, ...serve(G, im, x, y, w, h, B), false);
+    M.tassello(im, ...serve(G, im, x, y, w, h, B, O), false);
     const d = M.leggiPixel(r, im, [x / G.w, y / G.h, w / G.w, h / G.h], w, h, tiff), k = d instanceof Uint8Array ? 257 : 65535;
     for (let j = 0; j < h; j++) {
       if (!tiff) px.set(d.subarray(j * w * 4, (j + 1) * w * 4), ((y + j) * G.w + x) * 4);
@@ -1460,19 +1562,19 @@ function mescola(base, p, solo, t) {
   for (const c of ['rgb', 'r', 'g', 'b']) if (vuole('curve.' + c)) { if (Math.abs(t - 1) < 1e-6) { o.curve[c] = T.curve[c]; continue; } const X = T.curve[c].length >= o.curve[c].length ? T.curve[c] : o.curve[c], fa = spline(o.curve[c]), fb = spline(T.curve[c]); let u = 0; o.curve[c] = X.map(([x]) => { u = Math.max(u, Math.min(1, Math.max(0, fa(x) + (fb(x) - fa(x)) * t))); return [x, Math.round(u * 1e3) / 1e3]; }); }
   return o;
 }
-function usaPreset(p) { const f = foto(); if (!S.im) return avviso('Apri prima una foto.'); const parziale = p[2]?.solo && p[2].solo.length < 8, base = f.pre && !parziale ? { ...f.pre.base, masks: r.masks, crop: r.crop } : copia(r), q = 100; // un preset parziale si somma a quello già applicato
+function usaPreset(p) { const f = foto(); if (!S.im) return avviso('Apri prima una foto.'); const parziale = p[2]?.solo && p[2].solo.length < 8, base = f.pre && !parziale ? { ...f.pre.base, masks: r.masks, crop: r.crop, raw: r.raw } : copia(r), q = 100; // un preset parziale si somma a quello già applicato
   f.match = null; S.masch = 0; r = mescola(base, p[1], p[2]?.solo, q / 100); registra(); f.pre = { nome: p[0], base, p, q }; pannello(); ridisegna(); }
 // Anteprime: ogni preset provato sulla foto aperta, solo quando è visibile.
 const provini = new Map(); let codaProvini = [], occhio = null;
 function provino(p) {
   const f = foto(), k = [S.i, chiave(f.file), p[0], JSON.stringify(r.crop)].join('|'), img = el('img', { alt: '' }); if (provini.has(k)) { img.src = provini.get(k); return img; }
-  img.dataset.attesa = 1; img.fai = () => { if (provini.has(k)) { img.src = provini.get(k); return true; } if (!S.im || S.occupato || S.zoom || M.perso || S.tassello !== 'tutto') return false; const g = misuraOra(), z = 132 / Math.max(g.w, g.h), w = Math.max(8, Math.round(g.w * z)), h = Math.max(8, Math.round(g.h * z)), n = mescola({ ...nuovaRicetta(), crop: r.crop }, p[1], p[2]?.solo, 1), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(M.leggiPixel(n, S.im, [0, 0, 1, 1], w, h, false)), w, h), 0, 0); if (provini.size > 400) provini.clear(); provini.set(k, c.toDataURL('image/jpeg', 0.75)); img.src = provini.get(k); return true; };
+  img.dataset.attesa = 1; img.fai = () => { if (provini.has(k)) { img.src = provini.get(k); return true; } if (!S.im || S.occupato || S.zoom || M.perso || S.tassello !== 'tutto') return false; const g = misuraOra(), z = 132 / Math.max(g.w, g.h), w = Math.max(8, Math.round(g.w * z)), h = Math.max(8, Math.round(g.h * z)), n = mescola({ ...nuovaRicetta(), crop: r.crop, raw: r.raw }, p[1], p[2]?.solo, 1), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(M.leggiPixel(n, S.im, [0, 0, 1, 1], w, h, false)), w, h), 0, 0); if (provini.size > 400) provini.clear(); provini.set(k, c.toDataURL('image/jpeg', 0.75)); img.src = provini.get(k); return true; };
   occhio ||= new IntersectionObserver((v) => { for (const x of v) if (x.isIntersecting) { occhio.unobserve(x.target); codaProvini.push(x.target); } if (codaProvini.length) setTimeout(svuotaProvini, 60); }); occhio.observe(img); return img;
 }
 function svuotaProvini() { clearTimeout(svuotaProvini.t); const t = performance.now(); while (codaProvini.length && performance.now() - t < 24) { const i = codaProvini[0]; if (!i.isConnected) { codaProvini.shift(); continue; } if (!i.fai()) { svuotaProvini.t = setTimeout(svuotaProvini, 400); return; } codaProvini.shift(); } if (codaProvini.length) svuotaProvini.t = setTimeout(svuotaProvini, 16); }
 function pannelloPreset() {
   const f = foto(), pre = memo.get('preset') || [], gruppi = new Map([['Predefiniti', PRESET]]); for (const p of pre) { const g = p[2]?.gruppo || 'Miei preset'; if (!gruppi.has(g)) gruppi.set(g, []); gruppi.get(g).push(p); }
-  const out = [titolo('Preset')]; if (f?.pre) out.push(riga('Quantità', () => f.pre.q, (v) => { f.pre.q = v; const { base, p } = f.pre; r = mescola({ ...base, masks: r.masks, crop: r.crop }, p[1], p[2]?.solo, v / 100); }, { min: 0, max: 150, dec: 'n', zero: 100, fine: () => { const t = f.pre; registra(); f.pre = t; } }));
+  const out = [titolo('Preset')]; if (f?.pre) out.push(riga('Quantità', () => f.pre.q, (v) => { f.pre.q = v; const { base, p } = f.pre; r = mescola({ ...base, masks: r.masks, crop: r.crop, raw: r.raw }, p[1], p[2]?.solo, v / 100); }, { min: 0, max: 150, dec: 'n', zero: 100, fine: () => { const t = f.pre; registra(); f.pre = t; } }));
   for (const [g, v] of [...gruppi].sort((a, b) => (a[0] === 'Predefiniti') - (b[0] === 'Predefiniti'))) { const mio = g !== 'Predefiniti';
     out.push(el('div', { class: 'gruppo' }, el('h3', {}, g), mio ? el('button', { class: 'testo', onclick: () => { S.togli = S.togli === g ? null : g; pannello(); } }, S.togli === g ? 'Fatto' : 'Modifica') : null), el('div', { class: 'presets' }, ...v.map((p) => { const b = el('button', { title: p[0], onclick: () => !mio&&p[0]==='Bianco e nero'?apriAi('Bianco e nero'):usaPreset(p) }, provino(p), el('span', {}, p[0])); b.setAttribute('aria-pressed', f?.pre?.nome === p[0]); return el('div', {}, b, mio && S.togli === g ? el('button', { class: 'togli', 'aria-label': 'Elimina ' + p[0], onclick: () => { memo.set('preset', (memo.get('preset') || []).filter((z) => z[0] !== p[0])); pannello(); } }, '×') : null); }))); }
   out.push(el('button', { class: 'btn', onclick: () => $('prefile').click() }, 'Importa preset di Lightroom')); return out;
@@ -1571,12 +1673,26 @@ async function apriJson(f) {
 // ---------- Uscita: ridimensionamento di qualità, JPEG con dati di scatto, TIFF, ZIP ----------
 // Gira in un processo separato e lavora a strisce, così regge anche file molto grandi.
 function lavoroUscita() {
-  function exif(x, dpi, W, H) { // blocco EXIF minimo, little endian
-    const voci = [], sub = [], ascii = (s) => { const a = [...String(s)].map((c) => c.charCodeAt(0) & 127); a.push(0); return a; }, r32 = (v) => [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255], raz = (n, d) => [...r32(Math.round(n)), ...r32(Math.round(d))];
-    if (x.make) voci.push([271, 2, ascii(x.make)]); if (x.model) voci.push([272, 2, ascii(x.model)]); voci.push([274, 3, [1, 0]], [282, 5, raz(dpi, 1)], [283, 5, raz(dpi, 1)], [296, 3, [2, 0]], [305, 2, ascii('Photolab')]); if (x.data) voci.push([306, 2, ascii(x.data)]);
-    if (x.shutter) sub.push([33434, 5, x.shutter < 1 ? raz(1e6, 1e6 / x.shutter) : raz(x.shutter * 1000, 1000)]); if (x.aperture) sub.push([33437, 5, raz(x.aperture * 100, 100)]); if (x.iso) sub.push([34855, 3, [x.iso & 255, x.iso >> 8]]); if (x.data) sub.push([36867, 2, ascii(x.data)]); if (x.focal) sub.push([37386, 5, raz(x.focal * 100, 100)]); sub.push([40961, 3, [1, 0]], [40962, 4, r32(W)], [40963, 4, r32(H)]); if (x.lens) sub.push([42036, 2, ascii(x.lens)]);
-    const nByte = { 2: 1, 3: 2, 4: 4, 5: 8 }, ifd = (v, base, poi) => { const o = [v.length & 255, v.length >> 8], extra = []; let p = base + 2 + v.length * 12 + 4; for (const [id, t, b] of v) { const n = b.length / nByte[t]; o.push(id & 255, id >> 8, t, 0, ...r32(n)); if (b.length <= 4) o.push(...b, ...new Array(4 - b.length).fill(0)); else { o.push(...r32(p)); extra.push(...b); p += b.length; if (b.length & 1) { extra.push(0); p++; } } } return [...o, ...r32(poi), ...extra]; };
-    voci.push([34665, 4, r32(0)]); voci.sort((a, b) => a[0] - b[0]); const prova = ifd(voci, 8, 0), base = 8 + prova.length; voci.find((v) => v[0] === 34665)[2] = r32(base); return [69, 120, 105, 102, 0, 0, 73, 73, 42, 0, 8, 0, 0, 0, ...ifd(voci, 8, 0), ...ifd(sub, base, 0)];
+  const r16 = (v) => [v & 255, (v >> 8) & 255], r32 = (v) => [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255], raz = (n, d) => [...r32(Math.round(n)), ...r32(Math.round(d))], ascii = (s) => { const a = [...String(s)].map((c) => c.charCodeAt(0) & 127); a.push(0); return a; };
+  // Profilo ICC sRGB (versione 2, curva ufficiale a 1024 punti): così ogni programma interpreta i colori allo stesso modo.
+  function profilo() {
+    const b32 = (v) => [(v >>> 24) & 255, (v >> 16) & 255, (v >> 8) & 255, v & 255], t4 = (s) => [...s].map((c) => c.charCodeAt(0)), fx = (x) => b32(Math.round(x * 65536)), xyz = (...a) => [...t4('XYZ '), 0, 0, 0, 0, ...a.flatMap(fx)], testo = 'sRGB IEC61966-2.1', desc = [...t4('desc'), 0, 0, 0, 0, ...b32(testo.length + 1), ...t4(testo), 0, ...new Array(78).fill(0)], cprt = [...t4('text'), 0, 0, 0, 0, ...t4('Pubblico dominio'), 0], N = 1024, trc = [...t4('curv'), 0, 0, 0, 0, ...b32(N)];
+    for (let i = 0; i < N; i++) { const x = i / (N - 1), y = Math.round((x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4) * 65535); trc.push(y >> 8, y & 255); }
+    const voci = [['desc', desc], ['cprt', cprt], ['wtpt', xyz(0.9642, 1, 0.8249)], ['rXYZ', xyz(0.43607, 0.22249, 0.01392)], ['gXYZ', xyz(0.38515, 0.71687, 0.09708)], ['bXYZ', xyz(0.14307, 0.06061, 0.7141)], ['rTRC', trc]], n = voci.length + 2, dati = [], tab = []; let p = 128 + 4 + n * 12, pt = 0;
+    for (const [k, d] of voci) { while (d.length & 3) d.push(0); tab.push(...t4(k), ...b32(p), ...b32(d.length)); if (k === 'rTRC') pt = p; dati.push(...d); p += d.length; } for (const k of ['gTRC', 'bTRC']) tab.push(...t4(k), ...b32(pt), ...b32(trc.length));
+    return Uint8Array.from([...b32(p), 0, 0, 0, 0, 2, 16, 0, 0, ...t4('mntrRGB XYZ '), 7, 234, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, ...t4('acsp'), ...new Array(24).fill(0), 0, 0, 0, 0, ...fx(0.9642), ...fx(1), ...fx(0.8249), ...new Array(48).fill(0), ...b32(n), ...tab, ...dati]);
+  }
+  // Struttura TIFF little endian con i dati di scatto: serve sia al TIFF sia al blocco EXIF del JPEG.
+  function struttura(x, dpi, W, H, altre = []) {
+    const base = new Map(), sub = new Map(), m = (M, id, t, b) => M.set(id, [id, t, b]); for (const v of x.base || []) base.set(v[0], v); for (const v of x.sub || []) sub.set(v[0], v);
+    if (!base.has(271) && x.make) m(base, 271, 2, ascii(x.make)); if (!base.has(272) && x.model) m(base, 272, 2, ascii(x.model)); if (!base.has(306) && x.data) m(base, 306, 2, ascii(x.data));
+    m(base, 274, 3, [1, 0]); m(base, 282, 5, raz(dpi, 1)); m(base, 283, 5, raz(dpi, 1)); m(base, 296, 3, [2, 0]); m(base, 305, 2, ascii('Photolab')); for (const v of altre) base.set(v[0], v);
+    if (x.make || x.model || sub.size) { const s = (id, t, b) => { if (!sub.has(id)) m(sub, id, t, b); }; if (x.shutter) s(33434, 5, x.shutter < 1 ? raz(1e6, 1e6 / x.shutter) : raz(x.shutter * 1000, 1000)); if (x.aperture) s(33437, 5, raz(x.aperture * 100, 100)); if (x.iso) s(34855, 3, r16(x.iso)); if (x.data) s(36867, 2, ascii(x.data)); if (x.focal) s(37386, 5, raz(x.focal * 100, 100)); if (x.lens) s(42036, 2, ascii(x.lens)); }
+    m(sub, 36864, 7, [48, 50, 51, 50]); m(sub, 37121, 7, [1, 2, 3, 0]); m(sub, 40960, 7, [48, 49, 48, 48]); m(sub, 40961, 3, [1, 0]); m(sub, 40962, 4, r32(W)); m(sub, 40963, 4, r32(H));
+    const nB = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8 }, ord = (M) => [...M.values()].sort((a, b) => a[0] - b[0]), lung = (v) => 6 + v.length * 12 + v.reduce((s, [, , b]) => s + (b.length > 4 ? b.length + (b.length & 1) : 0), 0);
+    const ifd = (v, da) => { const o = [...r16(v.length)], extra = []; let p = da + 6 + v.length * 12; for (const [id, t, b] of v) { o.push(...r16(id), ...r16(t), ...r32(b.length / nB[t])); if (b.length <= 4) o.push(...b, ...new Array(4 - b.length).fill(0)); else { o.push(...r32(p)); for (const z of b) extra.push(z); p += b.length; if (b.length & 1) { extra.push(0); p++; } } } o.push(0, 0, 0, 0); for (const z of extra) o.push(z); return o; };
+    m(base, 34665, 4, r32(0)); const gps = x.gps?.length ? x.gps.slice().sort((a, b) => a[0] - b[0]) : null; if (gps) m(base, 34853, 4, r32(0)); const pe = 8 + lung(ord(base)), pg = pe + lung(ord(sub)), fine = pg + (gps ? lung(gps) : 0); m(base, 34665, 4, r32(pe)); if (gps) m(base, 34853, 4, r32(pg)); if (base.has(273)) m(base, 273, 4, r32(fine));
+    return Uint8Array.from([73, 73, 42, 0, 8, 0, 0, 0, ...ifd(ord(base), 8), ...ifd(ord(sub), pe), ...(gps ? ifd(gps, pg) : [])]);
   }
   // Codificatore JPEG 4:4:4 a flusso: riceve le righe, 8 alla volta.
   class Jpeg {
@@ -1587,7 +1703,7 @@ function lavoroUscita() {
       const DL = [[0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], DC = [[0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], hx = (s) => s.match(/../g).map((x) => parseInt(x, 16));
       const AL = [[0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 0x7d], hx('01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9fa')], AC = [[0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 0x77], hx('0001020311040521310612415107617113223281081442 91a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9fa'.replace(/ /g, ''))];
       const cod = ([n, v]) => { const c = new Uint16Array(256), l = new Uint8Array(256); let k = 0, x = 0; for (let i = 0; i < 16; i++) { for (let j = 0; j < n[i]; j++) { c[v[k]] = x++; l[v[k++]] = i + 1; } x <<= 1; } return { c, l }; }; this.h = [[cod(DL), cod(AL)], [cod(DC), cod(AC)]];
-      const w = (...a) => a.forEach((x) => { this.b[this.p++] = x; }), w2 = (x) => w(x >> 8, x & 255); w(255, 216, 255, 224); w2(16); w(74, 70, 73, 70, 0, 1, 1, 1); w2(dpi); w2(dpi); w(0, 0); const e = exif(ex || {}, dpi, W, H); w(255, 225); w2(e.length + 2); w(...e);
+      const w = (...a) => a.forEach((x) => { this.b[this.p++] = x; }), w2 = (x) => w(x >> 8, x & 255); w(255, 216, 255, 224); w2(16); w(74, 70, 73, 70, 0, 1, 1, 1); w2(dpi); w2(dpi); w(0, 0); const e = struttura(ex || {}, dpi, W, H); w(255, 225); w2(e.length + 8); w(69, 120, 105, 102, 0, 0); for (const z of e) w(z); const c = profilo(); w(255, 226); w2(c.length + 16); w(...ascii('ICC_PROFILE'), 1, 1); for (const z of c) w(z);
       w(255, 219); w2(132); w(0); for (const i of Z) w(ql[i]); w(1); for (const i of Z) w(qc[i]); w(255, 192); w2(17); w(8); w2(H); w2(W); w(3, 1, 17, 0, 2, 17, 1, 3, 17, 1); [[0, DL], [16, AL], [1, DC], [17, AC]].forEach(([id, [n, v]]) => { w(255, 196); w2(19 + v.length); w(id, ...n, ...v); }); w(255, 218); w2(12); w(3, 1, 0, 2, 17, 3, 17, 0, 63, 0); this.d = new Float64Array(64); this.qz = new Int32Array(64);
     }
     bit(v, n) { let a = this.acc, k = this.nb + n; a = (a << n) | v; while (k >= 8) { k -= 8; const x = (a >>> k) & 255; this.b[this.p++] = x; if (x === 255) this.b[this.p++] = 0; } this.acc = a & ((1 << k) - 1); this.nb = k; if (this.p > this.b.length - 4096) { this.parti.push(this.b.slice(0, this.p)); this.p = 0; } }
@@ -1598,7 +1714,7 @@ function lavoroUscita() {
     fine() { while (this.riga.length) this.scrivi(this.riga.at(-1)); if (this.nb) this.bit((1 << (8 - this.nb)) - 1, 8 - this.nb); this.b[this.p++] = 255; this.b[this.p++] = 217; this.parti.push(this.b.slice(0, this.p)); return new Blob(this.parti, { type: 'image/jpeg' }); }
   }
   class Tiff {
-    constructor(W, H, dpi) { const n = W * H * 6, L = 8 + 2 + 13 * 12 + 4 + 22, v = new DataView(new ArrayBuffer(L)); if (n > 4e9) throw new Error('File troppo grande per il TIFF'); v.setUint32(0, 0x002a4949, true); v.setUint32(4, 8, true); v.setUint16(8, 13, true); let p = 10; const X = L - 22, t = (id, ty, c, x) => { v.setUint16(p, id, true); v.setUint16(p + 2, ty, true); v.setUint32(p + 4, c, true); ty === 3 && c === 1 ? v.setUint16(p + 8, x, true) : v.setUint32(p + 8, x, true); p += 12; }; t(256, 4, 1, W); t(257, 4, 1, H); t(258, 3, 3, X); t(259, 3, 1, 1); t(262, 3, 1, 2); t(273, 4, 1, L); t(274, 3, 1, 1); t(277, 3, 1, 3); t(278, 4, 1, H); t(279, 4, 1, n); t(282, 5, 1, X + 6); t(283, 5, 1, X + 14); t(296, 3, 1, 2); for (let i = 0; i < 3; i++) v.setUint16(X + i * 2, 16, true); for (const k of [6, 14]) { v.setUint32(X + k, dpi, true); v.setUint32(X + k + 4, 1, true); } this.parti = [v.buffer]; this.gr = []; this.W = W; }
+    constructor(W, H, dpi, ex) { const n = W * H * 6; if (n > 4e9) throw new Error('File troppo grande per il TIFF'); const t = struttura(ex || {}, dpi, W, H, [[256, 4, r32(W)], [257, 4, r32(H)], [258, 3, [16, 0, 16, 0, 16, 0]], [259, 3, [1, 0]], [262, 3, [2, 0]], [273, 4, r32(0)], [277, 3, [3, 0]], [278, 4, r32(H)], [279, 4, r32(n)], [284, 3, [1, 0]], [34675, 7, [...profilo()]]]); this.parti = [t]; this.gr = []; this.W = W; }
     scrivi(r) { const o = new Uint16Array(r.length); for (let i = 0; i < r.length; i++) o[i] = r[i] < 0 ? 0 : r[i] > 65535 ? 65535 : r[i] + 0.5; this.gr.push(o); if (this.gr.length > 63) this.svuota(); }
     svuota() { if (this.gr.length) this.parti.push(new Blob(this.gr)); this.gr = []; } fine() { this.svuota(); return new Blob(this.parti, { type: 'image/tiff' }); }
   }
@@ -1606,7 +1722,7 @@ function lavoroUscita() {
   function pesi(a, b) { const s = a / b, k = Math.max(1, s), R = 3 * k, sinc = (x) => (x ? Math.sin(Math.PI * x) / (Math.PI * x) : 1), out = []; for (let i = 0; i < b; i++) { const c = (i + 0.5) * s - 0.5, d = Math.ceil(c - R), e = Math.floor(c + R), w = []; let t = 0; for (let j = d; j <= e; j++) { const x = (j - c) / k, v = Math.abs(x) < 3 ? sinc(x) * sinc(x / 3) : 0; w.push(v); t += v; } out.push({ d, w: Float32Array.from(w, (v) => v / t), c }); } return out; }
   self.onmessage = ({ data: { px, ch, w, h, W, H, q, dpi, ex, tiff, nit } }) => {
     try {
-      const max = tiff ? 65535 : 255, U = tiff ? new Tiff(W, H, dpi) : new Jpeg(W, H, q, ex, dpi), su = W > w, uguale = W === w && H === h;
+      const max = tiff ? 65535 : 255, U = tiff ? new Tiff(W, H, dpi, ex) : new Jpeg(W, H, q, ex, dpi), su = W > w, uguale = W === w && H === h;
       const cache = new Map(); // righe sorgente, con nitidezza per la stampa applicata prima di ingrandire
       const L = (o) => 0.2126 * px[o] + 0.7152 * px[o + 1] + 0.0722 * px[o + 2];
       const sorg = (y) => { y = y < 0 ? 0 : y >= h ? h - 1 : y; let r = cache.get(y); if (r) return r; r = new Float32Array(w * 3); const b = y * w * ch, a = Math.max(0, y - 1) * w * ch, z = Math.min(h - 1, y + 1) * w * ch; for (let x = 0; x < w; x++) { const o = x * ch, l = Math.max(0, x - 1) * ch, d = Math.min(w - 1, x + 1) * ch; let k = 0; if (nit) { const c = L(b + o), m1 = L(a + o), m2 = L(z + o), m3 = L(b + l), m4 = L(b + d), e = c - (m1 + m2 + m3 + m4 + c * 2) / 6, lo = Math.min(c, m1, m2, m3, m4), hi = Math.max(c, m1, m2, m3, m4), m = (hi - lo) * 0.18; k = Math.min(hi + m, Math.max(lo - m, c + e * nit)) - c; } r[x * 3] = px[b + o] + k; r[x * 3 + 1] = px[b + o + 1] + k; r[x * 3 + 2] = px[b + o + 2] + k; } cache.set(y, r); return r; };
@@ -1747,7 +1863,11 @@ function sincronizza(im, lista) {
   while (ho.length > i) { const b = ho.pop(); for (let y = 0; y < b.h; y++) im.data.set(b.d.subarray(y * b.w * 3, (y + 1) * b.w * 3), ((b.y + y) * im.w + b.x) * 3); }
   for (; i < voglio.length; i++) ho.push({ k: voglio[i], ...metti1(im, toppe.get(voglio[i])) }); return true;
 }
+// Le zone ricostruite prima della 1.6 erano salvate con la vecchia curva: si convertono al volo.
+function adegua(im, t) { if (!im.col || t.sp === 2) return t; if (t.nuova) return t.nuova; const g = new Uint16Array(t.rgb.length), M = S2L.map((q) => q.map((x) => x * K_RAW * 65535)), f = Float32Array.from({ length: 4096 }, (_, i) => { const x = i / 4095; return x < 0.081 ? x / 4.5 : ((x + 0.099) / 1.099) ** (1 / 0.45); }); for (let i = 0; i < g.length; i += 3) { const a = f[t.rgb[i] >> 4], b = f[t.rgb[i + 1] >> 4], c = f[t.rgb[i + 2] >> 4]; for (let k = 0; k < 3; k++) g[i + k] = Math.min(65535, M[k][0] * a + M[k][1] * b + M[k][2] * c + 0.5); } return (t.nuova = { ...t, rgb: g, sp: 2 }); }
+const versoLin = (im, a) => (im.col ? su3(L2S, a).map((x) => Math.max(0, x)) : a), daLin = (im, a) => (im.col ? su3(S2L, a) : a);
 function metti1(im, t) {
+  t = adegua(im, t);
   const s = im.w / t.fw, n = t.n, L = t.L * s, X = t.x * s, Y = t.y * s, [a0, b0, a1, b1] = t.q, x0 = Math.max(0, Math.floor(X + a0 * L / n)), y0 = Math.max(0, Math.floor(Y + b0 * L / n)), x1 = Math.min(im.w, Math.ceil(X + a1 * L / n)), y1 = Math.min(im.h, Math.ceil(Y + b1 * L / n)), w = x1 - x0, h = y1 - y0, d = new Uint16Array(w * h * 3);
   for (let y = 0; y < h; y++) {
     const riga = ((y0 + y) * im.w + x0) * 3; d.set(im.data.subarray(riga, riga + w * 3), y * w * 3); const v = Math.min(n - 1.001, Math.max(0, (y0 + y + 0.5 - Y) * n / L - 0.5)), j = Math.floor(v), q = v - j;
@@ -1794,9 +1914,11 @@ function pianoToppe(b, w, h) {
   for (const t of out) { t.x = Math.max(0, Math.min(w - t.L, t.x)); t.y = Math.max(0, Math.min(h - t.L, t.y)); } return out.sort((a, b) => a.area - b.area);
 }
 let rimozione = null;
+// Con la correzione dell'obiettivo la maschera va riportata sui punti originali del file.
+function suFile(c) { const O = ottica(S.im, r.raw); if (!O) return c; const { w, h, o } = c, n = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [u, v] = O.inv((x + 0.5) / w, (y + 0.5) / h), X = Math.round(u * w - 0.5), Y = Math.round(v * h - 0.5); if (X >= 0 && Y >= 0 && X < w && Y < h) n[y * w + x] = o[Y * w + X]; } return { w, h, o: n }; }
 async function rimuoviM(quale) {
   const m = typeof quale === 'number' ? r.masks[quale] : quale, f = foto(), giro = S.giro; if (!S.im || !m || rimozione || S.occupato) return false; let file = await trovaRete(); if (!file) { if (!(await chiediRete())) return false; file = reteFile; }
-  const pers = m.auto?.name === 'Persone' || !!m.pers, soglia = pers ? 30 : 60, { w, h, o } = copreM(m), b = new Uint8Array(w * h); let n = 0; for (let i = 0; i < b.length; i++) if (o[i] > soglia) { b[i] = 1; n++; } if (n < 3) { avviso('La selezione è vuota: indica prima cosa togliere.'); return false; } if (n > w * h * 0.45) { avviso('La selezione è troppo grande: resta troppo poca foto da cui ricostruire.'); return false; }
+  const pers = m.auto?.name === 'Persone' || !!m.pers, soglia = pers ? 30 : 60, { w, h, o } = suFile(copreM(m)), b = new Uint8Array(w * h); let n = 0; for (let i = 0; i < b.length; i++) if (o[i] > soglia) { b[i] = 1; n++; } if (n < 3) { avviso('La selezione è vuota: indica prima cosa togliere.'); return false; } if (n > w * h * 0.45) { avviso('La selezione è troppo grande: resta troppo poca foto da cui ricostruire.'); return false; }
   allarga(b, w, h, pers ? 9 : m === viaM ? 6 : 4); const piano = pianoToppe(b, w, h); if (piano.length > 14) { avviso('La selezione è troppo spezzettata: rimuovi pochi elementi alla volta.'); return false; }
   const im = S.im, vecchie = [...toppeDi(r)], nuove = [], finestra = $('analisiM'), testo = (s) => { $('testoM').textContent = s; }; rimozione = new Muratore(); const lavoro = rimozione; testo('Preparo la rete…'); finestra.showModal(); await new Promise((ok) => setTimeout(ok, 50));
   try {
@@ -1804,12 +1926,12 @@ async function rimuoviM(quale) {
     for (let p = 0; p < piano.length; p++) {
       if (giro !== S.giro) throw 'fermato'; testo(piano.length > 1 ? `Rimuovo: parte ${p + 1} di ${piano.length}…` : 'Rimuovo…'); await new Promise((ok) => setTimeout(ok, 20)); const t = piano[p], L = t.L * s, X = t.x * s, Y = t.y * s, x = new Float32Array(4 * N * N), buco = new Float32Array(N * N);
       // Foto ridotta al riquadro, come la vede l'occhio; il buco comprende tutto ciò che resta da togliere.
-      for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) { const a0 = Math.min(im.w - 1, Math.max(0, Math.floor(X + u * L / N))), a1 = Math.min(im.w, Math.max(a0 + 1, Math.ceil(X + (u + 1) * L / N))), b0 = Math.min(im.h - 1, Math.max(0, Math.floor(Y + v * L / N))), b1 = Math.min(im.h, Math.max(b0 + 1, Math.ceil(Y + (v + 1) * L / N))); let c0 = 0, c1 = 0, c2 = 0, c = 0; for (let j = b0; j < b1; j++) for (let i = a0; i < a1; i++) { const q = (j * im.w + i) * 3; c0 += im.data[q]; c1 += im.data[q + 1]; c2 += im.data[q + 2]; c++; } const q = v * N + u, g = Math.min(h - 1, Math.floor(t.y + (v + 0.5) * t.L / N)) * w + Math.min(w - 1, Math.floor(t.x + (u + 0.5) * t.L / N)), via = daFare[g]; x[3 * N * N + q] = via; buco[q] = via; if (via) continue; x[q] = enc(c0 / c / 65535 * k0); x[N * N + q] = enc(c1 / c / 65535 * k0); x[2 * N * N + q] = enc(c2 / c / 65535 * k0); }
-      const y = await lavoro.chiama({ x }), rgb = new Uint16Array(N * N * 3), a = new Uint8Array(N * N); let q0 = N, q1 = N, q2 = 0, q3 = 0; for (let i = 0; i < N * N; i++) for (let c = 0; c < 3; c++) rgb[i * 3 + c] = Math.min(65535, dec(buco[i] ? y[c * N * N + i] : x[c * N * N + i]) / k0 * 65535 + 0.5);
+      for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) { const a0 = Math.min(im.w - 1, Math.max(0, Math.floor(X + u * L / N))), a1 = Math.min(im.w, Math.max(a0 + 1, Math.ceil(X + (u + 1) * L / N))), b0 = Math.min(im.h - 1, Math.max(0, Math.floor(Y + v * L / N))), b1 = Math.min(im.h, Math.max(b0 + 1, Math.ceil(Y + (v + 1) * L / N))); let c0 = 0, c1 = 0, c2 = 0, c = 0; for (let j = b0; j < b1; j++) for (let i = a0; i < a1; i++) { const q = (j * im.w + i) * 3; c0 += im.data[q]; c1 += im.data[q + 1]; c2 += im.data[q + 2]; c++; } const q = v * N + u, g = Math.min(h - 1, Math.floor(t.y + (v + 0.5) * t.L / N)) * w + Math.min(w - 1, Math.floor(t.x + (u + 0.5) * t.L / N)), via = daFare[g]; x[3 * N * N + q] = via; buco[q] = via; if (via) continue; const z = versoLin(im, [c0 / c, c1 / c, c2 / c]); x[q] = enc(z[0] / 65535 * k0); x[N * N + q] = enc(z[1] / 65535 * k0); x[2 * N * N + q] = enc(z[2] / 65535 * k0); }
+      const y = await lavoro.chiama({ x }), rgb = new Uint16Array(N * N * 3), a = new Uint8Array(N * N); let q0 = N, q1 = N, q2 = 0, q3 = 0; for (let i = 0; i < N * N; i++) { const z = daLin(im, [0, 1, 2].map((c) => dec(buco[i] ? y[c * N * N + i] : x[c * N * N + i]) / k0 * 65535)); for (let c = 0; c < 3; c++) rgb[i * 3 + c] = Math.min(65535, z[c] + 0.5); }
       const al = new Float32Array(N * N); for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) { const gx = Math.min(w - 1, Math.floor(t.x + (u + 0.5) * t.L / N)), gy = Math.min(h - 1, Math.floor(t.y + (v + 0.5) * t.L / N)); if (gx >= t.zona[0] && gx < t.zona[2] && gy >= t.zona[1] && gy < t.zona[3] && t.io[gy * w + gx]) al[v * N + u] = 1; } const mo = riquadro2(al, N, N, 2, 2); for (let i = 0; i < N * N; i++) { const z = Math.max(al[i], Math.min(1, mo[i] * 1.6)); a[i] = Math.round(z * 255); if (a[i]) { const u = i % N, v = (i - u) / N; q0 = Math.min(q0, u); q2 = Math.max(q2, u + 1); q1 = Math.min(q1, v); q3 = Math.max(q3, v + 1); } }
       // Grana misurata nelle zone lisce attorno al buco.
       const D = []; for (let i = 0; i < 4000; i++) { const px = Math.floor(X + Math.random() * (L - 2)), py = Math.floor(Y + Math.random() * L), z = Math.min(h - 1, Math.floor(py / s)) * w + Math.min(w - 1, Math.floor(px / s)); if (b[z] || px + 1 >= im.w || py >= im.h) continue; const q = (py * im.w + px) * 3 + 1; D.push(Math.abs(Math.sqrt(im.data[q] / 65535) - Math.sqrt(im.data[q + 3] / 65535))); } D.sort((a, b) => a - b); const sd = Math.min(0.02, (D[Math.floor(D.length * 0.3)] || 0) * 1.8);
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), toppa = { fw: im.fw, x: t.x / w * im.fw, y: t.y / w * im.fw, L: t.L / w * im.fw, n: N, rgb, a, q: [q0, q1, q2, q3], sd }; toppe.set(id, toppa); nuove.push(id); sincronizza(im, [...vecchie, ...nuove]); for (let j = t.zona[1]; j < t.zona[3]; j++) for (let i = t.zona[0]; i < t.zona[2]; i++) if (t.io[j * w + i]) daFare[j * w + i] = 0;
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7), toppa = { fw: im.fw, x: t.x / w * im.fw, y: t.y / w * im.fw, L: t.L / w * im.fw, n: N, rgb, a, q: [q0, q1, q2, q3], sd, sp: im.col ? 2 : 1 }; toppe.set(id, toppa); nuove.push(id); sincronizza(im, [...vecchie, ...nuove]); for (let j = t.zona[1]; j < t.zona[3]; j++) for (let i = t.zona[0]; i < t.zona[2]; i++) if (t.io[j * w + i]) daFare[j * w + i] = 0;
     }
     if (giro !== S.giro) throw 'fermato'; let conservate = true; for (const id of nuove) if (!(await banco.scrivi('toppa:' + id, toppe.get(id)))) conservate = false;
     if (m === viaM) { viaM = null; viaStoria = []; } else { r.masks.splice(r.masks.indexOf(m), 1); S.masch = Math.max(0, S.masch - 1); } r.remove = [...vecchie, ...nuove]; creazione = regolando = false; f.match = null; S.tassello = ''; registra(); pannello(); pulsanti(); await riesamina(); if (S.z === 1 && !S.zoom) faiMini(f), striscia();
@@ -1882,13 +2004,13 @@ const sgonfia64 = async (s) => { const b = atob(s), u = new Uint8Array(b.length)
 async function imballaToppe(lista) {
   const out = {}; for (const k of new Set(lista)) { const t = toppe.get(k) || (await banco.leggi('toppa:' + k)); if (!t?.rgb) continue;
     const [q0, q1, q2, q3] = t.q, x0 = Math.max(0, q0 - 2), y0 = Math.max(0, q1 - 2), w = Math.min(t.n, q2 + 2) - x0, h = Math.min(t.n, q3 + 2) - y0, d = new Uint8Array(w * h * 7); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y0 + y) * t.n + x0 + x, j = y * w + x; d[j] = t.a[i]; for (let c = 0; c < 3; c++) { const v = t.rgb[i * 3 + c]; d[w * h * (1 + c) + j] = v >> 8; d[w * h * (4 + c) + j] = v & 240; } }
-    out[k] = { fw: t.fw, x: t.x, y: t.y, L: t.L, n: t.n, q: t.q, sd: t.sd, z: [x0, y0, w, h], d: await a64(new Blob([d]).stream().pipeThrough(new CompressionStream('gzip'))) }; } return out;
+    out[k] = { fw: t.fw, x: t.x, y: t.y, L: t.L, n: t.n, q: t.q, sd: t.sd, sp: t.sp, z: [x0, y0, w, h], d: await a64(new Blob([d]).stream().pipeThrough(new CompressionStream('gzip'))) }; } return out;
 }
 async function sballaToppe(o) {
   for (const [k, t] of Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 2000)) try {
     if (!/^[a-z0-9]{6,24}$/.test(k) || toppe.has(k) || t.n !== 512 || ![t.fw, t.x, t.y, t.L, t.sd, ...t.q, ...t.z].every(Number.isFinite) || t.q.length !== 4 || t.L <= 0 || t.fw <= 0 || typeof t.d !== 'string' || t.d.length > 4e6) continue; const [x0, y0, w, h] = t.z, d = new Uint8Array(await sgonfia64(t.d)); if (x0 < 0 || y0 < 0 || x0 + w > 512 || y0 + h > 512 || d.length !== w * h * 7) continue;
     const a = new Uint8Array(512 * 512), rgb = new Uint16Array(512 * 512 * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y0 + y) * 512 + x0 + x, j = y * w + x; a[i] = d[j]; for (let c = 0; c < 3; c++) rgb[i * 3 + c] = d[w * h * (1 + c) + j] << 8 | d[w * h * (4 + c) + j]; }
-    const q = { fw: t.fw, x: t.x, y: t.y, L: t.L, n: 512, rgb, a, q: t.q.map((v) => Math.min(512, Math.max(0, v | 0))), sd: Math.min(0.02, Math.max(0, t.sd)) }; toppe.set(k, q); perse.delete(k); await banco.scrivi('toppa:' + k, q);
+    const q = { fw: t.fw, x: t.x, y: t.y, L: t.L, n: 512, rgb, a, q: t.q.map((v) => Math.min(512, Math.max(0, v | 0))), sd: Math.min(0.02, Math.max(0, t.sd)), sp: t.sp === 2 ? 2 : 1 }; toppe.set(k, q); perse.delete(k); await banco.scrivi('toppa:' + k, q);
   } catch (e) { console.warn(e); }
 }
 // ---------- Unisci scatti ----------
@@ -1908,20 +2030,20 @@ async function unisci() {
   const lista = [...scelte].sort((a, b) => a - b).map((i) => S.foto[i].file), bar = $('uavanza'), msg = $('uesito'); if (lista.length < 2 || fusore) return; if (lista.length > 24) { msg.textContent = 'Puoi unire al massimo 24 foto alla volta.'; return; }
   const F = (fusore = new Fusore((t, p) => { msg.textContent = t; bar.value = p; })), vivo = () => { if (fusore !== F) throw new Error('interrotta'); }; bar.hidden = false; bar.removeAttribute('value'); $('ufai').disabled = true; $('ufai').textContent = 'Unisco…';
   try {
-    const dati = []; for (let i = 0; i < lista.length; i++) { msg.textContent = `Leggo ${i + 1} di ${lista.length}: ${lista[i].name}`; bar.value = i / lista.length; const im = await leggi(lista[i], false); vivo(); dati.push({ w: im.w, fw: im.fw, raw: im.raw, info: im.info, exif: im.exif, thumb: im.thumb, base: im.raw ? (await analizza(im)).baseline : 0 }); await F.fai({ fn: 'prepara', nome: lista[i].name, im: { w: im.w, h: im.h, data: im.data } }, [im.data.buffer]); vivo(); }
+    const dati = []; for (let i = 0; i < lista.length; i++) { msg.textContent = `Leggo ${i + 1} di ${lista.length}: ${lista[i].name}`; bar.value = i / lista.length; const im = await leggi(lista[i], false); vivo(); dati.push({ w: im.w, fw: im.fw, raw: im.raw, col: im.col, info: im.info, exif: im.exif, thumb: im.thumb, base: im.raw ? (await analizza(im)).baseline : 0 }); await F.fai({ fn: 'prepara', nome: lista[i].name, im: { w: im.w, h: im.h, data: im.data } }, [im.data.buffer]); vivo(); }
     if (dati.some((d) => d.raw !== dati[0].raw)) throw new Error('Unisci solo RAW con RAW, oppure solo JPEG con JPEG');
     const intero = $('upiena').checked, larga = intero ? dati[0].fw : dati[0].w;
     const g = await F.fai({ fn: 'allinea', modo, ritaglia: $('ubordi').checked, larga, maxPx: TELEFONO ? 24e6 : modo === 'dettaglio' ? 55e6 : 80e6 }); vivo();
     for (let i = 0; i < lista.length; i++) { msg.textContent = `Unisco ${i + 1} di ${lista.length}…`; const im = await leggi(lista[i], intero); vivo(); await F.fai({ fn: 'componi', i, primo: !i, im: { w: im.w, h: im.h, data: im.data } }, [im.data.buffer]); vivo(); }
     msg.textContent = 'Finisco…'; bar.removeAttribute('value'); const o = await F.fai({ fn: 'fine' }); vivo(); const R = dati[g.rad], nome = { panorama: 'Panoramica', dettaglio: 'Più dettaglio', fuoco: 'Fuoco esteso' }[modo] + ' ' + ++nFuse + ' da ' + lista[0].name.replace(/\.\w+$/, '');
-    const file = { name: nome, size: o.data.length, lastModified: Date.now(), type: 'image/photolab', fuso: { ...o, raw: R.raw, base: R.base - Math.log2(g.scala || 1), exif: R.exif, info: [lista.length + ' scatti', ...R.info] } };
+    const file = { name: nome, size: o.data.length, lastModified: Date.now(), type: 'image/photolab', fuso: { ...o, raw: R.raw, col: R.col, base: R.base - Math.log2(g.scala || 1), exif: R.exif, info: [lista.length + ' scatti', ...R.info] } };
     S.foto.push({ file, storia: [], pos: 0 }); striscia(); $('unione').close(); await apri(S.foto.length - 1); avviso(modo === 'panorama' ? `Panoramica pronta: ${Math.round(g.gradi)}°, ${o.w} × ${o.h}. Esportala per conservarla.` : `Unione pronta: ${o.w} × ${o.h}. Esportala per conservarla.`, 9000);
   } catch (e) { if (fusore === F) msg.textContent = 'Unione non riuscita: ' + (e.message || 'memoria insufficiente') + '.'; }
   finally { F.chiudi(); if (fusore === F) fusore = null; bar.hidden = true; $('ufai').textContent = 'Unisci'; disegnaUnione(); }
 }
 // Una foto già unita vive in memoria: intera, oppure ridotta per lavorarci.
 function daFusa(q, intero) {
-  const c = { fw: q.w, fh: q.h, raw: q.raw, base: q.base, exif: q.exif, info: q.info, thumb: null }, k = Math.ceil(Math.max(q.w, q.h) / 4000); if (intero || k < 2) return { ...c, w: q.w, h: q.h, data: q.data, condivisa: true };
+  const c = { fw: q.w, fh: q.h, raw: q.raw, col: q.col, base: q.base, exif: q.exif, info: q.info, thumb: null }, k = Math.ceil(Math.max(q.w, q.h) / 4000); if (intero || k < 2) return { ...c, w: q.w, h: q.h, data: q.data, condivisa: true };
   const w = Math.floor(q.w / k), h = Math.floor(q.h / k), d = new Uint16Array(w * h * 3), n = k * k; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let r = 0, g = 0, b = 0; for (let j = 0; j < k; j++) { let o = ((y * k + j) * q.w + x * k) * 3; for (let i = 0; i < k; i++) { r += q.data[o++]; g += q.data[o++]; b += q.data[o++]; } } const o = (y * w + x) * 3; d[o] = r / n; d[o + 1] = g / n; d[o + 2] = b / n; } return { ...c, w, h, data: d };
 }
 
@@ -1955,7 +2077,7 @@ function aggiornaMisura() {
 async function creaUna(f, ric, opz, dillo) {
   const corrente = f === foto() && S.im; let a = S.a; if (!corrente) { dillo('Leggo…'); a = await analizza(await leggi(f.file, false)); }
   dillo('Sviluppo la foto intera…'); let im = corrente && S.intera ? S.intera : await leggi(f.file, true); if (corrente) S.intera = null; { const l = ric.remove || []; await caricaToppe(l); sincronizza(im, l); } const { exif } = im; ric = { ...ric, crop: cropFoglio(ric.crop, im.w, im.h) }; let { w, h } = geo(ric.crop, im.w, im.h); const m = misura(w, h); if (m.W * m.H > (TELEFONO ? 90e6 : 260e6)) throw new Error('troppo grande per questo dispositivo: scegli meno punti per pollice'); M.analisi(a); let px = await sviluppaIntero(M, im, ric, opz.tiff, (x) => dillo('Sviluppo la foto intera…', x * 0.5)); im = null; if (M.perso) throw new Error('memoria grafica insufficiente'); if (m.modo === 'margini') ({ px, w, h } = conMargini(px, w, h, m, opz.tiff ? 3 : 4));
-  const blob = await creaFile({ px, ch: opz.tiff ? 3 : 4, w, h, W: m.W, H: m.H, q: opz.q, dpi: m.dpi, ex: exif || {}, tiff: opz.tiff, nit: $('lato').value[0] === 's' ? +$('nitst').value / 50 : 0 }, (p) => dillo(m.k > 1 ? 'Ingrandisco per la stampa…' : 'Preparo il file…', 0.5 + p / 2)); if (blob.size < 100) throw new Error('dati incompleti');
+  const blob = await creaFile({ px, ch: opz.tiff ? 3 : 4, w, h, W: m.W, H: m.H, q: opz.q, dpi: m.dpi, ex: $('dscatto').checked ? { ...exif, gps: $('dgps').checked ? exif?.gps : null } : {}, tiff: opz.tiff, nit: $('lato').value[0] === 's' ? +$('nitst').value / 50 : 0 }, (p) => dillo(m.k > 1 ? 'Ingrandisco per la stampa…' : 'Preparo il file…', 0.5 + p / 2)); if (blob.size < 100) throw new Error('dati incompleti');
   return { blob, W: m.W, H: m.H, nome: f.file.name.replace(/\.(arw|srf|sr2|dng|cr2|cr3|nef|nrw|raf|rw2|orf|pef|srw|jpe?g|png|heic|webp)$/i, '') + ($('lato').value[0] === 's' ? '_stampa' : '_photolab') + (opz.tiff ? '.tif' : '.jpg') };
 }
 let fermaTutto = false;
@@ -1989,8 +2111,8 @@ function dipingi() {
   const c = $('tela'), box = $('area').getBoundingClientRect(), dpr = densita(), margine = bordo(); const cr = inRitaglio(), rv = cr ? { ...r, crop: (S.vista = vistaRitaglio()), masks: [], effects: { ...r.effects, vignette: 0 } } : r; let region = [0, 0, 1, 1], im = S.im, W, H; if (cr) { S.zoom = S.confronto = false; S.z = 1; } const G = geo(rv.crop, ...(S.zoom && S.intera ? [S.intera.w, S.intera.h] : [im.fw, im.fh]));
   if (S.zoom && S.intera) {
     im = S.intera; W = Math.min(G.w, Math.round(box.width * dpr)); H = Math.min(G.h, Math.round(box.height * dpr));
-    const x = Math.round(Math.max(0, Math.min(G.w - W, S.centro[0] * G.w - W / 2))), y = Math.round(Math.max(0, Math.min(G.h - H, S.centro[1] * G.h - H / 2))), k = [x, y, W, H, JSON.stringify(r.crop)].join();
-    if (S.tassello !== k) { S.tassello = k; M.tassello(im, ...serve(G, im, x, y, W, H, 4)); }
+    const x = Math.round(Math.max(0, Math.min(G.w - W, S.centro[0] * G.w - W / 2))), y = Math.round(Math.max(0, Math.min(G.h - H, S.centro[1] * G.h - H / 2))), k = [x, y, W, H, JSON.stringify([r.crop, r.raw])].join();
+    if (S.tassello !== k) { S.tassello = k; M.tassello(im, ...serve(G, im, x, y, W, H, 4, ottica(im, r.raw))); }
     region = [x / G.w, y / G.h, W / G.w, H / G.h];
   } else {
     const k = Math.min((box.width - margine - (cr ? 24 : 0)) / G.w, (box.height - margine - (cr ? 24 : 0)) / G.h); W = Math.max(1, Math.round(G.w * k * dpr)); H = Math.max(1, Math.round(G.h * k * dpr));
@@ -2001,7 +2123,7 @@ function dipingi() {
   c.style.width = W / dpr + 'px'; c.style.height = H / dpr + 'px'; S.region = region;
   const gl = M.gl, via = inVia() && mAtt(), show = !inVia() && S.scheda === 'maschere' && S.mostra && r.masks[S.masch] ? S.masch : -1;
   M.disegna(rv, im, region, [0, 0, W, H], { show, via }); disegnaCornice(c);
-  if (S.confronto) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, Math.round(W * S.taglio), H); M.disegna({ ...NEUTRA, crop: r.crop }, im, region, [0, 0, W, H]); gl.disable(gl.SCISSOR_TEST); }
+  if (S.confronto) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, Math.round(W * S.taglio), H); M.disegna({ ...NEUTRA, crop: r.crop, raw: { ...r.raw, k: 0, t: 0 } }, im, region, [0, 0, W, H]); gl.disable(gl.SCISSOR_TEST); }
   $('linea').hidden = !S.confronto; if (S.confronto) { const q = c.getBoundingClientRect(); $('linea').style.left = q.left - box.left + q.width * S.taglio + 'px'; }
   clearTimeout(dipingi.t); dipingi.t = setTimeout(istogramma, 140);
 }
@@ -2087,6 +2209,19 @@ const PRESET = [
 ];
 function salvaNome(testo, f) { const i = el('input', { type: 'text', placeholder: 'Nome', maxLength: 30, 'aria-label': testo }); i.id = 'nome-' + testo.replace(/\W/g, ''); return el('form', { class: 'nomeform', onsubmit: (e) => { e.preventDefault(); const n = i.value.trim(); if (!n) return i.focus(); f(n); } }, i, el('button', { class: 'btn' }, testo)); }
 
+// Bianco: presente solo sui RAW, dove si può cambiare davvero la luce di ripresa.
+const BIANCHI = [['Scatto', 0, 0], ['Sole', 5200, 18], ['Nuvole', 5900, 19], ['Ombra', 6900, 22], ['Lampadina', 2850, 11], ['Neon', 3800, 22]];
+function pannelloBianco() {
+  const col = S.im?.col, s = biancoScatto(col); if (!s || !r.raw) return []; const q = r.raw, via = () => { if (foto()) foto().match = null; }, metti = (k, t) => { q.k = k; q.t = t; via(); registra(); pannello(); ridisegna(); }, kk = () => q.k || s.k, tt = () => (q.k ? q.t : s.t), P = 1000, da = (k) => Math.round(Math.log(k / 2000) / Math.log(7.5) * P), a = (p) => Math.round(2000 * 7.5 ** (p / P) / 50) * 50;
+  const K = riga('Temperatura', () => da(kk()), (p) => { const t = tt(); q.k = a(p); q.t = Math.max(-150, Math.min(150, t)); via(); }, { min: 0, max: P, zero: da(s.k), dec: 'n', fine: () => { registra(); pannello(); } }), v = K.querySelector('.val'), i = K.querySelector('input'), testo = () => { v.textContent = kk().toLocaleString('it-IT', { useGrouping: false }) + ' K'; v.classList.toggle('zero', !q.k); i.setAttribute('aria-valuetext', v.textContent); }; i.addEventListener('input', testo); v.addEventListener('click', (e) => { e.stopImmediatePropagation(); metti(0, 0); }, true); testo(); K.id = 'rigaK';
+  return [titolo('Bianco'), scelta(BIANCHI.map(([n, k]) => [k, n]), q.k, (k) => { const b = BIANCHI.find((x) => x[1] === k); metti(k, b[2]); }), K, riga('Tinta', tt, (x) => { q.k = kk(); q.t = x; via(); }, { min: -150, max: 150, zero: s.t, fine: () => { registra(); pannello(); } })];
+}
+function pannelloObiettivo() {
+  if (!S.im || !r.raw) return []; const q = r.raw, c = (k, n) => riga(n, () => q[k], (v) => { q[k] = v; }), out = [titolo('Obiettivo')], nome = S.im.exif?.lens || '';
+  if (S.im.lente) { const b = el('button', { class: 'btn', id: 'lenteB', onclick: () => { q.lens = q.lens ? 0 : 1; registra(); pannello(); ridisegna(); } }, 'Correzione automatica: ' + (q.lens ? 'accesa' : 'spenta')); b.setAttribute('aria-pressed', !!q.lens); out.push(el('p', {}, nome ? nome + '. Uso i dati scritti nel file dalla fotocamera.' : 'Uso i dati scritti nel file dalla fotocamera.'), b); if (r.masks.length) out.push(el('p', {}, 'Se la cambi, controlla i bordi delle maschere già fatte.')); }
+  else out.push(el('p', {}, S.im.raw ? 'Il file non contiene dati sull’obiettivo, come capita con quelli manuali. Correggi con i cursori.' : 'Correzione manuale.'));
+  return [...out, c('dist', 'Distorsione'), c('vign', 'Angoli scuri'), c('rc', 'Frange rosso/ciano'), c('by', 'Frange blu/giallo')];
+}
 const PANNELLI = {
   luce: () => [
     titolo('Luce'), campo('light', 'exposure', 'Esposizione', { min: -5, max: 5, step: 0.05, dec: 2 }), campo('light', 'contrast', 'Contrasto'), campo('light', 'highlights', 'Alte luci'), campo('light', 'shadows', 'Ombre'), campo('light', 'whites', 'Bianchi'), campo('light', 'blacks', 'Neri'),
@@ -2094,13 +2229,13 @@ const PANNELLI = {
   ],
   colore: () => {
     const b = r.hsl[S.banda], z = S.zona, hue = [27, 55, 100, 142, 195, 255, 300, 345];
-    return [titolo('Colore'), campo('color', 'temperature', 'Temperatura'), campo('color', 'tint', 'Tinta'), campo('color', 'vibrance', 'Vividezza'), campo('color', 'saturation', 'Saturazione'),
+    return [...pannelloBianco(), titolo('Colore'), campo('color', 'temperature', S.im?.col ? 'Calore' : 'Temperatura'), campo('color', 'tint', 'Tinta'), campo('color', 'vibrance', 'Vividezza'), campo('color', 'saturation', 'Saturazione'),
       titolo('Singoli colori'), el('div', { class: 'bande' }, ...BANDE.map(([n], i) => { const q = el('button', { title: n, 'aria-label': n, onclick: () => { S.banda = i; pannello(); } }); q.style.background = `oklch(.68 .16 ${hue[i]})`; q.setAttribute('aria-pressed', i === S.banda); return q; })), el('p', {}, BANDE[S.banda][0]), ...[['h', 'Tonalità'], ['s', 'Saturazione'], ['l', 'Luminosità']].map(([k, n]) => riga(n, () => b[k], (v) => { b[k] = v; foto() && (foto().match = null); })),
       titolo('Tonalità per zona'), scelta([['s', 'Ombre'], ['m', 'Mezzitoni'], ['h', 'Alte luci']], z, (k) => { S.zona = k; pannello(); }), campo('grade', z + 'h', 'Tonalità', { min: 0, max: 360, dec: 'n' }), campo('grade', z + 'a', 'Intensità', u),
       titolo('Protezione'), campo('protect', 'skin', 'Pelle', u), campo('protect', 'highlights', 'Alte luci', u)];
   },
   dettaglio: () => [titolo('Dettaglio', el('button', { class: 'testo', onclick: () => cento() }, S.zoom ? 'Torna intera' : 'Guarda al 100%')), campo('detail', 'sharpen', 'Nitidezza', u), campo('detail', 'noise', 'Riduci rumore', u), campo('detail', 'clarity', 'Chiarezza'), campo('detail', 'dehaze', 'Foschia'),
-    titolo('Effetti'), campo('effects', 'vignette', 'Vignettatura'), campo('effects', 'grain', 'Grana', u), campo('effects', 'mist', 'Diffusione morbida', u), campo('effects', 'halation', 'Alone delle luci', u)],
+    titolo('Effetti'), campo('effects', 'vignette', 'Vignettatura'), campo('effects', 'grain', 'Grana', u), campo('effects', 'mist', 'Diffusione morbida', u), campo('effects', 'halation', 'Alone delle luci', u), ...pannelloObiettivo()],
   maschere: () => {
     if (modoVia) return pannelloVia();
     const m = r.masks[S.masch], N = { linear: 'Lineare', radial: 'Radiale', brush: 'Pennello', range: 'Luminanza' }, cm = (k, n, o) => riga(n, () => m[k], (v) => { m[k] = v; if (!['feather', 'lo', 'hi'].includes(k)) { S.mostra = false; const q = $('mostra'); if (q) q.checked = false; $('vistaM')?.setAttribute('aria-pressed','false'); } }, o);
@@ -2115,8 +2250,8 @@ const PANNELLI = {
     const lib = memo.get('stili') || [], pre = memo.get('preset') || [], f = foto(), q = f?.match, out = [titolo('Abbina stile'), el('button', { class: 'btn', onclick: () => $('rif').click() }, 'Scegli una foto di riferimento')];
     if (lib.length) out.push(el('div', { class: 'rifs' }, ...lib.map((s, i) => { const b = el('button', { onclick: () => abbina(s) }, el('img', { src: s.mini, alt: '' }), el('span', {}, s.nome)); b.setAttribute('aria-pressed', q?.nome === s.nome); return el('div', {}, b, el('button', { class: 'togli', 'aria-label': 'Elimina lo stile ' + s.nome, onclick: () => { lib.splice(i, 1); memo.set('stili', lib); pannello(); } }, '×')); })));
     if (q) { out.push(...[['intensita', 'Intensità'], ['colore', 'Colore'], ['contrasto', 'Contrasto'], ['luce', 'Luce'], ['temperatura', 'Temperatura'], ['pelle', 'Proteggi pelle'], ['alte', 'Proteggi luci']].map(([k, n]) => riga(n, () => q.k[k], (v) => { q.k[k] = v; r = conStile(q.base, q.v, q.k, monoDi(q.firma), q.curva); }, { ...u })), el('p', {}, 'Lo stile diventa regolazioni normali: le ritrovi e le correggi in Luce e Colore.')); if (S.foto.length > 1) out.push(el('button', { class: 'btn', onclick: () => serie(q) }, 'Adatta lo stile a tutte le foto')); }
-    out.push(...pannelloPreset(), salvaNome('Salva come preset', (n) => { const p = copia(r); p.masks = []; p.crop = null; delete p.remove; if (!memo.set('preset', [...pre.filter((z) => z[0] !== n), [n, p]])) avviso('Impostazioni non salvate. La memoria locale non è disponibile.'); pannello(); }));
-    if (S.foto.length > 1) out.push(titolo('Serie'), el('button', { class: 'btn', onclick: apriUnione }, 'Unisci scatti'),  el('button', { class: 'btn', onclick: () => { for (const z of S.foto) if (z !== f) { const n = copia(r); n.masks = []; n.crop = null; delete n.remove; const old = z.storia.length ? JSON.parse(z.storia[z.pos]) : sana(memo.get(chiave(z.file))); if (old) { n.masks = old.masks; n.crop = old.crop; if (old.remove) n.remove = old.remove; } if (!z.storia.length) { z.storia = [JSON.stringify(old || nuovaRicetta())]; z.pos = 0; } z.storia.length = z.pos + 1; z.storia.push(JSON.stringify(n)); z.pos++; memo.set(chiave(z.file), n); } avviso('Regolazioni copiate su ' + (S.foto.length - 1) + ' foto, maschere e ritaglio esclusi.'); } }, 'Copia le regolazioni su tutte'));
+    out.push(...pannelloPreset(), salvaNome('Salva come preset', (n) => { const p = copia(r); p.masks = []; p.crop = null; delete p.remove; delete p.raw; if (!memo.set('preset', [...pre.filter((z) => z[0] !== n), [n, p]])) avviso('Impostazioni non salvate. La memoria locale non è disponibile.'); pannello(); }));
+    if (S.foto.length > 1) out.push(titolo('Serie'), el('button', { class: 'btn', onclick: apriUnione }, 'Unisci scatti'),  el('button', { class: 'btn', onclick: () => { for (const z of S.foto) if (z !== f) { const n = copia(r); n.masks = []; n.crop = null; delete n.remove; const old = z.storia.length ? JSON.parse(z.storia[z.pos]) : sana(memo.get(chiave(z.file))); if (old) { n.masks = old.masks; n.crop = old.crop; if (old.remove) n.remove = old.remove; if (old.masks.length || old.remove?.length) n.raw = { ...n.raw, lens: old.raw?.lens || 0 }; } if (!z.storia.length) { z.storia = [JSON.stringify(old || nuovaRicetta())]; z.pos = 0; } z.storia.length = z.pos + 1; z.storia.push(JSON.stringify(n)); z.pos++; memo.set(chiave(z.file), n); } avviso('Regolazioni copiate su ' + (S.foto.length - 1) + ' foto, maschere e ritaglio esclusi.'); } }, 'Copia le regolazioni su tutte'));
     out.push(titolo('Il tuo lavoro'), el('p', {}, 'Un solo file con le regolazioni di tutte le foto, gli stili e i preset. Serve come copia di sicurezza e per passare da iPhone a Mac: le foto non sono comprese, le zone ricostruite con «Rimuovi» sì.'), el('div', { class: 'coppia' }, el('button', { class: 'btn', onclick: salvaLavoro }, 'Salva lavoro'), el('button', { class: 'btn', onclick: () => $('ricfile').click() }, 'Apri lavoro')), titolo('Questa foto'), el('p', {}, f.file.name, el('br'), f.dati || ''), el('button', { class: 'btn', onclick: () => { r = nuovaRicetta(); r.remove = []; f.match = null; S.masch = 0; registra(); pannello(); ridisegna(); } }, 'Riporta all’originale')); return out;
   },
 };
@@ -2135,9 +2270,9 @@ async function riferimento(file) {
   } catch (e) { stato(''); avviso('Riferimento non leggibile: ' + e.message + '.'); }
 }
 // Lo stile cambia solo luce, colore e curva: maschere, ritaglio e dettaglio restano quelli attuali.
-const conStile = (...x) => { const n = applicaStile(...x); for (const k of ['masks', 'crop', 'detail', 'effects', 'hsl']) n[k] = r[k]; return n; };
+const conStile = (...x) => { const n = applicaStile(...x); for (const k of ['masks', 'crop', 'raw', 'detail', 'effects', 'hsl']) n[k] = r[k]; return n; };
 function abbina(s) {
-  if (!S.im) return; S.zoom = false; S.z = 1; S.tassello = ''; dipingi(); const f = foto(), base = { ...(f.match ? f.match.base : copia(r)), masks: r.masks, crop: r.crop }, k = f.match?.k || { intensita: 70, colore: 100, contrasto: 100, luce: 100, temperatura: 100, pelle: 50, alte: 50 };
+  if (!S.im) return; S.zoom = false; S.z = 1; S.tassello = ''; dipingi(); const f = foto(), base = { ...(f.match ? f.match.base : copia(r)), masks: r.masks, crop: r.crop, raw: r.raw }, k = f.match?.k || { intensita: 70, colore: 100, contrasto: 100, luce: 100, temperatura: 100, pelle: 50, alte: 50 };
   const mono = monoDi(s.firma); if (mono && k.intensita === 70) k.intensita = 100; else if (!mono && f.match && monoDi(f.match.firma) && k.intensita === 100) k.intensita = 70; const { v, curva } = cercaStile(M, S.im, base, s.firma); f.match = { nome: s.nome, firma: s.firma, base, v, curva, k: { ...k } }; r = conStile(base, v, f.match.k, mono, curva); registra(); pannello(); pulsanti(); ridisegna();
 }
 async function serie(q) { const qui = S.i; for (let i = 0; i < S.foto.length; i++) { if (i === qui) continue; await apri(i); if (S.i !== i) return; if (!S.im) continue; S.foto[i].match = null; abbina(q); S.foto[i].match.k = { ...q.k }; r = conStile(S.foto[i].match.base, S.foto[i].match.v, q.k, monoDi(q.firma), S.foto[i].match.curva); registra(); } await apri(qui); avviso('Stile adattato a ' + (S.foto.length - 1) + ' foto. Controllale una per una.'); }
@@ -2726,10 +2861,10 @@ function fasceD(){
 $('ritC').onchange=()=>{if(ultimoPiano)mostraD()}
 async function pianoVisione(id,q){
  // La visione riparte dallo scatto: restano il ritaglio e le maschere create da te.
- const tenute=r.masks.filter(m=>!m.vis),v={...nuovaRicetta(),crop:copia(r.crop??null),masks:copia(tenute)},extra=[]
+ const tenute=r.masks.filter(m=>!m.vis),v={...nuovaRicetta(),raw:copia(r.raw),crop:copia(r.crop??null),masks:copia(tenute)},extra=[]
  let d=null;try{d=await cielo()}catch(e){if(/analisi precedente/.test(e))throw e}
  if(id!==turno)return true
- msg.textContent='Misuro la luce della foto…';const mis=misuraVisione(renderAi({...nuovaRicetta(),crop:vistaCrop},vista.width,vista.height),d);let codice=null
+ msg.textContent='Misuro la luce della foto…';const mis=misuraVisione(renderAi({...nuovaRicetta(),raw:r.raw,crop:vistaCrop},vista.width,vista.height),d);let codice=null
  const o=sviluppaVisione(q,v,mis,4-tenute.length,t=>{
   if(t==='Luce'){const m=nuovaMaschera('radial'),G=geo(vistaCrop,S.im.fw,S.im.fh),p=G.map(mis.lx,Math.max(mis.ly,.62)),a=vistaCrop&&vistaCrop.turn%2;m.geo=[...p,a?.24:.5,a?.5:.24];m.feather=100;return m}
   const m=nuovaMaschera('brush');if(t==='Tutto'){const x=nuovaMaschera('radial');x.geo=[.5,.5,3,3];x.feather=0;return x}
@@ -2739,7 +2874,7 @@ async function pianoVisione(id,q){
  if(!o.conCielo)extra.push('Non trovo il cielo: ho sviluppato la foto come zona unica.')
  if(o.saltate.length)extra.push('Non applicato: '+o.saltate.join(', ')+', perché le quattro maschere sono occupate.')
  if(q.ritaglio)extra.push('Da fare a mano: il ritaglio richiesto, nella scheda Ritaglio.')
- if(JSON.stringify({...r,masks:tenute,remove:undefined})!==JSON.stringify({...nuovaRicetta(),crop:r.crop,masks:tenute}))extra.push('Riparte dallo scatto: sostituisce le regolazioni che c’erano.')
+ if(JSON.stringify({...r,masks:tenute,remove:undefined})!==JSON.stringify({...nuovaRicetta(),raw:r.raw,crop:r.crop,masks:tenute}))extra.push('Riparte dallo scatto: sostituisce le regolazioni che c’erano.')
  const bn=q.bn?SVILUPPI[q.nome].bn||'Classico':'';if(bn){resa=bn;autoBN='testo';scegliResa(bn,'testo')}else if(autoBN)scegliResa('')
  $('ritD').hidden=!q.panoramica;$('ritC').checked=q.panoramica
  for(const m of v.masks.slice(tenute.length))m.vis=1;ambitoD=-1;ultimoPiano={id,v,righe:o.righe,extra,bn,tenute,visione:true};mostraD();return true
@@ -2770,7 +2905,7 @@ async function pianoD(id){
  if(!(q.divieti.length||q.protette.length||q.solo))return mostraD()
  const p=ultimoPiano,attiva=$('ambito').value==='m'&&!p.visione?S.masch:-1,zone={},visione=!!p.visione
  if(visione){q.solo=null}
- const base=visione?{...nuovaRicetta(),crop:r.crop}:r,vecchie=p.tenute||r.masks
+ const base=visione?{...nuovaRicetta(),raw:r.raw,crop:r.crop}:r,vecchie=p.tenute||r.masks
  for(const z of zoneDaProteggere(q,p.v,base,vecchie,p.righe,attiva)){
   const i=p.v.masks.findIndex((m,n)=>n>=vecchie.length&&p.righe[n]===z);if(i>=0){zone[z]=copia(p.v.masks[i]);continue}
   ultimoPiano=null;ok.disabled=true;msg.textContent='Cerco '+z.toLowerCase()+', per '+(q.solo?'modificare solo quella zona…':'lasciarlo com’è…')
@@ -2980,7 +3115,7 @@ async function classicoD(){
  let st=PRESET.find(([n])=>s.includes(n.toLowerCase())||n==='Bianco e nero'&&/monocrom/.test(s)||n==='Tramonto caldo'&&s.includes('tramonto'))
  const scia=/\bscie\b/.test(s)&&!st,sky=/cielo/.test(s)&&!st,bg=/sfondo/.test(s),zona=scia||sky||/person|soggett|sfondo|ritratto|tocco|zona/.test(s)
  if(st){if(zona||ops.length)throw 'Applica prima lo stile all’intera foto, poi aggiungi le maschere.'
- v=sana(copia(st[1]));v.masks=copia(r.masks);v.crop=copia(r.crop);ops.push(st[0]+' su tutta la foto, sostituisce le regolazioni globali');continue}
+ v=sana(copia(st[1]));v.masks=copia(r.masks);v.crop=copia(r.crop);v.raw=copia(r.raw);ops.push(st[0]+' su tutta la foto, sostituisce le regolazioni globali');continue}
  let m=null,nome='Foto',a=[]
  if(zona){
  if(v.masks.length>=4)throw 'Puoi usare al massimo quattro maschere. Eliminane una prima di procedere.'
